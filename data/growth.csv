@@ -181,3 +181,155 @@ term,revenue_cycle,revenue cycle,all,medicine,2017,2021,7,10,,1.116,,5e-06,too f
 term,revenue_cycle,revenue cycle,all,medicine,2021,2025,10,45,,1.178,,1.9e-05,new
 term,value_based_care,value-based care,all,medicine,2017,2021,114,155,1.36,1.116,1.219,7.7e-05,
 term,value_based_care,value-based care,all,medicine,2021,2025,155,254,1.639,1.178,1.391,0.000108,
+topic,T11636,Artificial Intelligence in Healthcare and Education,all,medicine,2017,2021,465,2033,4.372,1.116,3.918,0.001016,
+topic,T11636,Artificial Intelligence in Healthcare and Education,all,medicine,2021,2025,2033,16006,7.873,1.178,6.683,0.006791,
+topic,T11636,Artificial Intelligence in Healthcare and Education,ai,ai_medicine,2017,2021,197,1583,8.036,5.184,1.55,0.052888,
+topic,T11636,Artificial Intelligence in Healthcare and Education,ai,ai_medicine,2021,2025,1583,12699,8.022,3.177,2.525,0.133554,
+topic,T11767,Poxvirus research and outbreaks,all,medicine,2017,2021,370,373,1.008,1.116,0.903,0.000186,
+topic,T11767,Poxvirus research and outbreaks,all,medicine,2021,2025,373,1592,4.268,1.178,3.623,0.000675,
+topic,T11767,Poxvirus research and outbreaks,ai,ai_medicine,2017,2021,0,0,,5.184,,0.0,too few
+topic,T11767,Poxvirus research and outbreaks,ai,ai_medicine,2021,2025,0,47,,3.177,,0.000494,new
+topic,T11297,Ferroptosis and cancer prognosis,all,medicine,2017,2021,72,904,12.556,1.116,11.251,0.000452,
+topic,T11297,Ferroptosis and cancer prognosis,all,medicine,2021,2025,904,3502,3.874,1.178,3.289,0.001486,
+topic,T11297,Ferroptosis and cancer prognosis,ai,ai_medicine,2017,2021,0,4,,5.184,,0.000134,too few
+topic,T11297,Ferroptosis and cancer prognosis,ai,ai_medicine,2021,2025,4,157,,3.177,,0.001651,new
+topic,T14495,Public Health and Nutrition,all,medicine,2017,2021,1354,3976,2.936,1.116,2.631,0.001988,
+topic,T14495,Public Health and Nutrition,all,medicine,2021,2025,3976,11822,2.973,1.178,2.524,0.005016,
+topic,T14495,Public Health and Nutrition,ai,ai_medicine,2017,2021,0,0,,5.184,,0.0,too few
+topic,T14495,Public Health and Nutrition,ai,ai_medicine,2021,2025,0,36,,3.177,,0.000379,new
+topic,T14416,"Health, Technology, Consumer Behavior",all,medicine,2017,2021,169,342,2.024,1.116,1.814,0.000171,
+topic,T14416,"Health, Technology, Consumer Behavior",all,medicine,2021,2025,342,1010,2.953,1.178,2.507,0.000429,
+topic,T14416,"Health, Technology, Consumer Behavior",ai,ai_medicine,2017,2021,0,7,,5.184,,0.000234,too few
+topic,T14416,"Health, Technology, Consumer Behavior",ai,ai_medicine,2021,2025,7,41,,3.177,,0.000431,new
+topic,T12539,Pharmacology and Obesity Treatment,all,medicine,2017,2021,382,542,1.419,1.116,1.272,0.000271,
+topic,T12539,Pharmacology and Obesity Treatment,all,medicine,2021,2025,542,1454,2.683,1.178,2.278,0.000617,
+topic,T12539,Pharmacology and Obesity Treatment,ai,ai_medicine,2017,2021,0,0,,5.184,,0.0,too few
+topic,T12539,Pharmacology and Obesity Treatment,ai,ai_medicine,2021,2025,0,12,,3.177,,0.000126,too few
+topic,T11396,Artificial Intelligence in Healthcare,all,medicine,2017,2021,1436,3229,2.249,1.116,2.015,0.001614,
+topic,T11396,Artificial Intelligence in Healthcare,all,medicine,2021,2025,3229,7906,2.448,1.178,2.078,0.003354,
+topic,T11396,Artificial Intelligence in Healthcare,ai,ai_medicine,2017,2021,485,2176,4.487,5.184,0.866,0.072701,
+topic,T11396,Artificial Intelligence in Healthcare,ai,ai_medicine,2021,2025,2176,6102,2.804,3.177,0.883,0.064174,
+topic,T14090,Health and Conflict Studies,all,medicine,2017,2021,317,335,1.057,1.116,0.947,0.000167,
+topic,T14090,Health and Conflict Studies,all,medicine,2021,2025,335,817,2.439,1.178,2.07,0.000347,
+topic,T14090,Health and Conflict Studies,ai,ai_medicine,2017,2021,0,0,,5.184,,0.0,too few
+topic,T14090,Health and Conflict Studies,ai,ai_medicine,2021,2025,0,6,,3.177,,6.3e-05,too few
+topic,T13243,Innovation in Digital Healthcare Systems,all,medicine,2017,2021,136,102,0.75,1.116,0.672,5.1e-05,
+topic,T13243,Innovation in Digital Healthcare Systems,all,medicine,2021,2025,102,243,2.382,1.178,2.022,0.000103,
+topic,T13243,Innovation in Digital Healthcare Systems,ai,ai_medicine,2017,2021,8,8,,5.184,,0.000267,too few
+topic,T13243,Innovation in Digital Healthcare Systems,ai,ai_medicine,2021,2025,8,106,,3.177,,0.001115,new
+topic,T12654,Xenotransplantation and immune response,all,medicine,2017,2021,188,144,0.766,1.116,0.686,7.2e-05,
+topic,T12654,Xenotransplantation and immune response,all,medicine,2021,2025,144,332,2.306,1.178,1.958,0.000141,
+topic,T12654,Xenotransplantation and immune response,ai,ai_medicine,2017,2021,0,0,,5.184,,0.0,too few
+topic,T12654,Xenotransplantation and immune response,ai,ai_medicine,2021,2025,0,4,,3.177,,4.2e-05,too few
+topic,T13106,"Neuroscience, Education and Cognitive Function",all,medicine,2017,2021,509,544,1.069,1.116,0.958,0.000272,
+topic,T13106,"Neuroscience, Education and Cognitive Function",all,medicine,2021,2025,544,1225,2.252,1.178,1.912,0.00052,
+topic,T13106,"Neuroscience, Education and Cognitive Function",ai,ai_medicine,2017,2021,6,7,,5.184,,0.000234,too few
+topic,T13106,"Neuroscience, Education and Cognitive Function",ai,ai_medicine,2021,2025,7,47,,3.177,,0.000494,new
+topic,T13202,Pharmacology and Nanomedicine Research,all,medicine,2017,2021,43,106,2.465,1.116,2.209,5.3e-05,
+topic,T13202,Pharmacology and Nanomedicine Research,all,medicine,2021,2025,106,237,2.236,1.178,1.898,0.000101,
+topic,T13202,Pharmacology and Nanomedicine Research,ai,ai_medicine,2017,2021,0,1,,5.184,,3.3e-05,too few
+topic,T13202,Pharmacology and Nanomedicine Research,ai,ai_medicine,2021,2025,1,8,,3.177,,8.4e-05,too few
+topic,T12534,Protein Degradation and Inhibitors,all,medicine,2017,2021,224,496,2.214,1.116,1.984,0.000248,
+topic,T12534,Protein Degradation and Inhibitors,all,medicine,2021,2025,496,1103,2.224,1.178,1.888,0.000468,
+topic,T12534,Protein Degradation and Inhibitors,ai,ai_medicine,2017,2021,0,0,,5.184,,0.0,too few
+topic,T12534,Protein Degradation and Inhibitors,ai,ai_medicine,2021,2025,0,31,,3.177,,0.000326,new
+topic,T11243,Respiratory viral infections research,all,medicine,2017,2021,1206,1357,1.125,1.116,1.008,0.000678,
+topic,T11243,Respiratory viral infections research,all,medicine,2021,2025,1357,2745,2.023,1.178,1.717,0.001165,
+topic,T11243,Respiratory viral infections research,ai,ai_medicine,2017,2021,0,3,,5.184,,0.0001,too few
+topic,T11243,Respiratory viral infections research,ai,ai_medicine,2021,2025,3,12,,3.177,,0.000126,too few
+topic,T11977,Technology Use by Older Adults,all,medicine,2017,2021,1056,1337,1.266,1.116,1.134,0.000668,
+topic,T11977,Technology Use by Older Adults,all,medicine,2021,2025,1337,2657,1.987,1.178,1.687,0.001127,
+topic,T11977,Technology Use by Older Adults,ai,ai_medicine,2017,2021,4,30,,5.184,,0.001002,new
+topic,T11977,Technology Use by Older Adults,ai,ai_medicine,2021,2025,30,214,7.133,3.177,2.245,0.002251,
+topic,T12054,Menstrual Health and Disorders,all,medicine,2017,2021,1131,1730,1.53,1.116,1.371,0.000865,
+topic,T12054,Menstrual Health and Disorders,all,medicine,2021,2025,1730,3385,1.957,1.178,1.661,0.001436,
+topic,T12054,Menstrual Health and Disorders,ai,ai_medicine,2017,2021,1,3,,5.184,,0.0001,too few
+topic,T12054,Menstrual Health and Disorders,ai,ai_medicine,2021,2025,3,17,,3.177,,0.000179,too few
+topic,T14358,Healthcare Quality and Satisfaction,all,medicine,2017,2021,984,1347,1.369,1.116,1.227,0.000673,
+topic,T14358,Healthcare Quality and Satisfaction,all,medicine,2021,2025,1347,2577,1.913,1.178,1.624,0.001093,
+topic,T14358,Healthcare Quality and Satisfaction,ai,ai_medicine,2017,2021,0,0,,5.184,,0.0,too few
+topic,T14358,Healthcare Quality and Satisfaction,ai,ai_medicine,2021,2025,0,2,,3.177,,2.1e-05,too few
+topic,T12996,Bacterial Cancer Therapy,all,medicine,2017,2021,163,217,1.331,1.116,1.193,0.000108,
+topic,T12996,Bacterial Cancer Therapy,all,medicine,2021,2025,217,410,1.889,1.178,1.604,0.000174,
+topic,T12996,Bacterial Cancer Therapy,ai,ai_medicine,2017,2021,0,0,,5.184,,0.0,too few
+topic,T12996,Bacterial Cancer Therapy,ai,ai_medicine,2021,2025,0,6,,3.177,,6.3e-05,too few
+topic,T14053,Dengue and Mosquito Control Research,all,medicine,2017,2021,606,611,1.008,1.116,0.903,0.000305,
+topic,T14053,Dengue and Mosquito Control Research,all,medicine,2021,2025,611,1150,1.882,1.178,1.598,0.000488,
+topic,T14053,Dengue and Mosquito Control Research,ai,ai_medicine,2017,2021,0,0,,5.184,,0.0,too few
+topic,T14053,Dengue and Mosquito Control Research,ai,ai_medicine,2021,2025,0,3,,3.177,,3.2e-05,too few
+topic,T12422,Radiomics and Machine Learning in Medical Imaging,all,medicine,2017,2021,552,2137,3.871,1.116,3.469,0.001068,
+topic,T12422,Radiomics and Machine Learning in Medical Imaging,all,medicine,2021,2025,2137,4016,1.879,1.178,1.595,0.001704,
+topic,T12422,Radiomics and Machine Learning in Medical Imaging,ai,ai_medicine,2017,2021,82,885,10.793,5.184,2.082,0.029568,
+topic,T12422,Radiomics and Machine Learning in Medical Imaging,ai,ai_medicine,2021,2025,885,2354,2.66,3.177,0.837,0.024757,
+topic,T11943,Pharmacovigilance and Adverse Drug Reactions,all,medicine,2017,2021,1603,1612,1.006,1.116,0.901,0.000806,
+topic,T11943,Pharmacovigilance and Adverse Drug Reactions,all,medicine,2021,2025,1612,2962,1.837,1.178,1.559,0.001257,
+topic,T11943,Pharmacovigilance and Adverse Drug Reactions,ai,ai_medicine,2017,2021,26,49,1.885,5.184,0.364,0.001637,
+topic,T11943,Pharmacovigilance and Adverse Drug Reactions,ai,ai_medicine,2021,2025,49,571,11.653,3.177,3.668,0.006005,
+topic,T10408,Chronic Kidney Disease and Diabetes,all,medicine,2017,2021,3143,3395,1.08,1.116,0.968,0.001697,
+topic,T10408,Chronic Kidney Disease and Diabetes,all,medicine,2021,2025,3395,5523,1.627,1.178,1.381,0.002343,
+topic,T10408,Chronic Kidney Disease and Diabetes,ai,ai_medicine,2017,2021,3,23,,5.184,,0.000768,new
+topic,T10408,Chronic Kidney Disease and Diabetes,ai,ai_medicine,2021,2025,23,159,6.913,3.177,2.176,0.001672,
+topic,T10397,Nutrition and Health in Aging,all,medicine,2017,2021,2267,3395,1.498,1.116,1.342,0.001697,
+topic,T10397,Nutrition and Health in Aging,all,medicine,2021,2025,3395,5304,1.562,1.178,1.326,0.00225,
+topic,T10397,Nutrition and Health in Aging,ai,ai_medicine,2017,2021,0,23,,5.184,,0.000768,new
+topic,T10397,Nutrition and Health in Aging,ai,ai_medicine,2021,2025,23,151,6.565,3.177,2.066,0.001588,
+topic,T10157,Sports Performance and Training,all,medicine,2017,2021,6291,7905,1.257,1.116,1.126,0.003952,
+topic,T10157,Sports Performance and Training,all,medicine,2021,2025,7905,11701,1.48,1.178,1.256,0.004965,
+topic,T10157,Sports Performance and Training,ai,ai_medicine,2017,2021,17,40,,5.184,,0.001336,new
+topic,T10157,Sports Performance and Training,ai,ai_medicine,2021,2025,40,223,5.575,3.177,1.755,0.002345,
+topic,T10773,Extracellular vesicles in disease,all,medicine,2017,2021,1709,4248,2.486,1.116,2.228,0.002124,
+topic,T10773,Extracellular vesicles in disease,all,medicine,2021,2025,4248,6082,1.432,1.178,1.216,0.00258,
+topic,T10773,Extracellular vesicles in disease,ai,ai_medicine,2017,2021,3,26,,5.184,,0.000869,new
+topic,T10773,Extracellular vesicles in disease,ai,ai_medicine,2021,2025,26,163,6.269,3.177,1.973,0.001714,
+topic,T10207,Advanced biosensing and bioanalysis techniques,all,medicine,2017,2021,2946,3716,1.261,1.116,1.13,0.001858,
+topic,T10207,Advanced biosensing and bioanalysis techniques,all,medicine,2021,2025,3716,5048,1.358,1.178,1.153,0.002142,
+topic,T10207,Advanced biosensing and bioanalysis techniques,ai,ai_medicine,2017,2021,0,27,,5.184,,0.000902,new
+topic,T10207,Advanced biosensing and bioanalysis techniques,ai,ai_medicine,2021,2025,27,152,5.63,3.177,1.772,0.001599,
+topic,T10356,Orthodontics and Dentofacial Orthopedics,all,medicine,2017,2021,4849,5579,1.151,1.116,1.031,0.002789,
+topic,T10356,Orthodontics and Dentofacial Orthopedics,all,medicine,2021,2025,5579,7547,1.353,1.178,1.149,0.003202,
+topic,T10356,Orthodontics and Dentofacial Orthopedics,ai,ai_medicine,2017,2021,1,49,,5.184,,0.001637,new
+topic,T10356,Orthodontics and Dentofacial Orthopedics,ai,ai_medicine,2021,2025,49,295,6.02,3.177,1.895,0.003102,
+topic,T10257,Oral microbiology and periodontitis research,all,medicine,2017,2021,4410,5219,1.183,1.116,1.06,0.002609,
+topic,T10257,Oral microbiology and periodontitis research,all,medicine,2021,2025,5219,6682,1.28,1.178,1.087,0.002835,
+topic,T10257,Oral microbiology and periodontitis research,ai,ai_medicine,2017,2021,4,22,,5.184,,0.000735,new
+topic,T10257,Oral microbiology and periodontitis research,ai,ai_medicine,2021,2025,22,152,6.909,3.177,2.175,0.001599,
+topic,T10105,Osteoarthritis Treatment and Mechanisms,all,medicine,2017,2021,3454,3961,1.147,1.116,1.028,0.00198,
+topic,T10105,Osteoarthritis Treatment and Mechanisms,all,medicine,2021,2025,3961,5024,1.268,1.178,1.076,0.002132,
+topic,T10105,Osteoarthritis Treatment and Mechanisms,ai,ai_medicine,2017,2021,3,24,,5.184,,0.000802,new
+topic,T10105,Osteoarthritis Treatment and Mechanisms,ai,ai_medicine,2021,2025,24,141,5.875,3.177,1.849,0.001483,
+topic,T10183,Breast Cancer Treatment Studies,all,medicine,2017,2021,3686,4057,1.101,1.116,0.987,0.002028,
+topic,T10183,Breast Cancer Treatment Studies,all,medicine,2021,2025,4057,5004,1.233,1.178,1.047,0.002123,
+topic,T10183,Breast Cancer Treatment Studies,ai,ai_medicine,2017,2021,5,51,,5.184,,0.001704,new
+topic,T10183,Breast Cancer Treatment Studies,ai,ai_medicine,2021,2025,51,254,4.98,3.177,1.568,0.002671,
+topic,T11030,Scoliosis diagnosis and treatment,all,medicine,2017,2021,1832,2122,1.158,1.116,1.038,0.001061,
+topic,T11030,Scoliosis diagnosis and treatment,all,medicine,2021,2025,2122,2565,1.209,1.178,1.026,0.001088,
+topic,T11030,Scoliosis diagnosis and treatment,ai,ai_medicine,2017,2021,3,21,,5.184,,0.000702,new
+topic,T11030,Scoliosis diagnosis and treatment,ai,ai_medicine,2021,2025,21,108,5.143,3.177,1.619,0.001136,
+topic,T10158,Cancer Immunotherapy and Biomarkers,all,medicine,2017,2021,4049,7491,1.85,1.116,1.658,0.003745,
+topic,T10158,Cancer Immunotherapy and Biomarkers,all,medicine,2021,2025,7491,8999,1.201,1.178,1.02,0.003818,
+topic,T10158,Cancer Immunotherapy and Biomarkers,ai,ai_medicine,2017,2021,5,56,,5.184,,0.001871,new
+topic,T10158,Cancer Immunotherapy and Biomarkers,ai,ai_medicine,2021,2025,56,402,7.179,3.177,2.26,0.004228,
+topic,T10307,Head and Neck Cancer Studies,all,medicine,2017,2021,4162,4334,1.041,1.116,0.933,0.002167,
+topic,T10307,Head and Neck Cancer Studies,all,medicine,2021,2025,4334,4981,1.149,1.178,0.975,0.002113,
+topic,T10307,Head and Neck Cancer Studies,ai,ai_medicine,2017,2021,2,22,,5.184,,0.000735,new
+topic,T10307,Head and Neck Cancer Studies,ai,ai_medicine,2021,2025,22,165,7.5,3.177,2.361,0.001735,
+topic,T10329,Thyroid Cancer Diagnosis and Treatment,all,medicine,2017,2021,3281,3478,1.06,1.116,0.95,0.001739,
+topic,T10329,Thyroid Cancer Diagnosis and Treatment,all,medicine,2021,2025,3478,3922,1.128,1.178,0.958,0.001664,
+topic,T10329,Thyroid Cancer Diagnosis and Treatment,ai,ai_medicine,2017,2021,5,33,,5.184,,0.001103,new
+topic,T10329,Thyroid Cancer Diagnosis and Treatment,ai,ai_medicine,2021,2025,33,200,6.061,3.177,1.908,0.002103,
+topic,T10696,Gastric Cancer Management and Outcomes,all,medicine,2017,2021,3586,3078,0.858,1.116,0.769,0.001539,
+topic,T10696,Gastric Cancer Management and Outcomes,all,medicine,2021,2025,3078,3455,1.122,1.178,0.952,0.001466,
+topic,T10696,Gastric Cancer Management and Outcomes,ai,ai_medicine,2017,2021,1,22,,5.184,,0.000735,new
+topic,T10696,Gastric Cancer Management and Outcomes,ai,ai_medicine,2021,2025,22,144,6.545,3.177,2.06,0.001514,
+topic,T10285,Venous Thromboembolism Diagnosis and Management,all,medicine,2017,2021,3742,4143,1.107,1.116,0.992,0.002071,
+topic,T10285,Venous Thromboembolism Diagnosis and Management,all,medicine,2021,2025,4143,4574,1.104,1.178,0.937,0.001941,
+topic,T10285,Venous Thromboembolism Diagnosis and Management,ai,ai_medicine,2017,2021,2,24,,5.184,,0.000802,new
+topic,T10285,Venous Thromboembolism Diagnosis and Management,ai,ai_medicine,2021,2025,24,125,5.208,3.177,1.639,0.001315,
+topic,T10231,Pancreatic and Hepatic Oncology Research,all,medicine,2017,2021,3743,4177,1.116,1.116,1.0,0.002088,
+topic,T10231,Pancreatic and Hepatic Oncology Research,all,medicine,2021,2025,4177,4567,1.093,1.178,0.928,0.001938,
+topic,T10231,Pancreatic and Hepatic Oncology Research,ai,ai_medicine,2017,2021,2,27,,5.184,,0.000902,new
+topic,T10231,Pancreatic and Hepatic Oncology Research,ai,ai_medicine,2021,2025,27,170,6.296,3.177,1.982,0.001788,
+topic,T10073,Hepatocellular Carcinoma Treatment and Prognosis,all,medicine,2017,2021,4256,5360,1.259,1.116,1.128,0.00268,
+topic,T10073,Hepatocellular Carcinoma Treatment and Prognosis,all,medicine,2021,2025,5360,5605,1.046,1.178,0.888,0.002378,
+topic,T10073,Hepatocellular Carcinoma Treatment and Prognosis,ai,ai_medicine,2017,2021,3,48,,5.184,,0.001604,new
+topic,T10073,Hepatocellular Carcinoma Treatment and Prognosis,ai,ai_medicine,2021,2025,48,288,6.0,3.177,1.889,0.003029,

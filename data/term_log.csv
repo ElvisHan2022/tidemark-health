@@ -1,0 +1,106 @@
+date,list,id,label,action,reason,source
+2026-10-10,watchlist,ai_implementation,AI implementation science,added,Chosen by hand by the repo owner as a research area to follow; recorded here when this log started on 2026-12-07,hand
+2026-10-10,watchlist,algo_fairness,Algorithmic fairness,added,Chosen by hand by the repo owner as a research area to follow; recorded here when this log started on 2026-12-07,hand
+2026-10-10,watchlist,alzheimers,Alzheimer disease,added,Chosen by hand by the repo owner as a research area to follow; recorded here when this log started on 2026-12-07,hand
+2026-10-10,watchlist,ambient_scribe,Ambient scribes,added,Chosen by hand by the repo owner as a research area to follow; recorded here when this log started on 2026-12-07,hand
+2026-10-10,watchlist,cgm,Continuous glucose monitoring,added,Chosen by hand by the repo owner as a research area to follow; recorded here when this log started on 2026-12-07,hand
+2026-10-10,watchlist,dataset_shift,Dataset shift and monitoring,added,Chosen by hand by the repo owner as a research area to follow; recorded here when this log started on 2026-12-07,hand
+2026-10-10,watchlist,digital_biomarkers,Digital biomarkers,added,Chosen by hand by the repo owner as a research area to follow; recorded here when this log started on 2026-12-07,hand
+2026-10-10,watchlist,digital_phenotyping,Digital phenotyping,added,Chosen by hand by the repo owner as a research area to follow; recorded here when this log started on 2026-12-07,hand
+2026-10-10,watchlist,digital_twin,Digital twins,added,Chosen by hand by the repo owner as a research area to follow; recorded here when this log started on 2026-12-07,hand
+2026-10-10,watchlist,ecg,ECG AI,added,Chosen by hand by the repo owner as a research area to follow; recorded here when this log started on 2026-12-07,hand
+2026-10-10,watchlist,foundation_models,Health foundation models,added,Chosen by hand by the repo owner as a research area to follow; recorded here when this log started on 2026-12-07,hand
+2026-10-10,watchlist,hypertension,Hypertension,added,Chosen by hand by the repo owner as a research area to follow; recorded here when this log started on 2026-12-07,hand
+2026-10-10,watchlist,llm_med,LLMs in medicine,added,Chosen by hand by the repo owner as a research area to follow; recorded here when this log started on 2026-12-07,hand
+2026-10-10,watchlist,mci,Mild cognitive impairment,added,Chosen by hand by the repo owner as a research area to follow; recorded here when this log started on 2026-12-07,hand
+2026-10-10,watchlist,metformin,Metformin pharmacology,added,Chosen by hand by the repo owner as a research area to follow; recorded here when this log started on 2026-12-07,hand
+2026-10-10,watchlist,mipd,Model-informed precision dosing,added,Chosen by hand by the repo owner as a research area to follow; recorded here when this log started on 2026-12-07,hand
+2026-10-10,watchlist,pkpd,PK/PD pharmacometrics,added,Chosen by hand by the repo owner as a research area to follow; recorded here when this log started on 2026-12-07,hand
+2026-10-10,watchlist,ppg,Photoplethysmography,added,Chosen by hand by the repo owner as a research area to follow; recorded here when this log started on 2026-12-07,hand
+2026-10-10,watchlist,radiology,Radiology AI,added,Chosen by hand by the repo owner as a research area to follow; recorded here when this log started on 2026-12-07,hand
+2026-10-10,watchlist,readmission,Hospital readmission,added,Chosen by hand by the repo owner as a research area to follow; recorded here when this log started on 2026-12-07,hand
+2026-10-10,watchlist,rwe,Real-world evidence,added,Chosen by hand by the repo owner as a research area to follow; recorded here when this log started on 2026-12-07,hand
+2026-10-10,watchlist,sepsis,Sepsis prediction,added,Chosen by hand by the repo owner as a research area to follow; recorded here when this log started on 2026-12-07,hand
+2026-10-10,watchlist,t2d,Type 2 diabetes,added,Chosen by hand by the repo owner as a research area to follow; recorded here when this log started on 2026-12-07,hand
+2026-10-10,watchlist,tte,Target trial emulation,added,Chosen by hand by the repo owner as a research area to follow; recorded here when this log started on 2026-12-07,hand
+2026-10-10,watchlist,value_based,Value-based care,added,Chosen by hand by the repo owner as a research area to follow; recorded here when this log started on 2026-12-07,hand
+2026-10-10,watchlist,wearables,Wearable sensing,added,Chosen by hand by the repo owner as a research area to follow; recorded here when this log started on 2026-12-07,hand
+2026-12-07,backtest,ai_agent,AI agent OR AI agents OR agentic AI OR agentic workflow OR LLM agent OR LLM agents,added,"Chosen by hand as a term whose history is already known, to test the shape rules; expected emerging, take-off 2025",hand
+2026-12-07,backtest,ai_agent,,changed,"OpenAlex stems quoted single words, so ""agentic"" matched every paper with ""agent"" (74,268 in 2015). Fixed as a measurement bug before any shape was scored; expect and rise unchanged.",hand
+2026-12-07,backtest,alphafold,AlphaFold,added,"Chosen by hand as a term whose history is already known, to test the shape rules; expected s-curve, take-off 2021",hand
+2026-12-07,backtest,ambient_scribe,ambient scribe OR ambient documentation,added,"Chosen by hand as a term whose history is already known, to test the shape rules; expected emerging, take-off 2024",hand
+2026-12-07,backtest,bert,BERT model OR BioBERT OR ClinicalBERT OR PubMedBERT OR BERT-based,added,"Chosen by hand as a term whose history is already known, to test the shape rules; expected absorbed, take-off 2020",hand
+2026-12-07,backtest,bert,,changed,"""BERT"" matched the botanical author abbreviation ""Bert."" (Stevia rebaudiana (Bert.) Bertoni), 117 papers in 2015. Fixed as a measurement bug before any shape was scored; expect and rise unchanged.",hand
+2026-12-07,backtest,big_data,big data,added,"Chosen by hand as a term whose history is already known, to test the shape rules; expected absorbed, take-off 2013",hand
+2026-12-07,backtest,blockchain,blockchain,added,"Chosen by hand as a term whose history is already known, to test the shape rules; expected fad, take-off 2017",hand
+2026-12-07,backtest,chatgpt,ChatGPT,added,"Chosen by hand as a term whose history is already known, to test the shape rules; expected absorbed, take-off 2023",hand
+2026-12-07,backtest,cnn,convolutional neural network,added,"Chosen by hand as a term whose history is already known, to test the shape rules; expected absorbed, take-off 2017",hand
+2026-12-07,backtest,covid19,COVID-19,added,"Chosen by hand as a term whose history is already known, to test the shape rules; expected burst-plateau, take-off 2020",hand
+2026-12-07,backtest,crispr,CRISPR,added,"Chosen by hand as a term whose history is already known, to test the shape rules; expected s-curve, take-off 2014",hand
+2026-12-07,backtest,deep_learning,deep learning,added,"Chosen by hand as a term whose history is already known, to test the shape rules; expected s-curve, take-off 2016",hand
+2026-12-07,backtest,digital_twin,digital twin,added,"Chosen by hand as a term whose history is already known, to test the shape rules; expected s-curve, take-off 2021",hand
+2026-12-07,backtest,explainable_ai,explainable artificial intelligence,added,"Chosen by hand as a term whose history is already known, to test the shape rules; expected s-curve, take-off 2020",hand
+2026-12-07,backtest,federated_learning,federated learning,added,"Chosen by hand as a term whose history is already known, to test the shape rules; expected s-curve, take-off 2020",hand
+2026-12-07,backtest,foundation_model,foundation model,added,"Chosen by hand as a term whose history is already known, to test the shape rules; expected s-curve, take-off 2023",hand
+2026-12-07,backtest,generative_ai,generative artificial intelligence,added,"Chosen by hand as a term whose history is already known, to test the shape rules; expected s-curve, take-off 2023",hand
+2026-12-07,backtest,glp1,semaglutide OR tirzepatide,added,"Chosen by hand as a term whose history is already known, to test the shape rules; expected s-curve, take-off 2021",hand
+2026-12-07,backtest,graph_neural_network,graph neural network,added,"Chosen by hand as a term whose history is already known, to test the shape rules; expected s-curve, take-off 2021",hand
+2026-12-07,backtest,ibm_watson,IBM Watson,added,"Chosen by hand as a term whose history is already known, to test the shape rules; expected fad, take-off 2015",hand
+2026-12-07,backtest,internet_of_things,Internet of Things,added,"Chosen by hand as a term whose history is already known, to test the shape rules; expected absorbed, take-off 2016",hand
+2026-12-07,backtest,large_language_model,large language model,added,"Chosen by hand as a term whose history is already known, to test the shape rules; expected s-curve, take-off 2023",hand
+2026-12-07,backtest,metaverse,metaverse,added,"Chosen by hand as a term whose history is already known, to test the shape rules; expected fad, take-off 2022",hand
+2026-12-07,backtest,mrna_vaccine,mRNA vaccine,added,"Chosen by hand as a term whose history is already known, to test the shape rules; expected burst-plateau, take-off 2021",hand
+2026-12-07,backtest,polygenic_risk,polygenic risk score,added,"Chosen by hand as a term whose history is already known, to test the shape rules; expected s-curve, take-off 2018",hand
+2026-12-07,backtest,precision_medicine,precision medicine,added,"Chosen by hand as a term whose history is already known, to test the shape rules; expected steady, take-off 2015",hand
+2026-12-07,backtest,prior_authorization,prior authorization,added,"Chosen by hand as a term whose history is already known, to test the shape rules; expected steady",hand
+2026-12-07,backtest,rag,retrieval-augmented generation,added,"Chosen by hand as a term whose history is already known, to test the shape rules; expected emerging, take-off 2024",hand
+2026-12-07,backtest,random_forest,random forest,added,"Chosen by hand as a term whose history is already known, to test the shape rules; expected steady",hand
+2026-12-07,backtest,real_world_evidence,real-world evidence,added,"Chosen by hand as a term whose history is already known, to test the shape rules; expected steady, take-off 2017",hand
+2026-12-07,backtest,reinforcement_learning,reinforcement learning,added,"Chosen by hand as a term whose history is already known, to test the shape rules; expected steady",hand
+2026-12-07,backtest,revenue_cycle,revenue cycle,added,"Chosen by hand as a term whose history is already known, to test the shape rules; expected steady",hand
+2026-12-07,backtest,single_cell,single-cell RNA sequencing,added,"Chosen by hand as a term whose history is already known, to test the shape rules; expected s-curve, take-off 2017",hand
+2026-12-07,backtest,telemedicine,telemedicine OR telehealth,added,"Chosen by hand as a term whose history is already known, to test the shape rules; expected burst-plateau, take-off 2020",hand
+2026-12-07,backtest,value_based_care,value-based care,added,"Chosen by hand as a term whose history is already known, to test the shape rules; expected steady, take-off 2016",hand
+2026-12-07,backtest,vision_transformer,vision transformer,added,"Chosen by hand as a term whose history is already known, to test the shape rules; expected s-curve, take-off 2022",hand
+2026-12-07,backtest,wearable,wearable device OR wearable devices OR wearable sensor OR wearable sensors OR wearable technology OR wearables,added,"Chosen by hand as a term whose history is already known, to test the shape rules; expected steady",hand
+2026-12-07,backtest,wearable,,changed,"OpenAlex stems ""wearable"" to ""wear"", which matched tooth wear and implant wear papers. Fixed as a measurement bug before any shape was scored; expect and rise unchanged.",hand
+2026-12-07,backtest,xgboost,XGBoost,added,"Chosen by hand as a term whose history is already known, to test the shape rules; expected s-curve, take-off 2019",hand
+2026-12-07,backtest,zika,Zika,added,"Chosen by hand as a term whose history is already known, to test the shape rules; expected fad, take-off 2016",hand
+2026-12-07,data-picked,T10073,Hepatocellular Carcinoma Treatment and Prognosis,added,"#14 by ai growth, 2021-2025, against its baseline",topic_scan.py
+2026-12-07,data-picked,T10105,Osteoarthritis Treatment and Mechanisms,added,"#15 by ai growth, 2021-2025, against its baseline",topic_scan.py
+2026-12-07,data-picked,T10157,Sports Performance and Training,added,"#17 by ai growth, 2021-2025, against its baseline",topic_scan.py
+2026-12-07,data-picked,T10158,Cancer Immunotherapy and Biomarkers,added,"#4 by ai growth, 2021-2025, against its baseline",topic_scan.py
+2026-12-07,data-picked,T10183,Breast Cancer Treatment Studies,added,"#20 by ai growth, 2021-2025, against its baseline",topic_scan.py
+2026-12-07,data-picked,T10207,Advanced biosensing and bioanalysis techniques,added,"#16 by ai growth, 2021-2025, against its baseline",topic_scan.py
+2026-12-07,data-picked,T10231,Pancreatic and Hepatic Oncology Research,added,"#10 by ai growth, 2021-2025, against its baseline",topic_scan.py
+2026-12-07,data-picked,T10257,Oral microbiology and periodontitis research,added,"#7 by ai growth, 2021-2025, against its baseline",topic_scan.py
+2026-12-07,data-picked,T10285,Venous Thromboembolism Diagnosis and Management,added,"#18 by ai growth, 2021-2025, against its baseline",topic_scan.py
+2026-12-07,data-picked,T10307,Head and Neck Cancer Studies,added,"#3 by ai growth, 2021-2025, against its baseline",topic_scan.py
+2026-12-07,data-picked,T10329,Thyroid Cancer Diagnosis and Treatment,added,"#12 by ai growth, 2021-2025, against its baseline",topic_scan.py
+2026-12-07,data-picked,T10356,Orthodontics and Dentofacial Orthopedics,added,"#13 by ai growth, 2021-2025, against its baseline",topic_scan.py
+2026-12-07,data-picked,T10397,Nutrition and Health in Aging,added,"#8 by ai growth, 2021-2025, against its baseline",topic_scan.py
+2026-12-07,data-picked,T10408,Chronic Kidney Disease and Diabetes,added,"#6 by ai growth, 2021-2025, against its baseline",topic_scan.py
+2026-12-07,data-picked,T10696,Gastric Cancer Management and Outcomes,added,"#9 by ai growth, 2021-2025, against its baseline",topic_scan.py
+2026-12-07,data-picked,T10773,Extracellular vesicles in disease,added,"#11 by ai growth, 2021-2025, against its baseline",topic_scan.py
+2026-12-07,data-picked,T11030,Scoliosis diagnosis and treatment,added,"#19 by ai growth, 2021-2025, against its baseline",topic_scan.py
+2026-12-07,data-picked,T11243,Respiratory viral infections research,added,"#14 by growth, 2021-2025, against its baseline",topic_scan.py
+2026-12-07,data-picked,T11297,Ferroptosis and cancer prognosis,added,"#3 by growth, 2021-2025, against its baseline",topic_scan.py
+2026-12-07,data-picked,T11396,Artificial Intelligence in Healthcare,added,"#7 by growth, 2021-2025, against its baseline",topic_scan.py
+2026-12-07,data-picked,T11636,Artificial Intelligence in Healthcare and Education,added,"#1 by growth; #2 by ai growth, 2021-2025, against its baseline",topic_scan.py
+2026-12-07,data-picked,T11767,Poxvirus research and outbreaks,added,"#2 by growth, 2021-2025, against its baseline",topic_scan.py
+2026-12-07,data-picked,T11943,Pharmacovigilance and Adverse Drug Reactions,added,"#1 by ai growth, 2021-2025, against its baseline",topic_scan.py
+2026-12-07,data-picked,T11977,Technology Use by Older Adults,added,"#15 by growth; #5 by ai growth, 2021-2025, against its baseline",topic_scan.py
+2026-12-07,data-picked,T12054,Menstrual Health and Disorders,added,"#16 by growth, 2021-2025, against its baseline",topic_scan.py
+2026-12-07,data-picked,T12422,Radiomics and Machine Learning in Medical Imaging,added,"#20 by growth, 2021-2025, against its baseline",topic_scan.py
+2026-12-07,data-picked,T12534,Protein Degradation and Inhibitors,added,"#13 by growth, 2021-2025, against its baseline",topic_scan.py
+2026-12-07,data-picked,T12539,Pharmacology and Obesity Treatment,added,"#6 by growth, 2021-2025, against its baseline",topic_scan.py
+2026-12-07,data-picked,T12654,Xenotransplantation and immune response,added,"#10 by growth, 2021-2025, against its baseline",topic_scan.py
+2026-12-07,data-picked,T12996,Bacterial Cancer Therapy,added,"#18 by growth, 2021-2025, against its baseline",topic_scan.py
+2026-12-07,data-picked,T13106,"Neuroscience, Education and Cognitive Function",added,"#11 by growth, 2021-2025, against its baseline",topic_scan.py
+2026-12-07,data-picked,T13202,Pharmacology and Nanomedicine Research,added,"#12 by growth, 2021-2025, against its baseline",topic_scan.py
+2026-12-07,data-picked,T13243,Innovation in Digital Healthcare Systems,added,"#9 by growth, 2021-2025, against its baseline",topic_scan.py
+2026-12-07,data-picked,T14053,Dengue and Mosquito Control Research,added,"#19 by growth, 2021-2025, against its baseline",topic_scan.py
+2026-12-07,data-picked,T14090,Health and Conflict Studies,added,"#8 by growth, 2021-2025, against its baseline",topic_scan.py
+2026-12-07,data-picked,T14358,Healthcare Quality and Satisfaction,added,"#17 by growth, 2021-2025, against its baseline",topic_scan.py
+2026-12-07,data-picked,T14416,"Health, Technology, Consumer Behavior",added,"#5 by growth, 2021-2025, against its baseline",topic_scan.py
+2026-12-07,data-picked,T14495,Public Health and Nutrition,added,"#4 by growth, 2021-2025, against its baseline",topic_scan.py
