@@ -420,14 +420,15 @@ function drawTopics(D) {
   }
 
   const lede = el("p", { class: "big", text: `${T.length.toLocaleString()} health topics ranked with nobody choosing. ${counts["Hot and contested"].toLocaleString()} are hot and contested (fast-growing and already crowded with AI work) and ${counts["Blooming"].toLocaleString()} are blooming (fast-growing, little AI work yet).` });
-  const sub = el("p", { class: "muted", text: `Growth is ${s} to ${e}. All of medicine grew ${med ? fmtX(+med.baseline_growth) : "–"} and AI in medicine ${med ? fmtX(+med.growth) : "–"} in the same years. Larger dots are the picked topics, which get yearly counts and shapes.` });
+  const nTide = T.filter(t => t.ai_excess != null && t.ai_excess > 1).length, nAI = T.filter(t => t.ai_excess != null).length;
+  const sub = el("p", {}, `Two baselines, because AI is itself a rising tide. From ${s} to ${e} all of medicine grew ${med ? fmtX(+med.baseline_growth) : "–"}, but AI in medicine grew ${med ? fmtX(+med.growth) : "–"}. So a topic's papers are compared with all of medicine, and its AI papers with all AI in medicine. Of the ${nAI.toLocaleString()} topics with enough AI papers to measure, `, el("b", { text: `${nTide.toLocaleString()} are outpacing the AI tide` }), `: their AI papers grew faster than ${med ? fmtX(+med.growth) : "AI in medicine"}. Larger dots are the picked topics (the top ${tm.picks || 20} on each comparison), which get yearly counts and shapes.`);
 
   // table: top by default, every topic searchable
   const cols = [
     { k: "label", t: "Topic", l: true, s: t => t.label, f: t => el("span", {}, el("a", { href: `https://openalex.org/${t.id}`, target: "_blank", rel: "noopener", text: t.label }), el("span", { class: "sub", text: t.subfield })) },
     { k: "n_end", t: `Papers ${e}`, s: t => t.n_end, f: t => fmtN(t.n_end) },
     { k: "excess", t: "Growth vs medicine", s: t => t.excess ?? -1, f: t => excessT(t.excess, t.n_start, t.n_end) },
-    { k: "ai_excess", t: "AI growth vs AI", s: t => t.ai_excess ?? -1, f: t => excessT(t.ai_excess, t.ai_start, t.ai_end) },
+    { k: "ai_excess", t: "AI growth vs AI tide", s: t => t.ai_excess ?? -1, f: t => excessT(t.ai_excess, t.ai_start, t.ai_end) },
     { k: "ai_share_end", t: "AI share", s: t => t.ai_share_end, f: t => fmtPct(t.ai_share_end) },
     { k: "quadrant", t: "Region", l: true, s: t => region(t.quadrant).name, f: t => el("span", {}, el("i", { class: "sw", style: `background:var(${region(t.quadrant).v})` }), region(t.quadrant).name) },
     { k: "shape", t: "Shape", l: true, s: t => topicShape(D, t.id) || "", f: t => topicShape(D, t.id) || "" },
@@ -438,14 +439,15 @@ function drawTopics(D) {
   const search = el("input", { type: "search", placeholder: "Find a topic", "aria-label": "Find a topic", class: "find" });
   const only = el("div", { class: "filter", role: "group", "aria-label": "Which topics" });
   let view = "all";
-  const views = [["all", "All topics"], ["picked", "Picked"], ...REGIONS.slice(0, 2).map(r => [r.key, r.name])];
-  only.replaceChildren(...views.map(([k, t]) => el("button", { type: "button", "data-key": k, text: t, onclick: () => { view = k; render(); } })));
+  const aiTide = t => t.ai_excess != null && t.ai_excess > 1;
+  const views = [["all", "All topics"], ["ai-tide", "Outpacing the AI tide"], ["picked", "Picked"], ...REGIONS.slice(0, 2).map(r => [r.key, r.name])];
+  only.replaceChildren(...views.map(([k, t]) => el("button", { type: "button", "data-key": k, text: t, onclick: () => { view = k; if (k === "ai-tide") { sortK = "ai_excess"; asc = false; } render(); } })));
   search.addEventListener("input", () => { find = search.value.trim().toLowerCase(); render(); });
   more.addEventListener("click", () => { limit = limit ? 0 : 25; render(); });
   function render() {
     for (const b of only.children) b.setAttribute("aria-pressed", b.dataset.key === view);
     const c = cols.find(c => c.k === sortK);
-    let rows = T.filter(t => view === "all" || (view === "picked" ? t.picked : t.quadrant === view))
+    let rows = T.filter(t => view === "all" || (view === "ai-tide" ? aiTide(t) : view === "picked" ? t.picked : t.quadrant === view))
       .filter(t => !find || `${t.label} ${t.subfield} ${t.field}`.toLowerCase().includes(find))
       .sort((a, b) => { const x = c.s(a), y = c.s(b); return (x < y ? -1 : x > y ? 1 : 0) * (asc ? 1 : -1); });
     const n = rows.length;
