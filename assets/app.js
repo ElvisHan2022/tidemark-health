@@ -412,7 +412,7 @@ function drawTopics(D) {
   const order = [...T].filter(t => t.momentum != null).sort((a, b) => (a.picked ? 1 : 0) - (b.picked ? 1 : 0));
   for (const t of order) {
     const c = el("circle", { cx: X(t.crowding), cy: Y(t.momentum), r: t.picked ? 4.5 : 2, class: t.picked ? "tp picked" : "tp", style: `fill:var(${region(t.quadrant).v})` });
-    const say = `${t.label}${t.picked ? ` (${t.picked})` : ""}: ${region(t.quadrant).name}, growth ${excessT(t.excess, t.n_start)} vs medicine`;
+    const say = `${t.label}${t.picked ? ` (${t.picked})` : ""}: ${region(t.quadrant).name}, growth ${excessT(t.excess, t.n_start, t.n_end)} vs medicine`;
     c.addEventListener("pointerenter", ev => { tip.textContent = say; tip.hidden = false; tip.style.left = `${ev.clientX + 12}px`; tip.style.top = `${ev.clientY + 12}px`; });
     c.addEventListener("pointerleave", () => { tip.hidden = true; });
     c.append(el("title", { text: say }));
@@ -426,8 +426,8 @@ function drawTopics(D) {
   const cols = [
     { k: "label", t: "Topic", l: true, s: t => t.label, f: t => el("span", {}, el("a", { href: `https://openalex.org/${t.id}`, target: "_blank", rel: "noopener", text: t.label }), el("span", { class: "sub", text: t.subfield })) },
     { k: "n_end", t: `Papers ${e}`, s: t => t.n_end, f: t => fmtN(t.n_end) },
-    { k: "excess", t: "Growth vs medicine", s: t => t.excess ?? -1, f: t => excessT(t.excess, t.n_start) },
-    { k: "ai_excess", t: "AI growth vs AI", s: t => t.ai_excess ?? -1, f: t => excessT(t.ai_excess, t.ai_start) },
+    { k: "excess", t: "Growth vs medicine", s: t => t.excess ?? -1, f: t => excessT(t.excess, t.n_start, t.n_end) },
+    { k: "ai_excess", t: "AI growth vs AI", s: t => t.ai_excess ?? -1, f: t => excessT(t.ai_excess, t.ai_start, t.ai_end) },
     { k: "ai_share_end", t: "AI share", s: t => t.ai_share_end, f: t => fmtPct(t.ai_share_end) },
     { k: "quadrant", t: "Region", l: true, s: t => region(t.quadrant).name, f: t => el("span", {}, el("i", { class: "sw", style: `background:var(${region(t.quadrant).v})` }), region(t.quadrant).name) },
     { k: "shape", t: "Shape", l: true, s: t => topicShape(D, t.id) || "", f: t => topicShape(D, t.id) || "" },
@@ -466,7 +466,7 @@ function drawTopics(D) {
     el("p", { class: "muted small" }, "Growth is papers in ", String(e), " divided by papers in ", String(s), ", then divided by the same ratio for its baseline: 1.0 kept pace. Source: ", el("a", { href: "data/topics.csv", text: "topics.csv" }), "."));
 }
 
-const excessT = (v, n0) => (v == null ? (n0 != null && n0 < 20 ? "new" : "–") : fmtX(v));
+const excessT = (v, n0, n1) => (v != null ? fmtX(v) : n1 >= 20 ? "new" : "too few");   // mirrors growth.csv notes
 const topicShape = (D, id) => D.shapes.find(r => r.level === "topic" && r.id === id && r.kind === "all")?.shape;
 
 function drawLog(D) {
