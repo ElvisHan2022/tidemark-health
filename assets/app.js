@@ -56,8 +56,12 @@ async function load() {
     if (r.level === "term") termLabels[r.id] = r.label;
   }
   for (const s of Object.values(series)) s.sort((a, b) => a.year - b.year);
+  // Files added later are optional, so an older export still loads.
+  const opt = f => get(f).then(parseCSV).catch(() => []);
+  const [topics, termLog] = await Promise.all([opt("topics.csv"), opt("term_log.csv")]);
+  for (const t of topics) for (const k of ["n_start", "n_end", "growth", "excess", "ai_start", "ai_end", "ai_growth", "ai_excess", "ai_share_end", "momentum", "crowding", "whitespace"]) t[k] = num(t[k]);
   for (const f of fields) for (const k of ["momentum", "crowding", "whitespace", "evidence_maturity", "growth", "ai_growth", "arxiv_growth", "ai_share_2025", "rct_index", "opportunity"]) f[k] = num(f[k]);
-  return { meta, terms, fields, growth, shapes, history, series, backtest, termLabels };
+  return { meta, terms, fields, growth, shapes, history, series, backtest, termLabels, topics, termLog };
 }
 
 // ---------- formatting ----------
@@ -377,6 +381,119 @@ function drawFieldShapes(D, state) {
   });
 }
 
+// ---------- Picked by the data ----------
+
+function drawTopics(D) {
+  const box = $("#topics-body"), T = D.topics;
+  if (!T.length) {
+    box.replaceChildren(el("p", { class: "muted", text: "The first ranking of every OpenAlex topic has not been exported yet. It arrives with the next data refresh; until then the watchlist below is the only map." }));
+    return;
+  }
+  const tm = D.meta.topics || { window: D.meta.growth.windows.at(-1) };
+  const [s, e] = tm.window;
+  const med = D.growth.find(r => r.id === "ai_medicine" && +r.start === s && +r.end === e);
+  const counts = Object.fromEntries(REGIONS.map(r => [r.key, T.filter(t => t.quadrant === r.key).length]));
+  const tip = $("#tip");
+
+  // map of every ranked topic: small dots, the picked ones larger
+  const w = Math.max(320, box.clientWidth || 760), narrow = w < 600;
+  const h = Math.round(narrow ? w * 1.1 : w * 0.6), pad = narrow ? 30 : 46;
+  const X = v => pad + v / 100 * (w - 2 * pad), Y = v => h - pad - v / 100 * (h - 2 * pad);
+  const svg = el("svg", { viewBox: `0 0 ${w} ${h}`, width: w, height: h, class: "topicmap", role: "img", "aria-label": `${T.length} topics placed by crowding and momentum` },
+    el("rect", { x: X(0), y: Y(100), width: X(100) - X(0), height: Y(0) - Y(100), class: "frame" }),
+    el("line", { x1: X(50), x2: X(50), y1: Y(0), y2: Y(100), class: "mid" }),
+    el("line", { x1: X(0), x2: X(100), y1: Y(50), y2: Y(50), class: "mid" }),
+    el("text", { x: X(1.5), y: Y(97), class: "qlabel", text: "Blooming" }),
+    el("text", { x: X(98.5), y: Y(97), class: "qlabel", "text-anchor": "end", text: "Hot and contested" }),
+    el("text", { x: X(1.5), y: Y(2), class: "qlabel", text: "Quiet or dormant" }),
+    el("text", { x: X(98.5), y: Y(2), class: "qlabel", "text-anchor": "end", text: "Crowded, slowing" }),
+    el("text", { x: w / 2, y: h - 8, "text-anchor": "middle", text: "Crowding: rank of AI papers →" }),
+    el("text", { x: 12, y: h / 2, "text-anchor": "middle", transform: `rotate(-90 12 ${h / 2})`, text: "Momentum: rank of growth →" }));
+  const order = [...T].filter(t => t.momentum != null).sort((a, b) => (a.picked ? 1 : 0) - (b.picked ? 1 : 0));
+  for (const t of order) {
+    const c = el("circle", { cx: X(t.crowding), cy: Y(t.momentum), r: t.picked ? 4.5 : 2, class: t.picked ? "tp picked" : "tp", style: `fill:var(${region(t.quadrant).v})` });
+    const say = `${t.label}${t.picked ? ` (${t.picked})` : ""}: ${region(t.quadrant).name}, growth ${excessT(t.excess, t.n_start)} vs medicine`;
+    c.addEventListener("pointerenter", ev => { tip.textContent = say; tip.hidden = false; tip.style.left = `${ev.clientX + 12}px`; tip.style.top = `${ev.clientY + 12}px`; });
+    c.addEventListener("pointerleave", () => { tip.hidden = true; });
+    c.append(el("title", { text: say }));
+    svg.append(c);
+  }
+
+  const lede = el("p", { class: "big", text: `${T.length.toLocaleString()} health topics ranked with nobody choosing. ${counts["Hot and contested"].toLocaleString()} are hot and contested (fast-growing and already crowded with AI work) and ${counts["Blooming"].toLocaleString()} are blooming (fast-growing, little AI work yet).` });
+  const sub = el("p", { class: "muted", text: `Growth is ${s} to ${e}. All of medicine grew ${med ? fmtX(+med.baseline_growth) : "–"} and AI in medicine ${med ? fmtX(+med.growth) : "–"} in the same years. Larger dots are the picked topics, which get yearly counts and shapes.` });
+
+  // table: top by default, every topic searchable
+  const cols = [
+    { k: "label", t: "Topic", l: true, s: t => t.label, f: t => el("span", {}, el("a", { href: `https://openalex.org/${t.id}`, target: "_blank", rel: "noopener", text: t.label }), el("span", { class: "sub", text: t.subfield })) },
+    { k: "n_end", t: `Papers ${e}`, s: t => t.n_end, f: t => fmtN(t.n_end) },
+    { k: "excess", t: "Growth vs medicine", s: t => t.excess ?? -1, f: t => excessT(t.excess, t.n_start) },
+    { k: "ai_excess", t: "AI growth vs AI", s: t => t.ai_excess ?? -1, f: t => excessT(t.ai_excess, t.ai_start) },
+    { k: "ai_share_end", t: "AI share", s: t => t.ai_share_end, f: t => fmtPct(t.ai_share_end) },
+    { k: "quadrant", t: "Region", l: true, s: t => region(t.quadrant).name, f: t => el("span", {}, el("i", { class: "sw", style: `background:var(${region(t.quadrant).v})` }), region(t.quadrant).name) },
+    { k: "shape", t: "Shape", l: true, s: t => topicShape(D, t.id) || "", f: t => topicShape(D, t.id) || "" },
+  ];
+  let sortK = "excess", asc = false, limit = 25, find = "";
+  const table = el("table", { class: "data static" });
+  const more = el("button", { type: "button", class: "tool" });
+  const search = el("input", { type: "search", placeholder: "Find a topic", "aria-label": "Find a topic", class: "find" });
+  const only = el("div", { class: "filter", role: "group", "aria-label": "Which topics" });
+  let view = "all";
+  const views = [["all", "All topics"], ["picked", "Picked"], ...REGIONS.slice(0, 2).map(r => [r.key, r.name])];
+  only.replaceChildren(...views.map(([k, t]) => el("button", { type: "button", "data-key": k, text: t, onclick: () => { view = k; render(); } })));
+  search.addEventListener("input", () => { find = search.value.trim().toLowerCase(); render(); });
+  more.addEventListener("click", () => { limit = limit ? 0 : 25; render(); });
+  function render() {
+    for (const b of only.children) b.setAttribute("aria-pressed", b.dataset.key === view);
+    const c = cols.find(c => c.k === sortK);
+    let rows = T.filter(t => view === "all" || (view === "picked" ? t.picked : t.quadrant === view))
+      .filter(t => !find || `${t.label} ${t.subfield} ${t.field}`.toLowerCase().includes(find))
+      .sort((a, b) => { const x = c.s(a), y = c.s(b); return (x < y ? -1 : x > y ? 1 : 0) * (asc ? 1 : -1); });
+    const n = rows.length;
+    if (limit) rows = rows.slice(0, limit);
+    table.replaceChildren(
+      el("caption", { class: "visually-hidden", text: "Every ranked topic, sortable" }),
+      el("thead", {}, el("tr", {}, cols.map(c => el("th", { scope: "col", class: c.l ? "l" : null, "aria-sort": c.k === sortK ? (asc ? "ascending" : "descending") : null },
+        el("button", { type: "button", text: c.t, onclick: () => { asc = sortK === c.k ? !asc : !!c.l; sortK = c.k; render(); } }))))),
+      el("tbody", {}, rows.map(t => el("tr", {}, cols.map((c, i) => el(i ? "td" : "th", { class: c.l ? "l" : null, scope: i ? null : "row" }, c.f(t)))))));
+    more.textContent = limit && n > limit ? `show all ${n.toLocaleString()}` : n > 25 ? "show fewer" : "";
+    more.hidden = n <= 25;
+  }
+  render();
+  box.replaceChildren(lede, sub, el("figure", { class: "chart" }, svg,
+    el("figcaption", { text: `Every OpenAlex topic in the Life and Health Sciences with enough papers, placed the same way as the watchlist map. Ranks are among these topics only. Source: OpenAlex, topics.csv.` })),
+    el("div", { class: "map-bar" }, only, search),
+    el("div", { class: "table-wrap" }, table), more,
+    el("p", { class: "muted small" }, "Growth is papers in ", String(e), " divided by papers in ", String(s), ", then divided by the same ratio for its baseline: 1.0 kept pace. Source: ", el("a", { href: "data/topics.csv", text: "topics.csv" }), "."));
+}
+
+const excessT = (v, n0) => (v == null ? (n0 != null && n0 < 20 ? "new" : "–") : fmtX(v));
+const topicShape = (D, id) => D.shapes.find(r => r.level === "topic" && r.id === id && r.kind === "all")?.shape;
+
+function drawLog(D) {
+  const L = D.termLog, t = $("#log-table");
+  if (!L.length) { t.replaceChildren(el("li", { class: "muted", text: "The log arrives with the next data export." })); return; }
+  const lists = [...new Set(L.map(r => r.list))];
+  let active = "all";
+  const NAMES = { "data-picked": "Picked by the data", watchlist: "Watchlist", backtest: "Backtest", suggested: "Suggested" };
+  let all = false;
+  const render = () => {
+    for (const b of $("#log-filter").children) b.setAttribute("aria-pressed", b.dataset.key === active);
+    const rows = L.filter(r => active === "all" || r.list === active).slice().reverse();
+    const shown = all ? rows : rows.slice(0, 12);
+    t.replaceChildren(...shown.map(r => el("li", {},
+      el("time", { datetime: r.date, text: r.date }),
+      el("b", { text: `${r.label || r.id}` }), ` ${r.action}, ${(NAMES[r.list] || r.list).toLowerCase()}. `,
+      /^https?:/.test(r.source) ? el("a", { href: r.source, text: r.reason }) : r.reason.replace(/([^.])$/, "$1."))));
+    more.hidden = rows.length <= 12;
+    more.textContent = all ? "show fewer" : `show all ${rows.length}`;
+  };
+  const more = el("button", { type: "button", class: "tool", onclick: () => { all = !all; render(); } });
+  t.after(more);
+  $("#log-filter").replaceChildren(...["all", ...lists].map(k => el("button", { type: "button", "data-key": k,
+    text: `${k === "all" ? "All" : NAMES[k] || k} (${k === "all" ? L.length : L.filter(r => r.list === k).length})`, onclick: () => { active = k; render(); } })));
+  render();
+}
+
 // ---------- Methodology ----------
 
 function drawMethod(D) {
@@ -447,7 +564,13 @@ function drawMethod(D) {
   );
 
   // change log
+  const tm = m.topics || { min_papers: 200, picks: 20, window: m.growth.windows.at(-1) };
+  $("#t-min").textContent = tm.min_papers; $("#t-picks").textContent = tm.picks;
+  for (const n of document.querySelectorAll(".t-start")) n.textContent = tm.window[0];
+  for (const n of document.querySelectorAll(".t-end")) n.textContent = tm.window[1];
+
   const log = [
+    { date: "2026-12-07", what: "Added a ranking of every OpenAlex health topic, so the list of fast-growing areas no longer depends on which fields were chosen by hand. The 26 hand-chosen fields are now labelled as a watchlist, every addition is logged with its reason, and anyone can count their own term on Explore a term." },
     { date: m.exported, what: "First public export of the counts, growth, shapes and backtest." },
     { date: D.terms.frozen, what: `Backtest expectations frozen for ${D.terms.terms.length} terms, before any count was fetched.` },
     ...(D.terms.amendments || []).map(a => ({ date: a.date, what: `${termLabel(a.term)}: ${a.reason}` })),
@@ -490,7 +613,9 @@ async function main() {
   const want = location.hash.match(/^#field=([\w-]+)/)?.[1];
   if (want) history.replaceState(null, "", "#academia");
   setupTabs();
-  drawTide(D); legend(); drawTable(D, state); drawFieldShapes(D, state); drawMethod(D);
+  drawTide(D); drawTopics(D); legend(); drawTable(D, state); drawFieldShapes(D, state); drawMethod(D); drawLog(D);
+  import("./explore.js").then(x => x.mount($("#explore"), D, { el, lineChart, fmtX, fmtPct, fmtN, SHAPE_SAY }))
+    .catch(err => { console.error(err); $("#ex-out").textContent = "The search could not load in this browser."; });
   setupMapViews(D, state);
   if (want) state.select(want, true);
 }

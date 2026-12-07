@@ -37,6 +37,7 @@
     <p class="muted small" id="stamp">Beta. Loading data…</p>
     <nav class="tabs" aria-label="Sections">
       <a href="#academia" data-tab="academia">Academia</a>
+      <a href="#explore" data-tab="explore">Explore a term</a>
       <a href="#methodology" data-tab="methodology">Methodology</a>
       <span class="soon" title="Planned: health trade press, incubators, VC funds and funding rounds">Media, soon</span>
     </nav>
@@ -61,10 +62,18 @@
     </div>
   </div>
 
+  <div class="sec" id="topics-sec">
+    <h2>Picked by the data</h2>
+    <div id="topics">
+      <p>OpenAlex sorts every paper into one of about 4,500 topics with its own classifier. Here every health topic is ranked the same way, by how fast it grew against all of medicine, so nobody chose what appears. <a href="#who-chooses">How topics are picked</a>.</p>
+      <div id="topics-body"><p class="muted">Loading…</p></div>
+    </div>
+  </div>
+
   <div class="sec">
-    <h2>Field map</h2>
+    <h2>Watchlist map</h2>
     <div>
-      <p>Twenty-six research areas, placed by how fast they are growing (momentum) and how much AI work is already in them (crowding). Pick a field to see its history.</p>
+      <p>Twenty-six research areas <b>chosen by hand</b> to follow, placed by how fast they are growing (momentum) and how much AI work is already in them (crowding). Because the list was chosen, its regions say how these fields compare with each other, not where all of medicine is moving; the ranking above does that. Pick a field to see its history.</p>
       <div class="map-bar">
         <div class="switch" role="group" aria-label="Map view">
           <button type="button" data-view="3d" aria-pressed="false">3D</button>
@@ -87,7 +96,7 @@
       <details class="read">
         <summary>How to read the map</summary>
         <p><b>Momentum</b> (up) is how fast a field's papers grew from 2021 to 2025, ranked against the other 25 fields. <b>Crowding</b> (right) is how many AI papers the field had in 2025, ranked the same way. In 3D, the third axis is <b>whitespace</b>: how many papers a field has for each AI paper, so a deep point is a large field with little AI in it yet.</p>
-        <p>All three are ranks from 0 to 100 among these 26 fields only, so they say where a field sits relative to the others, not how big it is. The lines at 50 split the map into four regions. Low-momentum, uncrowded fields with high whitespace are labelled dormant whitespace; that can mean an open gap or a field where AI is hard to use. The <a href="#methodology">Methodology</a> tab has the details.</p>
+        <p>All three are ranks from 0 to 100 among these 26 hand-picked fields only, so they say where a field sits relative to the others, not how big it is. The lines at 50 split the map into four regions. Low-momentum, uncrowded fields with high whitespace are labelled dormant whitespace; that can mean an open gap or a field where AI is hard to use. The <a href="#methodology">Methodology</a> tab has the details.</p>
       </details>
     </div>
   </div>
@@ -100,7 +109,7 @@
   </div>
 
   <div class="sec">
-    <h2>All fields</h2>
+    <h2>All watchlist fields</h2>
     <div>
       <p class="muted small">Click a column heading to sort. Growth is papers in 2025 divided by papers in 2021; "vs medicine" divides that by how much all of medicine grew (<span class="med-growth"></span>), so 1.0 means it kept pace.</p>
       <div class="table-wrap"><table id="fields-table" class="data"></table></div>
@@ -118,6 +127,63 @@
   </div>
 </section>
 
+<!-- ================= Explore ================= -->
+<section id="explore" class="tab" aria-labelledby="h-explore" hidden>
+  <h2 class="visually-hidden" id="h-explore">Explore a term</h2>
+
+  <div class="sec">
+    <h2>Your term</h2>
+    <div>
+      <p>Count any term the way the map counts its fields, and see whether it grew faster than medicine as a whole. Your browser asks <a href="https://openalex.org">OpenAlex</a> directly: Tidemark does not see or keep your search, and it never changes the map.</p>
+      <form class="ex-form" autocomplete="off">
+        <label for="ex-q" class="visually-hidden">Term to count</label>
+        <input id="ex-q" name="q" type="search" placeholder='e.g. "digital twin"' required maxlength="300">
+        <button type="submit">Count</button>
+        <div class="ex-opts">
+          <label><input type="checkbox" name="ai"> only papers that also use an AI term</label>
+          <label>compare with
+            <select name="base"><option value="medicine">all of medicine</option><option value="ai">all AI in medicine</option></select>
+          </label>
+        </div>
+      </form>
+      <p class="muted small">Examples: <button type="button" class="linkish" data-example='"digital twin"'>"digital twin"</button>, <button type="button" class="linkish" data-example='"federated learning"'>"federated learning"</button>, <button type="button" class="linkish" data-example='"social prescribing"'>"social prescribing"</button>, <button type="button" class="linkish" data-example='"blockchain"'>"blockchain"</button>.</p>
+      <div id="ex-out" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>Tips</h2>
+    <div>
+      <ul class="plain">
+        <li>Put phrases in quotes: <code>"sepsis prediction"</code> finds the phrase, <code>sepsis prediction</code> finds papers with both words anywhere.</li>
+        <li>OpenAlex shortens single quoted words to their stem, so <code>"agentic"</code> also matches "agent". Two-word phrases avoid this.</li>
+        <li>AND, OR and NOT work, in capitals: <code>"heart failure" AND "wearable sensor"</code>. Commas are removed.</li>
+        <li>A phrase finds papers that use the words, not every paper about the idea. Try the synonyms too.</li>
+        <li>Compare AI methods (transformers, federated learning) with all AI in medicine, and everything else with all of medicine, as the map does.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>Limits</h2>
+    <div>
+      <p>OpenAlex gives every connection a small free daily allowance, roughly a hundred searches, reset at midnight UTC. Results are kept in your browser for a week, so repeating a search costs nothing. If you run out, a free <a href="https://help.openalex.org/api/authentication/">OpenAlex key</a> gives ten times as many.</p>
+      <details class="read">
+        <summary>Use your own OpenAlex key</summary>
+        <p class="small">The key is saved only in this browser and sent only to api.openalex.org.</p>
+        <p><label for="ex-key" class="visually-hidden">OpenAlex key</label><input id="ex-key" type="password" placeholder="your OpenAlex key" autocomplete="off"> <button type="button" class="tool" id="ex-key-save">save</button> <span class="muted small" id="ex-key-note"></span></p>
+      </details>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>Suggest</h2>
+    <div>
+      <p>If a term belongs on the watchlist, <a href="https://github.com/ElvisHan2022/tidemark-health/issues/new?template=suggest-a-term.yml">suggest it on GitHub</a>. Suggestions are public. Every term that is added goes into the <a href="#term-log">log</a> with its date and the reason.</p>
+    </div>
+  </div>
+</section>
+
 <!-- ================= Methodology ================= -->
 <section id="methodology" class="tab" aria-labelledby="h-method" hidden>
   <h2 class="visually-hidden" id="h-method">Methodology</h2>
@@ -127,6 +193,30 @@
     <div>
       <p>Tidemark counts research papers per year and asks one question of every count: did it grow faster than the literature around it? Raw counts mislead, because medicine as a whole publishes more every year. So every number here is compared with a baseline, and every rule was written down before it was scored.</p>
       <p>The numbers come from <a href="https://github.com/ElvisHan2022/paper-atlas">paper-atlas</a>, an open tool, and are exported here as plain CSV files. Nothing on this page is adjusted by hand.</p>
+    </div>
+  </div>
+
+  <div class="sec" id="who-chooses">
+    <h2>Who chooses what is counted</h2>
+    <div>
+      <p>Choosing what to count is itself a judgement, so Tidemark keeps three lists apart and says which is which.</p>
+      <dl class="defs">
+        <dt>Picked by the data</dt><dd>Every OpenAlex topic in the Life and Health Sciences with at least <span id="t-min"></span> papers in <span class="t-end"></span> is ranked by its growth from <span class="t-start"></span> to <span class="t-end"></span> divided by the growth of all of medicine, and again by its AI papers' growth divided by the growth of all AI in medicine. The top <span id="t-picks"></span> on each list get yearly counts and shapes. OpenAlex assigns each paper one main topic with its own classifier, so a paper counts once and no search terms are chosen by anyone here. Topics entering or leaving the top are logged automatically.</dd>
+        <dt>Watchlist</dt><dd>Twenty-six fields chosen by hand because they are worth following. Useful, but the choice reflects whoever made it, so the watchlist map is labelled as such and never presented as a ranking of medicine.</dd>
+        <dt>Backtest terms</dt><dd>Thirty-eight terms with known histories, chosen by hand to test the shape rules (below).</dd>
+        <dt>Your searches</dt><dd>On <a href="#explore">Explore a term</a> anyone can count their own term, with the same filters, baseline and rules. Those results stay in the visitor's browser and never enter the map.</dd>
+      </dl>
+      <p>Anyone can <a href="https://github.com/ElvisHan2022/tidemark-health/issues/new?template=suggest-a-term.yml">suggest a term</a> for the watchlist in public. Nothing is added without an entry in the log below saying when and why.</p>
+      <p class="muted small">Weakness: OpenAlex's topics are made by a model, and some are broad or oddly named. They are still a list nobody here chose, which is the point.</p>
+    </div>
+  </div>
+
+  <div class="sec" id="term-log">
+    <h2>Term log</h2>
+    <div>
+      <p>Every addition to what is counted, with its date and reason. Source: <a href="data/term_log.csv">term_log.csv</a>.</p>
+      <div class="filter" role="group" aria-label="Filter the log" id="log-filter"></div>
+      <ul class="log" id="log-table"></ul>
     </div>
   </div>
 

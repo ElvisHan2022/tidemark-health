@@ -1,0 +1,33 @@
+name: Suggest a term
+description: Propose a research area or term for Tidemark's watchlist.
+title: "Suggest: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks. Suggestions are public. If a term is added, it goes into the term log
+        (data/term_log.csv) with the date and the reason, and the reason links back here.
+        You can check a term first on the site's "Explore a term" tab.
+  - type: input
+    id: term
+    attributes:
+      label: Term or phrase
+      description: As you would search it, with phrases in quotes, e.g. "digital twin".
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it is worth following
+      description: What is changing, and why counts against the baseline would show it.
+    validations:
+      required: true
+  - type: input
+    id: explore
+    attributes:
+      label: Link to your Explore result (optional)
+  - type: textarea
+    id: synonyms
+    attributes:
+      label: Other words for the same idea (optional)
+      description: A phrase search only finds papers that use the words.
