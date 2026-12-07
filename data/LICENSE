@@ -1,0 +1,12 @@
+The files in this folder are licensed under the Creative Commons Attribution 4.0
+International licence (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
+Full legal text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+You may share and adapt them for any purpose, including commercially, as long as you
+give credit. Suggested credit:
+
+  Tidemark (Elvis Han), https://github.com/ElvisHan2022/tidemark-health, data exported
+  <date in meta.json>. Counts derived from OpenAlex (CC0) and PubMed.
+
+The underlying paper metadata comes from OpenAlex, which is released under CC0.
+The code that draws the site is MIT licensed; see ../LICENSE.
