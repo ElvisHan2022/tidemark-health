@@ -1,0 +1,498 @@
+// Tidemark: reads the CSV/JSON files in data/ and draws every chart from them.
+// No build step and no libraries here; the 3D map (map3d.js) loads three.js only when shown.
+
+const $ = (s, root = document) => root.querySelector(s);
+const SVGNS = "http://www.w3.org/2000/svg";
+
+function el(tag, attrs = {}, ...kids) {
+  const svg = ["svg", "g", "path", "line", "circle", "rect", "text", "polyline", "title"].includes(tag);
+  const node = svg ? document.createElementNS(SVGNS, tag) : document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v == null || v === false) continue;
+    if (k.startsWith("on")) node.addEventListener(k.slice(2), v);
+    else if (k === "text") node.textContent = v;
+    else if (k === "html") node.innerHTML = v;
+    else node.setAttribute(k, v === true ? "" : v);
+  }
+  for (const kid of kids.flat()) if (kid != null) node.append(kid);
+  return node;
+}
+
+// ---------- data ----------
+
+function parseCSV(text) {
+  const rows = []; let row = [], cell = "", q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) {
+      if (c === '"' && text[i + 1] === '"') { cell += '"'; i++; }
+      else if (c === '"') q = false;
+      else cell += c;
+    } else if (c === '"') q = true;
+    else if (c === ",") { row.push(cell); cell = ""; }
+    else if (c === "\n" || c === "\r") {
+      if (c === "\r" && text[i + 1] === "\n") i++;
+      row.push(cell); rows.push(row); row = []; cell = "";
+    } else cell += c;
+  }
+  if (cell || row.length) { row.push(cell); rows.push(row); }
+  const head = rows.shift();
+  return rows.filter(r => r.length === head.length).map(r => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+}
+
+const num = v => (v === "" || v == null ? null : Number(v));
+
+async function load() {
+  const get = f => fetch(`data/${f}`).then(r => { if (!r.ok) throw new Error(f); return r.text(); });
+  const [meta, terms, fields, growth, shapes, history, yearly, backtest] = await Promise.all([
+    get("meta.json").then(JSON.parse), get("backtest_terms.json").then(JSON.parse),
+    ...["fields", "growth", "shapes", "shape_history", "yearly_counts", "backtest"].map(f => get(`${f}.csv`).then(parseCSV)),
+  ]);
+  // yearly series by "level|id|kind" -> [{year, count, partial}]
+  const series = {}, termLabels = {};
+  for (const r of yearly) {
+    const k = `${r.level}|${r.id}|${r.kind}`;
+    (series[k] ||= []).push({ year: +r.year, count: +r.count, partial: r.partial_year === "True", query: r.query });
+    if (r.level === "term") termLabels[r.id] = r.label;
+  }
+  for (const s of Object.values(series)) s.sort((a, b) => a.year - b.year);
+  for (const f of fields) for (const k of ["momentum", "crowding", "whitespace", "evidence_maturity", "growth", "ai_growth", "arxiv_growth", "ai_share_2025", "rct_index", "opportunity"]) f[k] = num(f[k]);
+  return { meta, terms, fields, growth, shapes, history, series, backtest, termLabels };
+}
+
+// ---------- formatting ----------
+
+const fmtX = v => (v == null ? "–" : `×${v >= 100 ? Math.round(v).toLocaleString() : v >= 10 ? v.toFixed(0) : v.toFixed(v >= 1.95 ? 1 : 2)}`);
+const fmtPct = (v, d = 0) => (v == null ? "–" : `${(v * 100).toFixed(d)}%`);
+const fmtN = v => (v == null ? "–" : Math.round(v).toLocaleString());
+const fmtR = v => (v == null ? "–" : Math.round(v).toString());
+
+const REGIONS = [
+  { key: "Blooming", name: "Blooming", v: "--q-bloom", say: "growing fast, little AI work yet" },
+  { key: "Hot and contested", name: "Hot and contested", v: "--q-hot", say: "growing fast, already crowded with AI work" },
+  { key: "Crowded, decelerating", name: "Crowded, decelerating", v: "--q-crowd", say: "crowded with AI work, growing more slowly than the rest" },
+  { key: "Dormant whitespace (ML gap)", name: "Dormant whitespace", v: "--q-dorm", say: "slow, little AI work, a big field per AI paper" },
+  { key: "Quiet niche", name: "Quiet niche", v: "--q-quiet", say: "slow and uncrowded" },
+];
+const region = q => REGIONS.find(r => r.key === q) || REGIONS[4];
+const cssVar = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+const SHAPE_SAY = {
+  "emerging": "too new to have a shape yet",
+  "s-curve": "rose fast and is still near its peak share",
+  "steady": "near its peak share, grew at an even pace",
+  "absorbed": "its share fell while papers stayed high: the word fades as the practice spreads",
+  "burst-plateau": "jumped, fell back, and settled above where it started",
+  "fad": "rose, then fell and is still falling",
+  "too few": "too few papers to read a shape",
+};
+
+// ---------- small line chart ----------
+
+function lineChart({ lines, w = 640, h = 220, pad = [14, 44, 24, 40], yfmt = fmtN, xticks, yticks = 4, mini = false, label }) {
+  const [pt, pr, pb, pl] = mini ? [6, 6, 6, 6] : pad;
+  const all = lines.flatMap(l => l.points);
+  const xs = all.map(p => p[0]), ys = all.map(p => p[1]);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y1 = Math.max(...ys) || 1;
+  const X = x => pl + (x - x0) / (x1 - x0 || 1) * (w - pl - pr);
+  const Y = y => h - pb - y / y1 * (h - pt - pb);
+  const svg = el("svg", { viewBox: `0 0 ${w} ${h}`, role: "img", "aria-label": label });
+  if (!mini) {
+    for (let i = 0; i <= yticks; i++) {
+      const v = y1 * i / yticks;
+      svg.append(el("line", { x1: pl, x2: w - pr, y1: Y(v), y2: Y(v), class: i ? "grid" : "ax" }));
+      svg.append(el("text", { x: pl - 6, y: Y(v) + 4, "text-anchor": "end", text: yfmt(v) }));
+    }
+    for (const t of xticks || [x0, Math.round((x0 + x1) / 2), x1]) svg.append(el("text", { x: X(t), y: h - 6, "text-anchor": "middle", text: t }));
+  } else {
+    svg.append(el("line", { x1: pl, x2: w - pr, y1: Y(0), y2: Y(0), class: "ax" }));
+  }
+  for (const l of lines) {
+    const full = l.points.filter(p => !p[2]), part = l.points.filter((p, i, a) => p[2] || (a[i + 1] && a[i + 1][2]));
+    const d = pts => pts.map((p, i) => `${i ? "L" : "M"}${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join("");
+    if (l.area && full.length) svg.append(el("path", { class: "area", d: `${d(full)}L${X(full.at(-1)[0])},${Y(0)}L${X(full[0][0])},${Y(0)}Z` }));
+    svg.append(el("path", { class: `line ${l.cls || ""}`, d: d(full) }));
+    if (part.length > 1) svg.append(el("path", { class: `line partial ${l.cls || ""}`, d: d(part) }));
+    if (l.end && !mini) {
+      const p = full.at(-1);
+      svg.append(el("text", { x: X(p[0]) + 6, y: Y(p[1]) + 4, class: "endlabel", text: l.end }));
+    }
+  }
+  return svg;
+}
+
+// ---------- tabs and theme ----------
+
+function setupTheme() {
+  const btn = $("#theme-toggle");
+  const eff = () => document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  const paint = () => { btn.textContent = eff() === "dark" ? "light" : "dark"; };
+  btn.addEventListener("click", () => {
+    const next = eff() === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem("theme", next); } catch (e) {}
+    paint(); document.dispatchEvent(new Event("themechange"));
+  });
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { paint(); document.dispatchEvent(new Event("themechange")); });
+  paint();
+}
+
+function setupTabs() {
+  const show = () => {
+    const h = location.hash.slice(1);
+    const target = h && document.getElementById(h);
+    const tab = target ? (target.closest(".tab")?.id || "academia") : "academia";
+    for (const s of document.querySelectorAll(".tab")) s.hidden = s.id !== tab;
+    for (const a of document.querySelectorAll(".tabs a")) {
+      if (a.dataset.tab === tab) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    }
+    if (target && !target.classList.contains("tab")) target.scrollIntoView();
+    document.dispatchEvent(new Event("tabchange"));
+  };
+  addEventListener("hashchange", show);
+  show();
+}
+
+// ---------- Academia ----------
+
+function drawTide(D) {
+  const g = D.growth.find(r => r.id === "ai_medicine" && r.start === "2021" && r.end === "2025");
+  const med = D.series["medicine|medicine|all"], ai = D.series["ai_medicine|ai_medicine|all"];
+  const last = D.meta.last_full_year;
+  const share = ai.map((p, i) => [p.year, p.count / med[i].count, p.partial]).filter(p => !p[2]);
+  $("#tide-headline").textContent =
+    `From 2021 to 2025, papers using AI in medicine grew ${fmtX(+g.growth)}. All of medicine grew ${fmtX(+g.baseline_growth)}. AI grew ${(+g.excess).toFixed(1)} times as fast as the tide.`;
+  const s0 = share[0], s1 = share.at(-1);
+  $("#tide-sub").textContent =
+    `In ${s0[0]}, ${fmtPct(s0[1], 1)} of medical papers used an AI term; in ${s1[0]} it was ${fmtPct(s1[1], 1)}, about ${fmtN(ai.find(p => p.year === last).count)} papers.`;
+  for (const n of document.querySelectorAll(".med-growth")) n.textContent = fmtX(+g.baseline_growth);
+  $("#tide-chart").replaceChildren(lineChart({
+    lines: [{ points: share, cls: "ai", area: true, end: fmtPct(s1[1], 1) }], yfmt: v => fmtPct(v, 1),
+    xticks: [2010, 2013, 2016, 2019, 2022, 2025], label: `AI share of medical papers rose from ${fmtPct(s0[1], 1)} in ${s0[0]} to ${fmtPct(s1[1], 1)} in ${s1[0]}`,
+  }));
+}
+
+function legend() {
+  $("#legend").replaceChildren(...REGIONS.map(r => el("li", { title: r.say }, el("i", { style: `background:var(${r.v})` }), r.name)));
+}
+
+function drawMap2D(D, state) {
+  // Drawn at the container's real size so labels stay at a readable 11.5px on any screen.
+  const box = $("#map2d");
+  const w = Math.max(320, box.clientWidth || 760), narrow = w < 600;
+  const h = Math.round(narrow ? w * 1.2 : w * 0.66), pad = narrow ? 34 : 52;
+  const X = v => pad + v / 100 * (w - 2 * pad), Y = v => h - pad - v / 100 * (h - 2 * pad);
+  const svg = el("svg", { viewBox: `0 0 ${w} ${h}`, width: w, height: h, role: "group", "aria-label": "Field map: crowding across, momentum up" });
+  svg.append(
+    el("rect", { x: X(0), y: Y(100), width: X(100) - X(0), height: Y(0) - Y(100), class: "frame" }),
+    el("line", { x1: X(50), x2: X(50), y1: Y(0), y2: Y(100), class: "mid" }),
+    el("line", { x1: X(0), x2: X(100), y1: Y(50), y2: Y(50), class: "mid" }),
+    el("text", { x: X(1.5), y: Y(97.5), class: "qlabel", text: "Blooming" }),
+    el("text", { x: X(98.5), y: Y(97.5), class: "qlabel", "text-anchor": "end", text: "Hot and contested" }),
+    el("text", { x: X(1.5), y: Y(1.5), class: "qlabel", text: "Quiet or dormant" }),
+    el("text", { x: X(98.5), y: Y(1.5), class: "qlabel", "text-anchor": "end", text: narrow ? "Crowded, slowing" : "Crowded, decelerating" }),
+    el("text", { x: w / 2, y: h - (narrow ? 8 : 14), "text-anchor": "middle", text: narrow ? "Crowding →" : "Crowding: rank of AI papers in 2025 →" }),
+    el("text", { x: narrow ? 12 : 16, y: h / 2, "text-anchor": "middle", transform: `rotate(-90 ${narrow ? 12 : 16} ${h / 2})`, text: narrow ? "Momentum →" : "Momentum: rank of growth 2021–25 →" }),
+  );
+  const fields = [...D.fields].sort((a, b) => b.momentum - a.momentum);
+  const boxes = fields.map(f => [X(f.crowding) - 8, Y(f.momentum) - 8, 16, 16]);   // dots, then labels
+  const hits = (a, b) => a[0] < b[0] + b[2] && b[0] < a[0] + a[2] && a[1] < b[1] + b[3] && b[1] < a[1] + a[3];
+  for (const f of fields) {
+    const cx = X(f.crowding), cy = Y(f.momentum), tw = 6.3 * f.label.length, th = 13;
+    const right = [cx + 10, cy - th / 2], left = [cx - 10 - tw, cy - th / 2];
+    const tries = [];
+    for (const dy of narrow ? [0, -12, 12] : [0, -13, 13, -26, 26, -39, 39]) for (const [x, y] of f.crowding > 60 ? [left, right] : [right, left]) tries.push([x, y + dy]);
+    const fits = ([x, y]) => x >= X(0) + 2 && x + tw <= X(100) - 2 && y >= Y(100) + 14 && y + th <= Y(0) - 14 && !boxes.some(b => hits([x, y, tw, th], b));
+    const spot = tries.find(fits);       // no room: the dot stays unlabelled; its name shows on hover and select
+    const [lx, ly] = spot || tries[0];
+    if (spot) boxes.push([lx, ly, tw, th]);
+    const near = Math.abs(ly + th / 2 - cy) < 2;
+    const g = el("g", {
+      class: "pt", tabindex: 0, role: "button", "data-id": f.id,
+      "aria-label": `${f.label}: ${region(f.quadrant).name}, momentum ${fmtR(f.momentum)}, crowding ${fmtR(f.crowding)}`,
+      onclick: () => state.select(f.id, false),
+      onkeydown: e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); state.select(f.id, false); } },
+    },
+      el("title", { text: f.label }),
+      !spot || near ? null : el("line", { class: "lead", x1: cx, y1: cy, x2: lx < cx ? lx + tw : lx, y2: ly + th / 2 }),
+      el("circle", { cx, cy, r: 6.5, style: `fill:var(${region(f.quadrant).v})` }),
+      spot ? el("text", { x: lx, y: ly + 10, text: f.label }) : null);
+    svg.append(g);
+  }
+  box.replaceChildren(svg);
+  for (const g of box.querySelectorAll(".pt")) g.classList.toggle("sel", g.dataset.id === state.id);
+}
+
+function hasWebGL() {
+  try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch (e) { return false; }
+}
+
+function setupMapViews(D, state) {
+  const gl = hasWebGL();
+  let saved = null; try { saved = localStorage.getItem("mapView"); } catch (e) {}
+  const btns = document.querySelectorAll(".switch button");
+  let map3d = null, loading = null;
+  const hint = $("#map-hint");
+  const use = async view => {
+    if (view === "3d" && !gl) view = "2d";
+    for (const b of btns) b.setAttribute("aria-pressed", b.dataset.view === view);
+    $("#map2d").hidden = view !== "2d";
+    if (view === "2d") drawMap2D(D, state);
+    $("#map3d").hidden = view !== "3d";
+    if (view === "3d") {
+      hint.textContent = "Drag to turn, scroll or pinch to zoom, right-drag to move. With the map focused, arrow keys turn it.";
+      if (!map3d) {
+        loading ||= import("./map3d.js").then(m => m.mount($("#map3d"), D.fields, {
+          color: q => cssVar(region(q).v), onSelect: id => state.select(id, false), selected: state.id,
+          axes: { x: "Crowding →", y: "Momentum", z: "Whitespace →" },
+        })).catch(err => {
+          console.error(err);
+          $("#map3d").replaceChildren(el("p", { class: "map-fallback", text: "The 3D map could not load here. The 2D map shows the same data." }));
+          return null;
+        });
+        map3d = await loading; state.map3d = map3d;
+      } else map3d.resume();
+    } else {
+      hint.textContent = gl ? "The 3D view adds whitespace as a third axis." : "The 3D view needs WebGL, which this browser has turned off.";
+      map3d?.pause();
+    }
+  };
+  for (const b of btns) b.addEventListener("click", () => { try { localStorage.setItem("mapView", b.dataset.view); } catch (e) {} use(b.dataset.view); });
+  if (!gl) btns[0].disabled = true;
+  let lastW = 0;
+  new ResizeObserver(() => { const w = $("#map2d").clientWidth; if (w && Math.abs(w - lastW) > 20) { lastW = w; drawMap2D(D, state); } }).observe($("#map2d"));
+  const wide = matchMedia("(min-width: 821px)").matches;
+  use(saved || (gl && wide ? "3d" : "2d"));
+  document.addEventListener("themechange", () => state.map3d?.recolor(q => cssVar(region(q).v)));
+  document.addEventListener("tabchange", () => { if ($("#academia").hidden) state.map3d?.pause(); else if (!$("#map3d").hidden) state.map3d?.resume(); });
+}
+
+function fieldGrowth(D, id, kind) {
+  return D.growth.find(r => r.level === "field" && r.id === id && r.kind === kind && r.start === "2021" && r.end === "2025");
+}
+const fieldShape = (D, id, kind) => D.shapes.find(r => r.level === "field" && r.id === id && r.kind === kind);
+
+function excessText(g) {
+  if (!g) return "–";
+  if (g.note === "new") return "new since 2021";
+  if (g.note) return `${g.note} papers`;
+  return fmtX(+g.excess);
+}
+
+function drawDetail(D, f) {
+  const box = $("#field-detail");
+  const all = D.series[`field|${f.id}|all`] || [], ai = D.series[`field|${f.id}|ai`] || [];
+  const ga = fieldGrowth(D, f.id, "all"), gi = fieldGrowth(D, f.id, "ai");
+  const sa = fieldShape(D, f.id, "all"), si = fieldShape(D, f.id, "ai");
+  const r = region(f.quadrant);
+  const pts = s => s.map(p => [p.year, p.count, p.partial]);
+  const stat = (v, s) => el("div", { class: "stat" }, el("b", { text: v }), el("span", { text: s }));
+  const cap = t => t ? t[0].toUpperCase() + t.slice(1) + "." : "";
+  const shapeLine = (s, what) => s ? el("p", {}, el("b", { text: `${what}: ${s.shape}. ` }), cap(SHAPE_SAY[s.shape]), s.path ? el("span", { class: "muted small", text: ` History: ${s.path.replaceAll(" -> ", " → ")}.` }) : null) : null;
+  box.replaceChildren(
+    el("div", { class: "fd-head" }, el("h3", { text: f.label }), el("span", { class: "tag" }, el("i", { class: "sw", style: `background:var(${r.v})` }), `${r.name}: ${r.say}`)),
+    el("div", { class: "stats" },
+      stat(fmtR(f.momentum), "momentum rank (of 100)"),
+      stat(fmtR(f.crowding), "crowding rank"),
+      stat(fmtR(f.whitespace), "whitespace rank"),
+      stat(excessText(ga), "growth 2021–25 vs all of medicine"),
+      stat(excessText(gi), "AI papers' growth vs all AI in medicine"),
+      stat(fmtPct(f.ai_share_2025), "of its 2025 papers use AI (PubMed)"),
+    ),
+    el("div", { class: "pair" },
+      el("figure", { class: "mult" }, el("h3", { text: "All papers per year" }), lineChart({ lines: [{ points: pts(all) }], w: 340, h: 170, pad: [10, 18, 22, 46], yticks: 3, xticks: [2010, 2018, 2026], label: `${f.label}: all papers per year` })),
+      el("figure", { class: "mult" }, el("h3", { text: "AI papers per year" }), lineChart({ lines: [{ points: pts(ai), cls: "ai" }], w: 340, h: 170, pad: [10, 18, 22, 46], yticks: 3, xticks: [2010, 2018, 2026], label: `${f.label}: AI papers per year` })),
+    ),
+    el("p", { class: "muted small", text: "Dashed: the current year, still filling up. OpenAlex counts." }),
+    shapeLine(sa, "Shape of all papers"),
+    shapeLine(si, "Shape of AI papers"),
+    el("p", { class: "query" }, "OpenAlex search: ", el("code", { text: all[0]?.query || "" })),
+    el("p", { class: "query" }, "PubMed search for the map: ", el("code", { text: f.query })),
+  );
+}
+
+function drawTable(D, state) {
+  const cols = [
+    { k: "label", t: "Field", s: f => f.label, f: f => f.label, l: true },
+    { k: "quadrant", t: "Region", s: f => region(f.quadrant).name, f: f => region(f.quadrant).name, l: true },
+    { k: "momentum", t: "Momentum", s: f => f.momentum, f: f => fmtR(f.momentum) },
+    { k: "crowding", t: "Crowding", s: f => f.crowding, f: f => fmtR(f.crowding) },
+    { k: "whitespace", t: "Whitespace", s: f => f.whitespace, f: f => fmtR(f.whitespace) },
+    { k: "growth", t: "Growth", s: f => +(fieldGrowth(D, f.id, "all")?.growth || Infinity), f: f => { const g = fieldGrowth(D, f.id, "all"); return g?.growth ? fmtX(+g.growth) : g?.note || "–"; } },
+    { k: "excess", t: "vs medicine", s: f => +(fieldGrowth(D, f.id, "all")?.excess || Infinity), f: f => excessText(fieldGrowth(D, f.id, "all")) },
+    { k: "share", t: "AI share", s: f => f.ai_share_2025, f: f => fmtPct(f.ai_share_2025) },
+    { k: "shape", t: "Shape", s: f => fieldShape(D, f.id, "all")?.shape || "", f: f => fieldShape(D, f.id, "all")?.shape || "–", l: true },
+    { k: "opportunity", t: "Opportunity", s: f => f.opportunity, f: f => fmtR(f.opportunity) },
+  ];
+  let sortK = "momentum", asc = false;
+  const t = $("#fields-table");
+  const render = () => {
+    const c = cols.find(c => c.k === sortK);
+    const rows = [...D.fields].sort((a, b) => { const x = c.s(a), y = c.s(b); return (x < y ? -1 : x > y ? 1 : 0) * (asc ? 1 : -1); });
+    t.replaceChildren(
+      el("caption", { class: "visually-hidden", text: "All 26 fields, sortable" }),
+      el("thead", {}, el("tr", {}, cols.map(c => el("th", { scope: "col", class: c.l ? "l" : null, "aria-sort": c.k === sortK ? (asc ? "ascending" : "descending") : null },
+        el("button", { type: "button", text: c.t, onclick: () => { asc = sortK === c.k ? !asc : !!c.l; sortK = c.k; render(); } }))))),
+      el("tbody", {}, rows.map(f => el("tr", { "data-id": f.id, class: f.id === state.id ? "sel" : null, onclick: () => state.select(f.id, true) },
+        cols.map((c, i) => i === 0
+          ? el("th", { scope: "row", class: "l" }, el("a", { href: `#field=${f.id}`, onclick: e => { e.preventDefault(); state.select(f.id, true); }, text: f.label }))
+          : el("td", { class: c.l ? "l" : null }, c.k === "quadrant" ? el("i", { class: "sw", style: `background:var(${region(f.quadrant).v})` }) : null, c.f(f)))))),
+    );
+  };
+  render();
+  state.onSelect.push(() => { for (const tr of t.querySelectorAll("tbody tr")) tr.classList.toggle("sel", tr.dataset.id === state.id); });
+}
+
+function shareSeries(D, level, id, kind, baseKey) {
+  const s = D.series[`${level}|${id}|${kind}`] || [], b = D.series[baseKey];
+  return s.filter(p => !p.partial).map((p, i) => [p.year, p.count / b[i].count]);
+}
+
+function multiples({ box, filterBox, items, filters }) {
+  let active = filters[0].key;
+  const render = () => {
+    for (const b of filterBox.children) b.setAttribute("aria-pressed", b.dataset.key === active);
+    const f = filters.find(f => f.key === active);
+    box.replaceChildren(...items.filter(f.test).map(it => it.node));
+  };
+  filterBox.replaceChildren(...filters.map(f => el("button", { type: "button", "data-key": f.key, text: `${f.label} (${items.filter(f.test).length})`, onclick: () => { active = f.key; render(); } })));
+  render();
+}
+
+function drawFieldShapes(D, state) {
+  const items = D.fields.map(f => {
+    const s = fieldShape(D, f.id, "all");
+    const pts = shareSeries(D, "field", f.id, "all", "medicine|medicine|all");
+    return {
+      shape: s?.shape,
+      node: el("figure", { class: "mult" }, el("button", { type: "button", "aria-label": `${f.label}, ${s?.shape}. Show details`, onclick: () => state.select(f.id, true) },
+        el("h3", { text: f.label }), el("p", { text: s ? `${s.shape}${s.takeoff ? `, took off ${s.takeoff}` : ""}` : "–" }),
+        lineChart({ lines: [{ points: pts, cls: "ai", area: true }], w: 220, h: 70, mini: true, label: `${f.label}: share of medical papers, 2010 to 2025, ${s?.shape}` }))),
+    };
+  });
+  const shapes = [...new Set(items.map(i => i.shape))].sort();
+  multiples({
+    box: $("#field-shapes"), filterBox: $("#shape-filter"), items,
+    filters: [{ key: "all", label: "All", test: () => true }, ...shapes.map(s => ({ key: s, label: s, test: f => f.shape === s }))],
+  });
+}
+
+// ---------- Methodology ----------
+
+function drawMethod(D) {
+  const m = D.meta;
+  $("#ai-terms").textContent = m.counts.ai_terms.map(t => `"${t}"`).join(", ");
+  $("#min-count").textContent = m.growth.min_count;
+  const g = D.growth.find(r => r.id === "ai_medicine" && r.start === "2021");
+  $("#baseline-example").textContent = `For example, from ${g.start} to ${g.end} AI papers in medicine went from ${fmtN(+g.n_start)} to ${fmtN(+g.n_end)}, ${fmtX(+g.growth)}. All of medicine grew ${fmtX(+g.baseline_growth)} in the same years, so AI in medicine's excess growth is ${(+g.growth).toFixed(2)} ÷ ${(+g.baseline_growth).toFixed(2)} = ${(+g.excess).toFixed(1)}.`;
+  const w = m.map.opportunity_weights;
+  $("#weights").textContent = `A single score: ${w.momentum} × momentum + ${w.whitespace} × whitespace + ${w.inverse_crowding} × (100 − crowding).`;
+
+  const s = m.shapes;
+  const rules = [
+    ["too few", `never reached ${m.growth.min_count} papers in a year.`],
+    ["emerging", `first reached ${m.growth.min_count} papers within the last ${s.emerging_years} full years.`],
+    ["s-curve", `share is at least ${s.near_peak * 100}% of its peak, and at some point it grew ${s.rise_ratio} times or more within ${s.rise_span} years.`],
+    ["steady", `share is at least ${s.near_peak * 100}% of its peak, without ever growing that fast.`],
+    ["absorbed", `share has fallen below ${s.near_peak * 100}% of its peak, but papers are still at least ${s.hold * 100}% of their peak: the word is losing ground to the field around it, not disappearing.`],
+    ["burst-plateau", `share and papers fell, then the share held within ${s.settled} times of itself over the last three years and stayed above ${s.fad_floor * 100}% of its peak.`],
+    ["fad", "share and papers fell and are still falling, or fell below a quarter of the peak."],
+  ];
+  $("#shape-rules").replaceChildren(...rules.flatMap(([k, v]) => [el("dt", { text: k }), el("dd", { text: `${v[0].toUpperCase()}${v.slice(1)}` })]));
+  const takeoff = el("p", { text: "Take-off is the first year the share reached a quarter of its peak." });
+  $("#shape-rules").after(takeoff);
+
+  // backtest
+  const bt = D.backtest;
+  const NAMES = { mrna_vaccine: "mRNA vaccines", explainable_ai: "Explainable AI", generative_ai: "Generative AI", large_language_model: "Large language models", glp1: "GLP-1 drugs", bert: "BERT models", ai_agent: "AI agents", telemedicine: "Telemedicine", wearable: "Wearables" };
+  const termLabel = id => { const l = NAMES[id] || (D.termLabels[id] || id).split(" OR ")[0]; return l[0].toUpperCase() + l.slice(1); };
+  const okS = bt.filter(r => r.shape_ok === "True").length;
+  const rated = bt.filter(r => r.rise_ok !== ""), okR = rated.filter(r => r.rise_ok === "True").length;
+  $("#frozen").textContent = D.terms.frozen;
+  $("#bt-score").textContent = `The detector got ${okS} of ${bt.length} shapes right, and ${okR} of ${rated.length} take-off years within ${m.backtest.rise_tolerance} year.`;
+  const misses = bt.filter(r => r.shape_ok !== "True");
+  const groups = {};
+  for (const r of misses) (groups[`Expected ${r.expect}, read ${r.shape}`] ||= []).push(r.id);
+  const missList = el("ul", { class: "plain" }, ...Object.entries(groups).sort((a, b) => b[1].length - a[1].length)
+    .map(([k, ids]) => el("li", {}, el("b", { text: `${k}: ` }), ids.map(i => termLabel(i)).join(", "), ".")));
+  $("#bt-misses").replaceChildren(el("p", { text: `The ${misses.length} shape misses, grouped by what went wrong. Terms read as emerging are too young to have a shape yet; the rest are the cases the rules need to handle better. The shape rules will be revised in public, with the reason logged, and the backtest re-run.` }), missList);
+
+  const items = bt.map(r => {
+    const base = r.group === "AI methods" ? "ai_medicine|ai_medicine|all" : "medicine|medicine|all";
+    const ok = r.shape_ok === "True";
+    return {
+      ok, rise: r.rise_ok,
+      node: el("figure", { class: "mult" },
+        el("h3", { text: termLabel(r.id) }),
+        el("p", {}, `expected ${r.expect}, read `, el("span", { class: ok ? "hit" : "no", text: `${r.shape} ${ok ? "✓" : "✗"}` })),
+        el("p", { text: `take-off ${r.rise || "none expected"}${r.takeoff ? `, read ${r.takeoff}` : ""}` }),
+        lineChart({ lines: [{ points: shareSeries(D, "term", r.id, "all", base), cls: "ai", area: true }], w: 220, h: 64, mini: true, label: `${termLabel(r.id)}: share of ${r.group === "AI methods" ? "AI in medicine" : "medicine"} 2010 to 2025` })),
+    };
+  });
+  multiples({
+    box: $("#bt-multiples"), filterBox: $("#bt-filter"), items,
+    filters: [{ key: "all", label: "All", test: () => true }, { key: "hit", label: "Shape right", test: i => i.ok }, { key: "miss", label: "Shape missed", test: i => !i.ok }],
+  });
+
+  const t = $("#bt-table"); t.classList.add("static");
+  const yes = v => (v === "True" ? "✓" : v === "False" ? "✗" : "");
+  t.replaceChildren(
+    el("thead", {}, el("tr", {}, ["Term", "Group", "Expected", "Read", "", "Take-off expected", "Read", "", "Warning (years)"].map((h, i) => el("th", { scope: "col", class: i < 4 ? "l" : null, text: h })))),
+    el("tbody", {}, bt.map(r => el("tr", {},
+      el("th", { scope: "row", class: "l", text: termLabel(r.id) }), el("td", { class: "l", text: r.group }), el("td", { class: "l", text: r.expect }), el("td", { class: "l", text: r.shape }),
+      el("td", { class: r.shape_ok === "True" ? "ok" : "miss", text: yes(r.shape_ok), "aria-label": r.shape_ok === "True" ? "right" : "missed" }),
+      el("td", { text: r.rise || "–" }), el("td", { text: r.takeoff || "–" }),
+      el("td", { class: r.rise_ok === "True" ? "ok" : r.rise_ok === "False" ? "miss" : null, text: yes(r.rise_ok) }),
+      el("td", { text: r.lead || "–" })))),
+  );
+
+  // change log
+  const log = [
+    { date: m.exported, what: "First public export of the counts, growth, shapes and backtest." },
+    { date: D.terms.frozen, what: `Backtest expectations frozen for ${D.terms.terms.length} terms, before any count was fetched.` },
+    ...(D.terms.amendments || []).map(a => ({ date: a.date, what: `${termLabel(a.term)}: ${a.reason}` })),
+  ];
+  $("#change-log").replaceChildren(...log.map(l => el("li", {}, el("time", { datetime: l.date, text: l.date }), l.what)));
+
+  $("#files").replaceChildren(...m.files.map(f => el("li", {}, el("a", { href: `data/${f}`, text: f }))));
+  $("#provenance").replaceChildren(`Exported ${m.exported} from paper-atlas commit `,
+    el("a", { href: `${m.source}/commit/${m.source_commit}`, text: m.source_commit.slice(0, 7) }), `. Schema version ${m.schema_version}.`);
+}
+
+// ---------- start ----------
+
+async function main() {
+  setupTheme();
+  let D;
+  try { D = await load(); }
+  catch (e) {
+    $("#stamp").textContent = "The data files could not be loaded. If you opened this file directly, serve the folder instead (for example: python -m http.server).";
+    console.error(e); return;
+  }
+  $("#stamp").textContent = `Beta. Data exported ${D.meta.exported}, counting papers through ${D.meta.last_full_year}.`;
+
+  const state = {
+    id: null, onSelect: [], map3d: null,
+    select(id, scroll) {
+      const f = D.fields.find(f => f.id === id); if (!f) return;
+      this.id = id;
+      drawDetail(D, f);
+      for (const g of document.querySelectorAll("#map2d .pt")) g.classList.toggle("sel", g.dataset.id === id);
+      this.map3d?.select(id);
+      this.onSelect.forEach(fn => fn());
+      history.replaceState(null, "", `#field=${id}`);
+      $("#map-sel").replaceChildren(el("b", { text: f.label }), ` · ${region(f.quadrant).name} · `, el("a", { href: "#field-sec", text: "details below" }));
+      const top = $("#field-sec").getBoundingClientRect().top;
+      if (scroll && (top < 0 || top > innerHeight * 0.7)) $("#field-sec").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    },
+  };
+
+  const want = location.hash.match(/^#field=([\w-]+)/)?.[1];
+  if (want) history.replaceState(null, "", "#academia");
+  setupTabs();
+  drawTide(D); legend(); drawTable(D, state); drawFieldShapes(D, state); drawMethod(D);
+  setupMapViews(D, state);
+  if (want) state.select(want, true);
+}
+
+main();
