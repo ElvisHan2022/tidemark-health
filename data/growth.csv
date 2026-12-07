@@ -1,0 +1,183 @@
+level,id,label,kind,baseline,start,end,n_start,n_end,growth,baseline_growth,excess,share_end,note
+ai_medicine,ai_medicine,AI in medicine,all,medicine,2017,2021,5774,29931,5.184,1.116,4.645,0.014963,
+ai_medicine,ai_medicine,AI in medicine,all,medicine,2021,2025,29931,95085,3.177,1.178,2.697,0.040343,
+field,dataset_shift,Dataset shift and monitoring,all,medicine,2017,2021,57,43,0.754,1.116,0.676,2.1e-05,
+field,dataset_shift,Dataset shift and monitoring,all,medicine,2021,2025,43,217,5.047,1.178,4.284,9.2e-05,
+field,dataset_shift,Dataset shift and monitoring,ai,ai_medicine,2017,2021,1,6,,5.184,,0.0002,too few
+field,dataset_shift,Dataset shift and monitoring,ai,ai_medicine,2021,2025,6,86,,3.177,,0.000904,new
+field,llm_med,LLMs in medicine,all,medicine,2017,2021,0,1,,1.116,,0.0,too few
+field,llm_med,LLMs in medicine,all,medicine,2021,2025,1,4986,,1.178,,0.002115,new
+field,llm_med,LLMs in medicine,ai,ai_medicine,2017,2021,0,1,,5.184,,3.3e-05,too few
+field,llm_med,LLMs in medicine,ai,ai_medicine,2021,2025,1,4986,,3.177,,0.052437,new
+field,algo_fairness,Algorithmic fairness,all,medicine,2017,2021,0,14,,1.116,,7e-06,too few
+field,algo_fairness,Algorithmic fairness,all,medicine,2021,2025,14,1097,,1.178,,0.000465,new
+field,algo_fairness,Algorithmic fairness,ai,ai_medicine,2017,2021,0,13,,5.184,,0.000434,too few
+field,algo_fairness,Algorithmic fairness,ai,ai_medicine,2021,2025,13,1034,,3.177,,0.010874,new
+field,wearables,Wearable sensing,all,medicine,2017,2021,3279,5426,1.655,1.116,1.483,0.002713,
+field,wearables,Wearable sensing,all,medicine,2021,2025,5426,8832,1.628,1.178,1.382,0.003747,
+field,wearables,Wearable sensing,ai,ai_medicine,2017,2021,53,401,7.566,5.184,1.459,0.013397,
+field,wearables,Wearable sensing,ai,ai_medicine,2021,2025,401,2110,5.262,3.177,1.656,0.022191,
+field,tte,Target trial emulation,all,medicine,2017,2021,0,18,,1.116,,9e-06,too few
+field,tte,Target trial emulation,all,medicine,2021,2025,18,376,,1.178,,0.00016,new
+field,tte,Target trial emulation,ai,ai_medicine,2017,2021,0,1,,5.184,,3.3e-05,too few
+field,tte,Target trial emulation,ai,ai_medicine,2021,2025,1,9,,3.177,,9.5e-05,too few
+field,readmission,Hospital readmission,all,medicine,2017,2021,3506,5001,1.426,1.116,1.278,0.0025,
+field,readmission,Hospital readmission,all,medicine,2021,2025,5001,6601,1.32,1.178,1.121,0.002801,
+field,readmission,Hospital readmission,ai,ai_medicine,2017,2021,8,73,,5.184,,0.002439,new
+field,readmission,Hospital readmission,ai,ai_medicine,2021,2025,73,268,3.671,3.177,1.155,0.002819,
+field,ppg,Photoplethysmography,all,medicine,2017,2021,88,124,1.409,1.116,1.263,6.2e-05,
+field,ppg,Photoplethysmography,all,medicine,2021,2025,124,206,1.661,1.178,1.41,8.7e-05,
+field,ppg,Photoplethysmography,ai,ai_medicine,2017,2021,0,16,,5.184,,0.000535,too few
+field,ppg,Photoplethysmography,ai,ai_medicine,2021,2025,16,41,,3.177,,0.000431,new
+field,ambient_scribe,Ambient scribes,all,medicine,2017,2021,0,0,,1.116,,0.0,too few
+field,ambient_scribe,Ambient scribes,all,medicine,2021,2025,0,76,,1.178,,3.2e-05,new
+field,ambient_scribe,Ambient scribes,ai,ai_medicine,2017,2021,0,0,,5.184,,0.0,too few
+field,ambient_scribe,Ambient scribes,ai,ai_medicine,2021,2025,0,56,,3.177,,0.000589,new
+field,cgm,Continuous glucose monitoring,all,medicine,2017,2021,476,922,1.937,1.116,1.736,0.000461,
+field,cgm,Continuous glucose monitoring,all,medicine,2021,2025,922,1849,2.005,1.178,1.702,0.000784,
+field,cgm,Continuous glucose monitoring,ai,ai_medicine,2017,2021,4,41,,5.184,,0.00137,new
+field,cgm,Continuous glucose monitoring,ai,ai_medicine,2021,2025,41,189,4.61,3.177,1.451,0.001988,
+field,rwe,Real-world evidence,all,medicine,2017,2021,140,646,4.614,1.116,4.134,0.000323,
+field,rwe,Real-world evidence,all,medicine,2021,2025,646,2071,3.206,1.178,2.722,0.000879,
+field,rwe,Real-world evidence,ai,ai_medicine,2017,2021,2,22,,5.184,,0.000735,new
+field,rwe,Real-world evidence,ai,ai_medicine,2021,2025,22,167,7.591,3.177,2.389,0.001756,
+field,mipd,Model-informed precision dosing,all,medicine,2017,2021,15,74,,1.116,,3.7e-05,new
+field,mipd,Model-informed precision dosing,all,medicine,2021,2025,74,192,2.595,1.178,2.203,8.1e-05,
+field,mipd,Model-informed precision dosing,ai,ai_medicine,2017,2021,0,4,,5.184,,0.000134,too few
+field,mipd,Model-informed precision dosing,ai,ai_medicine,2021,2025,4,21,,3.177,,0.000221,new
+field,digital_biomarkers,Digital biomarkers,all,medicine,2017,2021,11,79,,1.116,,3.9e-05,new
+field,digital_biomarkers,Digital biomarkers,all,medicine,2021,2025,79,297,3.759,1.178,3.191,0.000126,
+field,digital_biomarkers,Digital biomarkers,ai,ai_medicine,2017,2021,0,22,,5.184,,0.000735,new
+field,digital_biomarkers,Digital biomarkers,ai,ai_medicine,2021,2025,22,140,6.364,3.177,2.003,0.001472,
+field,hypertension,Hypertension,all,medicine,2017,2021,28183,38844,1.378,1.116,1.235,0.019419,
+field,hypertension,Hypertension,all,medicine,2021,2025,38844,50895,1.31,1.178,1.112,0.021594,
+field,hypertension,Hypertension,ai,ai_medicine,2017,2021,33,338,10.242,5.184,1.976,0.011293,
+field,hypertension,Hypertension,ai,ai_medicine,2021,2025,338,1334,3.947,3.177,1.242,0.01403,
+field,t2d,Type 2 diabetes,all,medicine,2017,2021,14272,19097,1.338,1.116,1.199,0.009547,
+field,t2d,Type 2 diabetes,all,medicine,2021,2025,19097,28427,1.489,1.178,1.264,0.012061,
+field,t2d,Type 2 diabetes,ai,ai_medicine,2017,2021,34,199,5.853,5.184,1.129,0.006649,
+field,t2d,Type 2 diabetes,ai,ai_medicine,2021,2025,199,704,3.538,3.177,1.114,0.007404,
+field,ecg,ECG AI,all,medicine,2017,2021,6867,8938,1.302,1.116,1.167,0.004468,
+field,ecg,ECG AI,all,medicine,2021,2025,8938,10117,1.132,1.178,0.961,0.004292,
+field,ecg,ECG AI,ai,ai_medicine,2017,2021,115,837,7.278,5.184,1.404,0.027964,
+field,ecg,ECG AI,ai,ai_medicine,2021,2025,837,1952,2.332,3.177,0.734,0.020529,
+field,digital_phenotyping,Digital phenotyping,all,medicine,2017,2021,8,52,,1.116,,2.6e-05,new
+field,digital_phenotyping,Digital phenotyping,all,medicine,2021,2025,52,165,3.173,1.178,2.694,7e-05,
+field,digital_phenotyping,Digital phenotyping,ai,ai_medicine,2017,2021,3,16,,5.184,,0.000535,too few
+field,digital_phenotyping,Digital phenotyping,ai,ai_medicine,2021,2025,16,77,,3.177,,0.00081,new
+field,foundation_models,Health foundation models,all,medicine,2017,2021,9,7,,1.116,,3e-06,too few
+field,foundation_models,Health foundation models,all,medicine,2021,2025,7,632,,1.178,,0.000268,new
+field,foundation_models,Health foundation models,ai,ai_medicine,2017,2021,0,0,,5.184,,0.0,too few
+field,foundation_models,Health foundation models,ai,ai_medicine,2021,2025,0,399,,3.177,,0.004196,new
+field,metformin,Metformin pharmacology,all,medicine,2017,2021,2575,3428,1.331,1.116,1.193,0.001714,
+field,metformin,Metformin pharmacology,all,medicine,2021,2025,3428,4499,1.312,1.178,1.114,0.001909,
+field,metformin,Metformin pharmacology,ai,ai_medicine,2017,2021,1,9,,5.184,,0.000301,too few
+field,metformin,Metformin pharmacology,ai,ai_medicine,2021,2025,9,47,,3.177,,0.000494,new
+field,mci,Mild cognitive impairment,all,medicine,2017,2021,8667,11449,1.321,1.116,1.184,0.005724,
+field,mci,Mild cognitive impairment,all,medicine,2021,2025,11449,18481,1.614,1.178,1.37,0.007841,
+field,mci,Mild cognitive impairment,ai,ai_medicine,2017,2021,94,326,3.468,5.184,0.669,0.010892,
+field,mci,Mild cognitive impairment,ai,ai_medicine,2021,2025,326,1097,3.365,3.177,1.059,0.011537,
+field,sepsis,Sepsis prediction,all,medicine,2017,2021,8187,11077,1.353,1.116,1.212,0.005538,
+field,sepsis,Sepsis prediction,all,medicine,2021,2025,11077,14501,1.309,1.178,1.111,0.006153,
+field,sepsis,Sepsis prediction,ai,ai_medicine,2017,2021,17,156,,5.184,,0.005212,new
+field,sepsis,Sepsis prediction,ai,ai_medicine,2021,2025,156,725,4.647,3.177,1.463,0.007625,
+field,value_based,Value-based care,all,medicine,2017,2021,218,212,0.972,1.116,0.871,0.000106,
+field,value_based,Value-based care,all,medicine,2021,2025,212,306,1.443,1.178,1.225,0.00013,
+field,value_based,Value-based care,ai,ai_medicine,2017,2021,2,8,,5.184,,0.000267,too few
+field,value_based,Value-based care,ai,ai_medicine,2021,2025,8,39,,3.177,,0.00041,new
+field,alzheimers,Alzheimer disease,all,medicine,2017,2021,13351,14930,1.118,1.116,1.002,0.007464,
+field,alzheimers,Alzheimer disease,all,medicine,2021,2025,14930,24671,1.652,1.178,1.402,0.010467,
+field,alzheimers,Alzheimer disease,ai,ai_medicine,2017,2021,158,657,4.158,5.184,0.802,0.02195,
+field,alzheimers,Alzheimer disease,ai,ai_medicine,2021,2025,657,2281,3.472,3.177,1.093,0.023989,
+field,pkpd,PK/PD pharmacometrics,all,medicine,2017,2021,1085,1475,1.359,1.116,1.218,0.000737,
+field,pkpd,PK/PD pharmacometrics,all,medicine,2021,2025,1475,1739,1.179,1.178,1.001,0.000738,
+field,pkpd,PK/PD pharmacometrics,ai,ai_medicine,2017,2021,5,21,,5.184,,0.000702,new
+field,pkpd,PK/PD pharmacometrics,ai,ai_medicine,2021,2025,21,97,4.619,3.177,1.454,0.00102,
+field,radiology,Radiology AI,all,medicine,2017,2021,15425,23043,1.494,1.116,1.339,0.01152,
+field,radiology,Radiology AI,all,medicine,2021,2025,23043,26443,1.148,1.178,0.975,0.011219,
+field,radiology,Radiology AI,ai,ai_medicine,2017,2021,107,814,7.607,5.184,1.467,0.027196,
+field,radiology,Radiology AI,ai,ai_medicine,2021,2025,814,2168,2.663,3.177,0.838,0.022801,
+field,ai_implementation,AI implementation science,all,medicine,2017,2021,19,161,,1.116,,8e-05,new
+field,ai_implementation,AI implementation science,all,medicine,2021,2025,161,1118,6.944,1.178,5.895,0.000474,
+field,ai_implementation,AI implementation science,ai,ai_medicine,2017,2021,19,161,,5.184,,0.005379,new
+field,ai_implementation,AI implementation science,ai,ai_medicine,2021,2025,161,1118,6.944,3.177,2.186,0.011758,
+field,digital_twin,Digital twins,all,medicine,2017,2021,0,109,,1.116,,5.4e-05,new
+field,digital_twin,Digital twins,all,medicine,2021,2025,109,1044,9.578,1.178,8.131,0.000443,
+field,digital_twin,Digital twins,ai,ai_medicine,2017,2021,0,27,,5.184,,0.000902,new
+field,digital_twin,Digital twins,ai,ai_medicine,2021,2025,27,537,19.889,3.177,6.26,0.005648,
+term,deep_learning,deep learning,all,ai_medicine,2017,2021,516,8081,15.661,5.184,3.021,0.269988,
+term,deep_learning,deep learning,all,ai_medicine,2021,2025,8081,24257,3.002,3.177,0.945,0.255109,
+term,cnn,convolutional neural network,all,ai_medicine,2017,2021,373,4533,12.153,5.184,2.344,0.151448,
+term,cnn,convolutional neural network,all,ai_medicine,2021,2025,4533,9248,2.04,3.177,0.642,0.09726,
+term,random_forest,random forest,all,ai_medicine,2017,2021,989,4409,4.458,5.184,0.86,0.147305,
+term,random_forest,random forest,all,ai_medicine,2021,2025,4409,13811,3.132,3.177,0.986,0.145249,
+term,xgboost,XGBoost,all,ai_medicine,2017,2021,9,667,,5.184,,0.022285,new
+term,xgboost,XGBoost,all,ai_medicine,2021,2025,667,5336,8.0,3.177,2.518,0.056118,
+term,reinforcement_learning,reinforcement learning,all,ai_medicine,2017,2021,187,313,1.674,5.184,0.323,0.010457,
+term,reinforcement_learning,reinforcement learning,all,ai_medicine,2021,2025,313,1015,3.243,3.177,1.021,0.010675,
+term,federated_learning,federated learning,all,ai_medicine,2017,2021,1,34,,5.184,,0.001136,new
+term,federated_learning,federated learning,all,ai_medicine,2021,2025,34,731,21.5,3.177,6.767,0.007688,
+term,explainable_ai,explainable artificial intelligence,all,ai_medicine,2017,2021,0,68,,5.184,,0.002272,new
+term,explainable_ai,explainable artificial intelligence,all,ai_medicine,2021,2025,68,719,10.574,3.177,3.328,0.007562,
+term,graph_neural_network,graph neural network,all,ai_medicine,2017,2021,0,129,,5.184,,0.00431,new
+term,graph_neural_network,graph neural network,all,ai_medicine,2021,2025,129,1212,9.395,3.177,2.957,0.012746,
+term,bert,BERT model OR BioBERT OR ClinicalBERT OR PubMedBERT OR BERT-based,all,ai_medicine,2017,2021,0,55,,5.184,,0.001838,new
+term,bert,BERT model OR BioBERT OR ClinicalBERT OR PubMedBERT OR BERT-based,all,ai_medicine,2021,2025,55,231,4.2,3.177,1.322,0.002429,
+term,vision_transformer,vision transformer,all,ai_medicine,2017,2021,0,10,,5.184,,0.000334,too few
+term,vision_transformer,vision transformer,all,ai_medicine,2021,2025,10,1248,,3.177,,0.013125,new
+term,large_language_model,large language model,all,ai_medicine,2017,2021,0,1,,5.184,,3.3e-05,too few
+term,large_language_model,large language model,all,ai_medicine,2021,2025,1,4986,,3.177,,0.052437,new
+term,chatgpt,ChatGPT,all,ai_medicine,2017,2021,0,1,,5.184,,3.3e-05,too few
+term,chatgpt,ChatGPT,all,ai_medicine,2021,2025,1,3851,,3.177,,0.040501,new
+term,generative_ai,generative artificial intelligence,all,ai_medicine,2017,2021,1,7,,5.184,,0.000234,too few
+term,generative_ai,generative artificial intelligence,all,ai_medicine,2021,2025,7,1028,,3.177,,0.010811,new
+term,foundation_model,foundation model,all,ai_medicine,2017,2021,9,7,,5.184,,0.000234,too few
+term,foundation_model,foundation model,all,ai_medicine,2021,2025,7,632,,3.177,,0.006647,new
+term,rag,retrieval-augmented generation,all,ai_medicine,2017,2021,0,0,,5.184,,0.0,too few
+term,rag,retrieval-augmented generation,all,ai_medicine,2021,2025,0,445,,3.177,,0.00468,new
+term,ai_agent,AI agent OR AI agents OR agentic AI OR agentic workflow OR LLM agent OR LLM agents,all,ai_medicine,2017,2021,1,5,,5.184,,0.000167,too few
+term,ai_agent,AI agent OR AI agents OR agentic AI OR agentic workflow OR LLM agent OR LLM agents,all,ai_medicine,2021,2025,5,246,,3.177,,0.002587,new
+term,blockchain,blockchain,all,medicine,2017,2021,10,201,,1.116,,0.0001,new
+term,blockchain,blockchain,all,medicine,2021,2025,201,1030,5.124,1.178,4.35,0.000437,
+term,big_data,big data,all,medicine,2017,2021,1124,1779,1.583,1.116,1.418,0.000889,
+term,big_data,big data,all,medicine,2021,2025,1779,2286,1.285,1.178,1.091,0.00097,
+term,ibm_watson,IBM Watson,all,medicine,2017,2021,31,47,1.516,1.116,1.358,2.3e-05,
+term,ibm_watson,IBM Watson,all,medicine,2021,2025,47,36,0.766,1.178,0.65,1.5e-05,
+term,metaverse,metaverse,all,medicine,2017,2021,0,3,,1.116,,1e-06,too few
+term,metaverse,metaverse,all,medicine,2021,2025,3,103,,1.178,,4.4e-05,new
+term,internet_of_things,Internet of Things,all,medicine,2017,2021,213,1110,5.211,1.116,4.669,0.000555,
+term,internet_of_things,Internet of Things,all,medicine,2021,2025,1110,2978,2.683,1.178,2.278,0.001264,
+term,covid19,COVID-19,all,medicine,2017,2021,55,118431,2153.291,1.116,1929.472,0.059207,
+term,covid19,COVID-19,all,medicine,2021,2025,118431,38514,0.325,1.178,0.276,0.016341,
+term,zika,Zika,all,medicine,2017,2021,2603,1622,0.623,1.116,0.558,0.000811,
+term,zika,Zika,all,medicine,2021,2025,1622,1373,0.846,1.178,0.718,0.000583,
+term,telemedicine,telemedicine OR telehealth,all,medicine,2017,2021,1401,6389,4.56,1.116,4.086,0.003194,
+term,telemedicine,telemedicine OR telehealth,all,medicine,2021,2025,6389,7272,1.138,1.178,0.966,0.003085,
+term,crispr,CRISPR,all,medicine,2017,2021,3368,6506,1.932,1.116,1.731,0.003253,
+term,crispr,CRISPR,all,medicine,2021,2025,6506,10801,1.66,1.178,1.409,0.004583,
+term,single_cell,single-cell RNA sequencing,all,medicine,2017,2021,208,2037,9.793,1.116,8.775,0.001018,
+term,single_cell,single-cell RNA sequencing,all,medicine,2021,2025,2037,6988,3.431,1.178,2.913,0.002965,
+term,polygenic_risk,polygenic risk score,all,medicine,2017,2021,149,685,4.597,1.116,4.119,0.000342,
+term,polygenic_risk,polygenic risk score,all,medicine,2021,2025,685,1395,2.036,1.178,1.728,0.000592,
+term,alphafold,AlphaFold,all,medicine,2017,2021,0,53,,1.116,,2.6e-05,new
+term,alphafold,AlphaFold,all,medicine,2021,2025,53,1165,21.981,1.178,18.66,0.000494,
+term,mrna_vaccine,mRNA vaccine,all,medicine,2017,2021,27,1541,57.074,1.116,51.142,0.00077,
+term,mrna_vaccine,mRNA vaccine,all,medicine,2021,2025,1541,1432,0.929,1.178,0.789,0.000608,
+term,glp1,semaglutide OR tirzepatide,all,medicine,2017,2021,97,262,2.701,1.116,2.42,0.000131,
+term,glp1,semaglutide OR tirzepatide,all,medicine,2021,2025,262,2656,10.137,1.178,8.605,0.001127,
+term,precision_medicine,precision medicine,all,medicine,2017,2021,1938,2716,1.401,1.116,1.255,0.001358,
+term,precision_medicine,precision medicine,all,medicine,2021,2025,2716,7990,2.942,1.178,2.497,0.00339,
+term,wearable,wearable device OR wearable devices OR wearable sensor OR wearable sensors OR wearable technology OR wearables,all,medicine,2017,2021,3279,5426,1.655,1.116,1.483,0.002713,
+term,wearable,wearable device OR wearable devices OR wearable sensor OR wearable sensors OR wearable technology OR wearables,all,medicine,2021,2025,5426,8832,1.628,1.178,1.382,0.003747,
+term,digital_twin,digital twin,all,medicine,2017,2021,0,109,,1.116,,5.4e-05,new
+term,digital_twin,digital twin,all,medicine,2021,2025,109,1044,9.578,1.178,8.131,0.000443,
+term,real_world_evidence,real-world evidence,all,medicine,2017,2021,140,646,4.614,1.116,4.134,0.000323,
+term,real_world_evidence,real-world evidence,all,medicine,2021,2025,646,2071,3.206,1.178,2.722,0.000879,
+term,ambient_scribe,ambient scribe OR ambient documentation,all,medicine,2017,2021,0,0,,1.116,,0.0,too few
+term,ambient_scribe,ambient scribe OR ambient documentation,all,medicine,2021,2025,0,24,,1.178,,1e-05,new
+term,prior_authorization,prior authorization,all,medicine,2017,2021,50,91,1.82,1.116,1.631,4.5e-05,
+term,prior_authorization,prior authorization,all,medicine,2021,2025,91,131,1.44,1.178,1.222,5.6e-05,
+term,revenue_cycle,revenue cycle,all,medicine,2017,2021,7,10,,1.116,,5e-06,too few
+term,revenue_cycle,revenue cycle,all,medicine,2021,2025,10,45,,1.178,,1.9e-05,new
+term,value_based_care,value-based care,all,medicine,2017,2021,114,155,1.36,1.116,1.219,7.7e-05,
+term,value_based_care,value-based care,all,medicine,2021,2025,155,254,1.639,1.178,1.391,0.000108,

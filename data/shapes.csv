@@ -1,0 +1,92 @@
+level,id,label,kind,baseline,shape,takeoff,peak_year,share_vs_peak,papers_vs_peak,path
+ai_medicine,ai_medicine,AI in medicine,all,medicine,s-curve,2020,2025,1.0,1.0,2013 steady -> 2018 s-curve
+field,dataset_shift,Dataset shift and monitoring,all,medicine,s-curve,2013,2025,1.0,1.0,2013 steady -> 2014 fad -> 2015 steady -> 2016 fad -> 2017 steady -> 2018 fad -> 2019 steady -> 2021 fad -> 2022 steady -> 2025 s-curve
+field,dataset_shift,Dataset shift and monitoring,ai,ai_medicine,steady,2022,2025,1.0,1.0,2013 too few -> 2022 emerging -> 2025 steady
+field,llm_med,LLMs in medicine,all,medicine,emerging,2023,,,,2013 too few -> 2023 emerging
+field,llm_med,LLMs in medicine,ai,ai_medicine,emerging,2023,,,,2013 too few -> 2023 emerging
+field,algo_fairness,Algorithmic fairness,all,medicine,s-curve,2024,2025,1.0,1.0,2013 too few -> 2022 emerging -> 2025 s-curve
+field,algo_fairness,Algorithmic fairness,ai,ai_medicine,s-curve,2024,2025,1.0,1.0,2013 too few -> 2022 emerging -> 2025 s-curve
+field,wearables,Wearable sensing,all,medicine,steady,2010,2025,1.0,1.0,2013 steady
+field,wearables,Wearable sensing,ai,ai_medicine,steady,2016,2025,1.0,1.0,2013 too few -> 2016 emerging -> 2019 steady
+field,tte,Target trial emulation,all,medicine,s-curve,2024,2025,1.0,1.0,2013 too few -> 2022 emerging -> 2025 s-curve
+field,tte,Target trial emulation,ai,ai_medicine,too few,,,,,2013 too few
+field,readmission,Hospital readmission,all,medicine,s-curve,2012,2025,1.0,1.0,2013 steady -> 2014 s-curve
+field,readmission,Hospital readmission,ai,ai_medicine,steady,2018,2019,0.79,1.0,2013 too few -> 2018 emerging -> 2021 absorbed -> 2023 steady
+field,ppg,Photoplethysmography,all,medicine,s-curve,2010,2025,1.0,1.0,2013 fad -> 2014 steady -> 2017 s-curve
+field,ppg,Photoplethysmography,ai,ai_medicine,emerging,2024,,,,2013 too few -> 2024 emerging
+field,ambient_scribe,Ambient scribes,all,medicine,emerging,2025,,,,2013 too few -> 2025 emerging
+field,ambient_scribe,Ambient scribes,ai,ai_medicine,emerging,2025,,,,2013 too few -> 2025 emerging
+field,cgm,Continuous glucose monitoring,all,medicine,steady,2013,2025,1.0,1.0,2013 steady
+field,cgm,Continuous glucose monitoring,ai,ai_medicine,steady,2020,2025,1.0,1.0,2013 too few -> 2020 emerging -> 2023 steady
+field,rwe,Real-world evidence,all,medicine,s-curve,2020,2025,1.0,1.0,2013 too few -> 2015 emerging -> 2018 s-curve
+field,rwe,Real-world evidence,ai,ai_medicine,s-curve,2021,2025,1.0,1.0,2013 too few -> 2021 emerging -> 2024 steady -> 2025 s-curve
+field,mipd,Model-informed precision dosing,all,medicine,s-curve,2020,2025,1.0,1.0,2013 too few -> 2019 emerging -> 2022 s-curve
+field,mipd,Model-informed precision dosing,ai,ai_medicine,emerging,2025,,,,2013 too few -> 2025 emerging
+field,digital_biomarkers,Digital biomarkers,all,medicine,s-curve,2021,2025,1.0,1.0,2013 too few -> 2019 emerging -> 2022 steady -> 2023 s-curve
+field,digital_biomarkers,Digital biomarkers,ai,ai_medicine,s-curve,2021,2025,1.0,1.0,2013 too few -> 2021 emerging -> 2024 absorbed -> 2025 s-curve
+field,hypertension,Hypertension,all,medicine,steady,2010,2025,1.0,1.0,2013 steady
+field,hypertension,Hypertension,ai,ai_medicine,steady,2013,2025,1.0,1.0,2013 emerging -> 2016 steady -> 2017 absorbed -> 2018 steady
+field,t2d,Type 2 diabetes,all,medicine,steady,2010,2025,1.0,1.0,2013 steady
+field,t2d,Type 2 diabetes,ai,ai_medicine,steady,2017,2025,1.0,1.0,2013 too few -> 2017 emerging -> 2020 steady
+field,ecg,ECG AI,all,medicine,steady,2010,2022,0.955,1.0,2013 steady
+field,ecg,ECG AI,ai,ai_medicine,absorbed,2010,2021,0.734,1.0,2013 steady -> 2017 absorbed -> 2018 steady -> 2025 absorbed
+field,digital_phenotyping,Digital phenotyping,all,medicine,s-curve,2020,2025,1.0,1.0,2013 too few -> 2019 emerging -> 2022 s-curve
+field,digital_phenotyping,Digital phenotyping,ai,ai_medicine,emerging,2025,,,,2013 too few -> 2025 emerging
+field,foundation_models,Health foundation models,all,medicine,emerging,2023,,,,2013 too few -> 2023 emerging
+field,foundation_models,Health foundation models,ai,ai_medicine,emerging,2023,,,,2013 too few -> 2023 emerging
+field,metformin,Metformin pharmacology,all,medicine,steady,2010,2025,1.0,1.0,2013 steady
+field,metformin,Metformin pharmacology,ai,ai_medicine,emerging,2024,,,,2013 too few -> 2024 emerging
+field,mci,Mild cognitive impairment,all,medicine,steady,2010,2025,1.0,1.0,2013 steady
+field,mci,Mild cognitive impairment,ai,ai_medicine,absorbed,2010,2015,0.638,1.0,2013 steady -> 2020 absorbed
+field,sepsis,Sepsis prediction,all,medicine,steady,2010,2025,1.0,1.0,2013 steady
+field,sepsis,Sepsis prediction,ai,ai_medicine,steady,2018,2025,1.0,1.0,2013 too few -> 2018 emerging -> 2021 steady
+field,value_based,Value-based care,all,medicine,s-curve,2013,2018,0.924,1.0,2013 emerging -> 2014 s-curve -> 2023 burst-plateau -> 2025 s-curve
+field,value_based,Value-based care,ai,ai_medicine,emerging,2024,,,,2013 too few -> 2024 emerging
+field,alzheimers,Alzheimer disease,all,medicine,steady,2010,2025,1.0,1.0,2013 steady
+field,alzheimers,Alzheimer disease,ai,ai_medicine,steady,2010,2016,0.805,1.0,2013 steady -> 2020 absorbed -> 2022 steady -> 2023 absorbed -> 2024 steady
+field,pkpd,PK/PD pharmacometrics,all,medicine,steady,2010,2022,0.97,1.0,2013 steady
+field,pkpd,PK/PD pharmacometrics,ai,ai_medicine,steady,2021,2024,0.927,1.0,2013 too few -> 2021 emerging -> 2024 steady
+field,radiology,Radiology AI,all,medicine,steady,2010,2022,0.958,1.0,2013 steady
+field,radiology,Radiology AI,ai,ai_medicine,s-curve,2016,2021,0.838,1.0,2013 too few -> 2016 emerging -> 2019 s-curve
+field,ai_implementation,AI implementation science,all,medicine,s-curve,2022,2025,1.0,1.0,2013 too few -> 2018 emerging -> 2021 s-curve
+field,ai_implementation,AI implementation science,ai,ai_medicine,s-curve,2018,2025,1.0,1.0,2013 too few -> 2018 emerging -> 2021 steady -> 2022 s-curve
+field,digital_twin,Digital twins,all,medicine,s-curve,2023,2025,1.0,1.0,2013 too few -> 2020 emerging -> 2023 s-curve
+field,digital_twin,Digital twins,ai,ai_medicine,s-curve,2022,2025,1.0,1.0,2013 too few -> 2021 emerging -> 2024 s-curve
+term,deep_learning,deep learning,all,ai_medicine,s-curve,2017,2022,0.886,1.0,2013 too few -> 2014 emerging -> 2017 s-curve
+term,cnn,convolutional neural network,all,ai_medicine,absorbed,2017,2021,0.642,1.0,2013 too few -> 2015 emerging -> 2018 s-curve -> 2025 absorbed
+term,random_forest,random forest,all,ai_medicine,steady,2010,2017,0.848,1.0,2013 steady
+term,xgboost,XGBoost,all,ai_medicine,s-curve,2020,2025,1.0,1.0,2013 too few -> 2018 emerging -> 2021 s-curve
+term,reinforcement_learning,reinforcement learning,all,ai_medicine,absorbed,2010,2011,0.195,1.0,2013 absorbed -> 2014 steady -> 2016 absorbed
+term,federated_learning,federated learning,all,ai_medicine,s-curve,2023,2025,1.0,1.0,2013 too few -> 2021 emerging -> 2024 s-curve
+term,explainable_ai,explainable artificial intelligence,all,ai_medicine,s-curve,2021,2025,1.0,1.0,2013 too few -> 2020 emerging -> 2023 s-curve
+term,graph_neural_network,graph neural network,all,ai_medicine,s-curve,2021,2025,1.0,1.0,2013 too few -> 2020 emerging -> 2023 s-curve
+term,bert,BERT model OR BioBERT OR ClinicalBERT OR PubMedBERT OR BERT-based,all,ai_medicine,steady,2020,2025,1.0,1.0,2013 too few -> 2020 emerging -> 2023 steady
+term,vision_transformer,vision transformer,all,ai_medicine,s-curve,2023,2025,1.0,1.0,2013 too few -> 2022 emerging -> 2025 s-curve
+term,large_language_model,large language model,all,ai_medicine,emerging,2023,,,,2013 too few -> 2023 emerging
+term,chatgpt,ChatGPT,all,ai_medicine,emerging,2023,,,,2013 too few -> 2023 emerging
+term,generative_ai,generative artificial intelligence,all,ai_medicine,emerging,2023,,,,2013 too few -> 2023 emerging
+term,foundation_model,foundation model,all,ai_medicine,emerging,2023,,,,2013 too few -> 2023 emerging
+term,rag,retrieval-augmented generation,all,ai_medicine,emerging,2023,,,,2013 too few -> 2023 emerging
+term,ai_agent,AI agent OR AI agents OR agentic AI OR agentic workflow OR LLM agent OR LLM agents,all,ai_medicine,emerging,2023,,,,2013 too few -> 2023 emerging
+term,blockchain,blockchain,all,medicine,s-curve,2022,2025,1.0,1.0,2013 too few -> 2018 emerging -> 2021 s-curve
+term,big_data,big data,all,medicine,s-curve,2015,2025,1.0,1.0,2013 emerging -> 2015 s-curve
+term,ibm_watson,IBM Watson,all,medicine,fad,2016,2022,0.488,0.6,2013 too few -> 2016 emerging -> 2019 s-curve -> 2023 fad
+term,metaverse,metaverse,all,medicine,fad,2022,2024,0.679,0.769,2013 too few -> 2022 emerging -> 2025 fad
+term,internet_of_things,Internet of Things,all,medicine,s-curve,2019,2025,1.0,1.0,2013 emerging -> 2014 steady -> 2018 s-curve
+term,covid19,COVID-19,all,medicine,fad,2020,2021,0.276,0.325,2013 absorbed -> 2015 steady -> 2019 s-curve -> 2023 fad
+term,zika,Zika,all,medicine,burst-plateau,2016,2016,0.361,0.47,2013 too few -> 2014 emerging -> 2017 s-curve -> 2019 fad -> 2020 burst-plateau -> 2022 fad -> 2023 burst-plateau
+term,telemedicine,telemedicine OR telehealth,all,medicine,s-curve,2018,2021,0.966,1.0,2013 steady -> 2020 s-curve
+term,crispr,CRISPR,all,medicine,s-curve,2016,2025,1.0,1.0,2013 s-curve
+term,single_cell,single-cell RNA sequencing,all,medicine,s-curve,2021,2025,1.0,1.0,2013 too few -> 2015 emerging -> 2018 s-curve
+term,polygenic_risk,polygenic risk score,all,medicine,s-curve,2019,2025,1.0,1.0,2013 emerging -> 2016 s-curve
+term,alphafold,AlphaFold,all,medicine,s-curve,2022,2025,1.0,1.0,2013 too few -> 2021 emerging -> 2024 s-curve
+term,mrna_vaccine,mRNA vaccine,all,medicine,fad,2021,2022,0.451,0.564,2013 too few -> 2017 emerging -> 2020 s-curve -> 2023 fad
+term,glp1,semaglutide OR tirzepatide,all,medicine,s-curve,2023,2025,1.0,1.0,2013 too few -> 2016 emerging -> 2019 s-curve
+term,precision_medicine,precision medicine,all,medicine,s-curve,2017,2025,1.0,1.0,2013 emerging -> 2015 s-curve
+term,wearable,wearable device OR wearable devices OR wearable sensor OR wearable sensors OR wearable technology OR wearables,all,medicine,steady,2010,2025,1.0,1.0,2013 steady
+term,digital_twin,digital twin,all,medicine,s-curve,2023,2025,1.0,1.0,2013 too few -> 2020 emerging -> 2023 s-curve
+term,real_world_evidence,real-world evidence,all,medicine,s-curve,2020,2025,1.0,1.0,2013 too few -> 2015 emerging -> 2018 s-curve
+term,ambient_scribe,ambient scribe OR ambient documentation,all,medicine,emerging,2025,,,,2013 too few -> 2025 emerging
+term,prior_authorization,prior authorization,all,medicine,s-curve,2013,2025,1.0,1.0,2013 emerging -> 2015 steady -> 2019 s-curve
+term,revenue_cycle,revenue cycle,all,medicine,emerging,2025,,,,2013 too few -> 2025 emerging
+term,value_based_care,value-based care,all,medicine,s-curve,2016,2025,1.0,1.0,2013 too few -> 2014 emerging -> 2017 s-curve

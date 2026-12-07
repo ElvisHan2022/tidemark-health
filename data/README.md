@@ -1,0 +1,119 @@
+# Tidemark data
+
+Exported by `public_export.py` in [paper-atlas](https://github.com/ElvisHan2022/paper-atlas); do not edit by hand. `meta.json` says when, from which commit, and with which settings.
+
+Every column below is on an allowlist; anything not listed never leaves paper-atlas.
+
+## backtest.csv
+
+The shape detector scored against expectations frozen before any count was fetched (backtest_terms.json). Misses stay as misses.
+
+| Column | Meaning |
+|---|---|
+| `id` | backtest term, as in yearly_counts.csv |
+| `group` | kind of term, e.g. AI methods; AI methods are measured against AI in medicine, the rest against all of medicine |
+| `expect` | the shape expected in advance |
+| `shape` | the shape detected today |
+| `shape_ok` | True when they match |
+| `rise` | the take-off year expected in advance, empty when none was expected |
+| `takeoff` | the take-off year detected |
+| `rise_ok` | True when within the tolerance in meta.json; empty when either is missing |
+| `flagged` | first year the replay would have called it rising |
+| `lead` | rise - flagged: years of warning (negative = late) |
+| `path` | how the shape read as of each year |
+
+## backtest_terms.json
+
+The frozen expectations, with the reason they were frozen and any logged amendments, copied as is from paper-atlas's landscape/backtest_terms.json.
+
+## fields.csv
+
+The crowding/momentum map: count-based metrics for each mapped research field. Percentiles are among the mapped fields only (0-100).
+
+| Column | Meaning |
+|---|---|
+| `id` | field id, as in yearly_counts.csv level=field |
+| `label` | field name |
+| `momentum` | percentile of growth 2021-25 (all papers, AI papers, arXiv where there are enough), averaged |
+| `crowding` | percentile of AI papers in 2025 |
+| `whitespace` | percentile of all papers per AI paper in 2025; high can mean 'open' or 'limited' |
+| `evidence_maturity` | percentile of randomised trials per paper |
+| `growth` | papers 2025 / papers 2021 |
+| `ai_growth` | AI papers 2025 / AI papers 2021 |
+| `arxiv_growth` | arXiv growth adjusted for arXiv's own growth; empty with too few papers |
+| `ai_share_2025` | AI papers / all papers in 2025 |
+| `rct_index` | randomised trials / papers in 2025 |
+| `opportunity` | 0.45 momentum + 0.35 whitespace + 0.20 (100 - crowding); the weights are hand-chosen |
+| `quadrant` | where the field sits on the 2x2 map |
+| `query` | the PubMed query that defines the field |
+
+## growth.csv
+
+Growth of each count over fixed windows, divided by the growth of its baseline. 1.0 = kept pace with the level it belongs to, 2.0 = grew twice as fast.
+
+| Column | Meaning |
+|---|---|
+| `level` | as in yearly_counts.csv |
+| `id` | as in yearly_counts.csv |
+| `label` | as in yearly_counts.csv |
+| `kind` | as in yearly_counts.csv |
+| `baseline` | the id it is measured against: medicine or ai_medicine |
+| `start` | first year of the window |
+| `end` | last year of the window |
+| `n_start` | papers in the start year |
+| `n_end` | papers in the end year |
+| `growth` | n_end / n_start; empty when n_start is below the minimum count |
+| `baseline_growth` | the same ratio for the baseline |
+| `excess` | growth / baseline_growth |
+| `share_end` | n_end as a fraction of the baseline's papers in the end year |
+| `note` | new = too few papers at the start to make a ratio but enough at the end; too few = too few at both ends |
+
+## meta.json
+
+When and from what this export was made, and every setting the numbers depend on.
+
+## shape_history.csv
+
+Every shape change seen by a scheduled refresh, appended, never rewritten.
+
+| Column | Meaning |
+|---|---|
+| `date` | date of the refresh that first saw it |
+| `level` | as in yearly_counts.csv |
+| `id` | as in yearly_counts.csv |
+| `kind` | as in yearly_counts.csv |
+| `shape` | the new shape |
+| `previous` | the shape before; empty the first time a count was seen |
+
+## shapes.csv
+
+The shape of each count's history, read from its share of its baseline year by year.
+
+| Column | Meaning |
+|---|---|
+| `level` | as in yearly_counts.csv |
+| `id` | as in yearly_counts.csv |
+| `label` | as in yearly_counts.csv |
+| `kind` | as in yearly_counts.csv |
+| `baseline` | as in growth.csv |
+| `shape` | too few, emerging, s-curve, steady, absorbed, burst-plateau or fad |
+| `takeoff` | first year the share reached a quarter of its peak |
+| `peak_year` | year of the highest share |
+| `share_vs_peak` | latest share as a fraction of the peak share |
+| `papers_vs_peak` | latest papers as a fraction of the most papers in any year |
+| `path` | how the shape read as of each year since 2013, changes only |
+
+## yearly_counts.csv
+
+Papers per publication year, 2010 on, at every level growth is compared against. OpenAlex articles and reviews in the Life and Health Sciences only.
+
+| Column | Meaning |
+|---|---|
+| `level` | medicine (every paper), ai_medicine (papers using any AI term), field (a landscape field) or term (a backtest term) |
+| `id` | stable identifier within its level |
+| `label` | human-readable name |
+| `kind` | all = every matching paper; ai = only those that also use an AI term |
+| `year` | publication year |
+| `count` | number of papers (0 where OpenAlex found none) |
+| `partial_year` | True for the current year, which is still filling up; never compared with full years |
+| `query` | the OpenAlex title-and-abstract search used, empty for all of medicine |

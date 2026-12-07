@@ -1,0 +1,27 @@
+id,label,momentum,crowding,whitespace,evidence_maturity,growth,ai_growth,arxiv_growth,ai_share_2025,rct_index,opportunity,quadrant,query
+ai_implementation,AI implementation science,76.92,92.31,3.85,26.92,6.02,6.02,,1.0,0.02,37.5,Hot and contested,"""artificial intelligence"" AND (implementation OR deployment) AND (hospital OR ""health system"")"
+algo_fairness,Algorithmic fairness,85.64,65.38,7.69,11.54,17.9,21.5,5.3,0.88,0.0,48.15,Hot and contested,"""algorithmic bias"" OR ""algorithmic fairness"""
+alzheimers,Alzheimer disease,31.03,84.62,57.69,57.69,1.21,2.83,1.28,0.1,0.1,37.23,"Crowded, decelerating","""alzheimer disease""[MeSH Terms]"
+ambient_scribe,Ambient scribes,92.31,15.38,11.54,3.85,61.0,50.0,,0.82,0.0,62.5,Blooming,"""ambient scribe"" OR ""ambient documentation"" OR ""ambient AI"" OR ""ambient artificial intelligence"""
+cgm,Continuous glucose monitoring,58.85,34.62,61.54,88.46,1.69,4.92,2.34,0.08,0.51,61.1,Blooming,"""continuous glucose monitoring"""
+dataset_shift,Dataset shift and monitoring,63.46,21.15,23.08,23.08,4.0,4.06,,0.58,0.01,52.41,Blooming,"""dataset shift"" OR ""model drift"" OR ""performance drift"" OR ""distribution shift"""
+digital_biomarkers,Digital biomarkers,44.23,46.15,30.77,30.77,2.34,2.54,,0.4,0.02,41.44,Quiet niche,"""digital biomarker"" OR ""digital biomarkers"""
+digital_phenotyping,Digital phenotyping,46.03,26.92,34.62,38.46,1.82,2.2,2.34,0.36,0.04,47.45,Quiet niche,"""digital phenotyping"""
+digital_twin,Digital twins,85.9,57.69,26.92,15.38,5.35,8.11,14.68,0.4,0.01,56.54,Hot and contested,"""digital twin"""
+ecg,ECG AI,17.18,76.92,46.15,80.77,0.79,1.94,1.5,0.2,0.34,28.5,"Crowded, decelerating","""electrocardiography""[MeSH Terms]"
+foundation_models,Health foundation models,94.1,73.08,19.23,7.69,166.33,667.0,8.62,0.67,0.0,54.46,Hot and contested,"""foundation model"" OR ""foundation models"""
+hypertension,Hypertension,23.08,53.85,96.15,84.62,0.83,2.93,,0.03,0.45,53.27,"Crowded, decelerating","""hypertension""[MeSH Terms]"
+llm_med,LLMs in medicine,100.0,96.15,15.38,19.23,7312.0,5571.0,,0.76,0.01,51.15,Hot and contested,"""large language model"" OR ""large language models"""
+mci,Mild cognitive impairment,34.62,69.23,73.08,73.08,1.35,2.59,,0.06,0.24,47.31,"Crowded, decelerating","""cognitive dysfunction""[MeSH Terms]"
+metformin,Metformin pharmacology,46.15,21.15,100.0,92.31,1.05,5.42,,0.02,0.51,71.54,Dormant whitespace (ML gap),metformin
+mipd,Model-informed precision dosing,69.23,7.69,53.85,50.0,2.17,6.25,,0.12,0.07,68.46,Blooming,"""model-informed precision dosing"" OR ""precision dosing"""
+pkpd,PK/PD pharmacometrics,28.85,38.46,69.23,96.15,1.02,3.15,,0.06,0.55,49.52,Dormant whitespace (ML gap),"pharmacometrics OR ""population pharmacokinetic"" OR ""population pharmacokinetics"" OR ""pharmacokinetic-pharmacodynamic"" OR ""PK/PD"""
+ppg,Photoplethysmography,32.69,50.0,38.46,61.54,1.61,2.45,,0.32,0.13,38.17,"Crowded, decelerating",photoplethysmography
+radiology,Radiology AI,20.26,100.0,50.0,65.38,1.02,2.17,1.45,0.13,0.14,26.62,"Crowded, decelerating","""radiology""[MeSH Terms] OR radiology"
+readmission,Hospital readmission,15.38,30.77,88.46,76.92,1.1,1.56,,0.04,0.28,51.73,Dormant whitespace (ML gap),"""patient readmission""[MeSH Terms]"
+rwe,Real-world evidence,67.31,42.31,80.77,34.62,2.41,5.24,,0.06,0.03,70.1,Blooming,"""real-world evidence"""
+sepsis,Sepsis prediction,30.26,80.77,76.92,69.23,1.15,4.05,1.24,0.06,0.14,44.39,"Crowded, decelerating",sepsis
+t2d,Type 2 diabetes,28.85,61.54,92.31,100.0,0.9,3.5,,0.04,0.65,52.98,"Crowded, decelerating","""diabetes mellitus, type 2""[MeSH Terms]"
+tte,Target trial emulation,84.62,3.85,84.62,42.31,17.07,21.0,,0.04,0.05,86.93,Blooming,"""target trial emulation"""
+value_based,Value-based care,46.15,11.54,65.38,46.15,1.19,4.43,,0.07,0.05,61.34,Dormant whitespace (ML gap),"""value-based payment"" OR ""value-based care"" OR ""value-based purchasing"""
+wearables,Wearable sensing,44.87,88.46,42.31,53.85,1.76,2.68,1.7,0.24,0.07,37.31,"Crowded, decelerating",wearable OR wearables

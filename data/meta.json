@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "exported": "2026-12-07",
+  "source": "https://github.com/ElvisHan2022/paper-atlas",
+  "source_commit": "d6deb087ef1e9ce536389976003c023a280b8114",
+  "last_full_year": 2025,
+  "files": [
+    "backtest.csv",
+    "backtest_terms.json",
+    "fields.csv",
+    "growth.csv",
+    "meta.json",
+    "shape_history.csv",
+    "shapes.csv",
+    "yearly_counts.csv"
+  ],
+  "counts": {
+    "database": "OpenAlex",
+    "domains": "Life Sciences and Health Sciences",
+    "openalex_domain_ids": "1|4",
+    "types": "article|review",
+    "years": [
+      2010,
+      2026
+    ],
+    "ai_terms": [
+      "machine learning",
+      "deep learning",
+      "artificial intelligence",
+      "large language model",
+      "neural network"
+    ]
+  },
+  "growth": {
+    "windows": [
+      [
+        2017,
+        2021
+      ],
+      [
+        2021,
+        2025
+      ]
+    ],
+    "min_count": 20
+  },
+  "shapes": {
+    "emerging_years": 3,
+    "near_peak": 0.75,
+    "rise_ratio": 2.0,
+    "rise_span": 4,
+    "hold": 0.8,
+    "settled": 1.3,
+    "fad_floor": 0.25
+  },
+  "backtest": {
+    "rise_tolerance": 1
+  },
+  "map": {
+    "opportunity_weights": {
+      "momentum": 0.45,
+      "whitespace": 0.35,
+      "inverse_crowding": 0.2
+    },
+    "counts_source": "pubmed_connector"
+  }
+}
