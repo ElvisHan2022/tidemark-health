@@ -9,7 +9,7 @@ pixels: each section was captured with the text hidden, and each text box was sc
 (Lighthouse is not installed here; 4x CPU throttle on the 390 px runs). Not tested: real GPUs,
 Safari/iOS, screen readers, the live font load.
 
-Screenshots: `design/critique/round-1/` (landing-{shallows,deepwater}-1440-*, landing-shallows-390-*,
+Screenshots: `the project files folder redesign/critique-round-1/ (kept out of the repo)` (landing-{shallows,deepwater}-1440-*, landing-shallows-390-*,
 landing-focus-*, landing-skiplink-*, landing-reduced-full, landing-nocdn-nogl-full(-390),
 atlas-{1440,390}-academia-top, atlas-1440-topics-all-open, atlas-1440-watchlist-open-focus,
 journey-{1440,390,dark-1440}, style-tile-1440).
