@@ -104,3 +104,5 @@ date,list,id,label,action,reason,source
 2026-12-07,data-picked,T14358,Healthcare Quality and Satisfaction,added,"#17 by growth, 2021-2025, against its baseline",topic_scan.py
 2026-12-07,data-picked,T14416,"Health, Technology, Consumer Behavior",added,"#5 by growth, 2021-2025, against its baseline",topic_scan.py
 2026-12-07,data-picked,T14495,Public Health and Nutrition,added,"#4 by growth, 2021-2025, against its baseline",topic_scan.py
+2026-12-08,absorption-check,ecg_words,"ECG, EKG or electrocardiogram",added,"Suggested by the repo owner: 'waveform' may be absorbing ECG and EKG as the word for heart-signal analysis. Counting both, with the waveform count excluding any paper that says ECG, EKG or electrocardiogram, shows whether the old word fades while the new one rises",hand
+2026-12-08,absorption-check,cardiac_waveform,Heart waveform papers that never say ECG,added,"Suggested by the repo owner: 'waveform' may be absorbing ECG and EKG as the word for heart-signal analysis. Counting both, with the waveform count excluding any paper that says ECG, EKG or electrocardiogram, shows whether the old word fades while the new one rises",hand

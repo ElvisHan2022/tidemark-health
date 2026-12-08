@@ -217,3 +217,4 @@ table.data .sub { display: block; font-size: .82rem; color: var(--muted); white-
 .more[aria-expanded="true"]::after { content: "↑"; }
 .more:hover { border-color: var(--accent); color: var(--accent); }
 .topics-full { margin-top: 1.6rem; }
+.sec[hidden] { display: none; }

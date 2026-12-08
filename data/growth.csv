@@ -181,6 +181,14 @@ term,revenue_cycle,revenue cycle,all,medicine,2017,2021,7,10,,1.116,,5e-06,too f
 term,revenue_cycle,revenue cycle,all,medicine,2021,2025,10,45,,1.178,,1.9e-05,new
 term,value_based_care,value-based care,all,medicine,2017,2021,114,155,1.36,1.116,1.219,7.7e-05,
 term,value_based_care,value-based care,all,medicine,2021,2025,155,254,1.639,1.178,1.391,0.000108,
+check,ecg_words,"ECG, EKG or electrocardiogram",all,medicine,2017,2021,7724,9857,1.276,1.116,1.143,0.004928,
+check,ecg_words,"ECG, EKG or electrocardiogram",all,medicine,2021,2025,9857,11132,1.129,1.178,0.958,0.004723,
+check,ecg_words,"ECG, EKG or electrocardiogram",ai,ai_medicine,2017,2021,120,854,7.117,5.184,1.373,0.028532,
+check,ecg_words,"ECG, EKG or electrocardiogram",ai,ai_medicine,2021,2025,854,2008,2.351,3.177,0.74,0.021118,
+check,cardiac_waveform,Heart waveform papers that never say ECG,all,medicine,2017,2021,205,212,1.034,1.116,0.927,0.000106,
+check,cardiac_waveform,Heart waveform papers that never say ECG,all,medicine,2021,2025,212,235,1.108,1.178,0.941,0.0001,
+check,cardiac_waveform,Heart waveform papers that never say ECG,ai,ai_medicine,2017,2021,1,12,,5.184,,0.000401,too few
+check,cardiac_waveform,Heart waveform papers that never say ECG,ai,ai_medicine,2021,2025,12,29,,3.177,,0.000305,new
 topic,T11636,Artificial Intelligence in Healthcare and Education,all,medicine,2017,2021,465,2033,4.372,1.116,3.918,0.001016,
 topic,T11636,Artificial Intelligence in Healthcare and Education,all,medicine,2021,2025,2033,16006,7.873,1.178,6.683,0.006791,
 topic,T11636,Artificial Intelligence in Healthcare and Education,ai,ai_medicine,2017,2021,197,1583,8.036,5.184,1.55,0.052888,

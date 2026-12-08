@@ -1,0 +1,173 @@
+{
+ "note": "Interim numbers from PubMed 2025 vs 2024 (MeSH Artificial Intelligence with setting and topic tags), counted 2026-12-07 through the PubMed connector. To be replaced by OpenAlex counts from paper-atlas's public export; PubMed will then only label papers by PMID.",
+ "ai_all": [
+  38085,
+  51979
+ ],
+ "ai_all_note": "All PubMed papers with MeSH Artificial Intelligence, publication years 2024 and 2025 (same source as the districts).",
+ "columns": [
+  "district",
+  "all_2025",
+  "ai_2025",
+  "all_2024",
+  "ai_2024",
+  "topics [name, ai_2025, icon]"
+ ],
+ "districts": [
+  [
+   "Home and prevention",
+   28948,
+   1621,
+   26572,
+   969,
+   [
+    [
+     "Heart",
+     160,
+     "heart"
+    ],
+    [
+     "Screening",
+     130,
+     "cell"
+    ],
+    [
+     "Mental health",
+     80,
+     "brain"
+    ],
+    [
+     "Eye disease",
+     69,
+     "eye"
+    ]
+   ]
+  ],
+  [
+   "Primary care",
+   11552,
+   324,
+   11375,
+   204,
+   [
+    [
+     "Notes and records",
+     63,
+     "doc"
+    ],
+    [
+     "Cancer",
+     28,
+     "cell"
+    ],
+    [
+     "Mental health",
+     13,
+     "brain"
+    ],
+    [
+     "Diabetes",
+     11,
+     "drop"
+    ]
+   ]
+  ],
+  [
+   "Emergency room",
+   6909,
+   281,
+   6245,
+   205,
+   [
+    [
+     "Triage",
+     52,
+     "triage"
+    ],
+    [
+     "Imaging",
+     44,
+     "scanner"
+    ],
+    [
+     "Trauma",
+     36,
+     "trauma"
+    ],
+    [
+     "Heart",
+     23,
+     "heart"
+    ]
+   ]
+  ],
+  [
+   "Hospital and ICU",
+   25530,
+   874,
+   24092,
+   615,
+   [
+    [
+     "Deterioration",
+     103,
+     "monitor"
+    ],
+    [
+     "Surgery",
+     85,
+     "scalpel"
+    ],
+    [
+     "Sepsis",
+     80,
+     "iv"
+    ],
+    [
+     "Kidney injury",
+     46,
+     "kidney"
+    ],
+    [
+     "Ventilation",
+     42,
+     "lungs"
+    ],
+    [
+     "Devices",
+     19,
+     "device"
+    ]
+   ]
+  ],
+  [
+   "Discharge and home",
+   23134,
+   1009,
+   21162,
+   703,
+   [
+    [
+     "Rehabilitation",
+     549,
+     "rehab"
+    ],
+    [
+     "Mental health",
+     49,
+     "brain"
+    ],
+    [
+     "Heart failure",
+     23,
+     "heart"
+    ],
+    [
+     "Diabetes",
+     21,
+     "drop"
+    ]
+   ]
+  ]
+ ]
+}

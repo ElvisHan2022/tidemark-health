@@ -2,9 +2,10 @@
   "schema_version": 1,
   "exported": "2026-12-07",
   "source": "https://github.com/ElvisHan2022/paper-atlas",
-  "source_commit": "775b366a593247e3e14f1f4c2ea208088e272db5",
+  "source_commit": "2ff100fa58a90bc7bb1eb73bef84abc8b547470b",
   "last_full_year": 2025,
   "files": [
+    "absorption_checks.json",
     "backtest.csv",
     "backtest_terms.json",
     "fields.csv",
