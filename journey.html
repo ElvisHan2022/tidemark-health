@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidemark: AI along the patient's path (draft)</title>
+<meta name="description" content="A 3D map of where AI papers sit along a patient's path through care, and how many name no care setting at all.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600&family=Caladea&display=swap">
+<style>
+html,body{margin:0;height:100%;background:#fff;overflow:hidden;font-family:"Source Sans 3","Inter",sans-serif;font-weight:300;color:#1b1d1f}
+#title{position:absolute;left:52px;top:38px;max-width:720px;z-index:2}
+#title h1{font-family:Cambria,Caladea,Georgia,serif;font-weight:400;font-size:42px;line-height:1.08;margin:0 0 10px}
+#title p{margin:0;font-size:16.5px;color:#5f646a;line-height:1.5}
+#title b{font-weight:600;color:#1b1d1f}
+#leg{position:absolute;right:52px;top:40px;z-index:2;display:flex;gap:26px;font-size:13px;color:#5f646a}
+#leg h4{font-family:Cambria,Caladea,Georgia,serif;font-weight:400;font-size:15px;color:#1b1d1f;margin:0 0 6px}
+#leg .row{display:flex;align-items:center;gap:7px;line-height:1.85}
+#leg i{display:inline-block;width:12px;height:12px;border-radius:2px}
+#leg .bar{display:inline-block;width:70px;height:9px;background:#d3d6d9;position:relative;border-radius:2px}
+#leg .bar:after{content:"";position:absolute;left:0;top:0;bottom:0;width:22%;background:#139085;border-radius:2px}
+#src{position:absolute;left:52px;bottom:18px;font-size:12px;color:#8a8f94;z-index:2;max-width:1500px;line-height:1.45}
+.lab{font-size:13px;color:#1b1d1f;white-space:nowrap;line-height:1.2;text-align:center}
+.lab span{color:#7a7f84}
+.dist{font-family:Cambria,Caladea,Georgia,serif;font-size:17px;color:#1b1d1f;white-space:nowrap;text-align:center;line-height:1.2;background:rgba(255,255,255,.9);padding:4px 8px;border-radius:3px}
+.dist .b{display:block;margin:5px auto 3px;width:150px;height:8px;background:#d3d6d9;border-radius:2px;position:relative;overflow:hidden}
+.dist .b i{position:absolute;left:0;top:0;bottom:0;background:#139085}
+.dist small{display:block;font-family:"Source Sans 3","Inter",sans-serif;font-size:12.5px;color:#5f646a}
+.dist small em{font-style:normal;color:#0f7c73}
+.big{font-family:Cambria,Caladea,Georgia,serif;font-size:18px;text-align:left;line-height:1.25;white-space:nowrap;background:rgba(255,255,255,.88);padding:4px 8px;border-radius:3px}
+.big span{font-family:"Source Sans 3","Inter",sans-serif;font-size:12.5px;color:#5f646a;display:block}
+.big em{font-style:normal;color:#0f7c73}
+.pile{font-size:12px;color:#5f646a;white-space:nowrap;text-align:center;line-height:1.2}
+.pile b{font-weight:600;color:#1b1d1f}
+#nav{position:absolute;left:52px;bottom:92px;z-index:3;display:flex;gap:6px;flex-wrap:wrap}
+#nav button{font:13px "Source Sans 3","Inter",sans-serif;border:1px solid #d3d6d9;background:#fff;color:#3c4146;padding:5px 10px;border-radius:14px;cursor:pointer}
+#nav button.on{background:#1b1d1f;color:#fff;border-color:#1b1d1f}
+.dist sup{font-size:9px;color:#8a8f94}
+#back{position:absolute;left:52px;top:12px;z-index:3;font-size:13px;color:#5f646a;text-decoration:none}
+#back:hover{color:#1b1d1f}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+</head><body>
+<a id="back" href="./">&larr; Tidemark · draft view, numbers interim</a>
+<div id="title"><h1>AI is 4% of medical research, and most of it never says where in care it would be used</h1>
+<p>AI papers rose from <b>1.1%</b> of medical papers in 2020 to <b>4.0%</b> in 2025. In 2025 they grew <b>47%</b> year on year, against <b>13%</b> for all of medicine. Below, a patient's path through care: each district shows how much of its research uses AI and its biggest AI topic. Double-click a district, the lab or the paper mound to look closer.</p></div>
+<div id="leg">
+ <div><h4>Layer 1 · How much is AI</h4>
+  <div class="row"><span class="bar"></span>all papers in a setting (grey)</div>
+  <div class="row"><i style="background:#139085"></i>the part that uses AI (teal)</div></div>
+ <div><h4>Layer 2 · AI papers per topic</h4>
+  <div class="row"><i style="background:#c9d4e6"></i>1–24</div><div class="row"><i style="background:#8ea6cc"></i>25–49</div>
+  <div class="row"><i style="background:#4d6ea8"></i>50–99</div><div class="row"><i style="background:#1f3a68"></i>100 or more</div></div>
+</div>
+<div id="nav"></div>
+<div id="src"><sup>1</sup> Change in AI papers from 2024 to 2025. Over the same year all papers in each setting grew 2% to 11%, and all of medicine 13%. <b>One count per source, never added together.</b> Headline share and growth: OpenAlex via Tidemark (articles and reviews, life and health sciences), the source for every public paper count. Districts, topics, piles and drug papers: for now PubMed 2025 vs 2024 (MeSH "Artificial Intelligence" with setting and topic tags), shown as a labelled sample until the same cuts are rerun in OpenAlex with PubMed used only to label papers by PMID. Trials: ClinicalTrials.gov interventional studies by start year, a separate unit never added to paper counts. Setting tags are sparse, so district counts are floors.</div>
+<script type="module">
+import * as THREE from 'three';
+import {CSS2DRenderer,CSS2DObject} from 'three/addons/renderers/CSS2DRenderer.js';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+const q=new URLSearchParams(location.search),view=+(q.get('view')||0);
+const W=innerWidth,H=innerHeight;
+const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setPixelRatio(devicePixelRatio);r.setSize(W,H);
+r.shadowMap.enabled=true;r.toneMapping=THREE.ACESFilmicToneMapping;document.body.appendChild(r.domElement);
+const lr=new CSS2DRenderer();lr.setSize(W,H);Object.assign(lr.domElement.style,{position:'absolute',top:0,left:0,pointerEvents:'none'});document.body.appendChild(lr.domElement);
+const S=new THREE.Scene();S.background=new THREE.Color(0xffffff);S.fog=new THREE.Fog(0xffffff,120,240);
+S.add(new THREE.HemisphereLight(0xffffff,0xe4e7ea,2.1));
+const sun=new THREE.DirectionalLight(0xfff5e8,2.4);sun.position.set(-20,34,26);sun.castShadow=true;sun.shadow.mapSize.set(4096,4096);
+Object.assign(sun.shadow.camera,{left:-50,right:50,top:40,bottom:-40,near:1,far:140});sun.shadow.bias=-0.0004;S.add(sun);
+const M=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.65,metalness:0,...o});
+const white=M(0xffffff),bldg=M(0xf2f3f4),roofM=M(0xe4e7ea),road=M(0x3a4148,{roughness:.9}),paper=M(0xd9d3ca),paperD=M(0xc8bfb2),teal=M(0x139085,{roughness:.55}),tree=M(0xa5bfac),trunk=M(0x8b7d6b),frame=M(0x9aa3ab,{metalness:.4,roughness:.4}),plate=M(0xf7f8f9),dark=M(0x2f3a42);
+const tierC=n=>n>=100?0x1f3a68:n>=50?0x4d6ea8:n>=25?0x8ea6cc:0xc9d4e6;
+const glass=new THREE.MeshStandardMaterial({color:0xcfe6ef,transparent:true,opacity:.22,roughness:.05,depthWrite:false});
+function add(o,x=0,y=0,z=0,p=S){o.position.set(x,y,z);o.traverse(c=>{if(c.isMesh){c.castShadow=true;c.receiveShadow=true}});p.add(o);return o}
+const mesh=(g,m)=>new THREE.Mesh(g,m);
+function box(w,h,d,m,x,y,z,p=S){return add(mesh(new THREE.BoxGeometry(w,h,d),m),x,y,z,p)}
+function label(html,cls,x,y,z,cx=.5,cy=.5,p=S){const d=document.createElement('div');d.className=cls;d.innerHTML=html;const o=new CSS2DObject(d);o.position.set(x,y,z);o.center.set(cx,cy);p.add(o);return o}
+const gp=mesh(new THREE.PlaneGeometry(800,800),new THREE.ShadowMaterial({opacity:.12}));gp.rotation.x=-Math.PI/2;gp.receiveShadow=true;S.add(gp);
+// road
+const pts=[[-34,4],[-26,5.5],[-17,3.5],[-8,5.5],[1,3.5],[10,5.5],[19,3.5],[28,5.5],[35,4.5]].map(([x,z])=>new THREE.Vector3(x,.03,z));
+const curve=new THREE.CatmullRomCurve3(pts);const rm=mesh(new THREE.TubeGeometry(curve,240,.55,4,false),road);rm.scale.y=.08;rm.receiveShadow=true;S.add(rm);
+for(let i=0;i<80;i++){const p=curve.getPoint(i/80),t=curve.getTangent(i/80);const d=box(.5,.02,.08,white,p.x,.1,p.z);d.rotation.y=-Math.atan2(t.z,t.x)}
+// buildings
+function house(x,z,s=1){const g=new THREE.Group();box(2.6*s,1.8*s,2.2*s,bldg,0,.9*s,0,g);const rf=mesh(new THREE.ConeGeometry(2.1*s,1.2*s,4),roofM);rf.rotation.y=Math.PI/4;add(rf,0,2.4*s,0,g);box(.5*s,.9*s,.05,M(0x8d8478),.5*s,.45*s,1.11*s,g);return add(g,x,0,z)}
+function clinic(x,z){const g=new THREE.Group();box(4,2.4,3,bldg,0,1.2,0,g);box(4.2,.2,3.2,roofM,0,2.5,0,g);for(let i=0;i<3;i++)box(.8,.7,.04,glass,-1.2+i*1.2,1.5,1.52,g);box(.9,.25,.06,teal,0,2.0,1.53,g);box(.25,.9,.06,teal,0,2.0,1.53,g);return add(g,x,0,z)}
+function er(x,z){const g=new THREE.Group();box(5,2.6,3.4,bldg,0,1.3,0,g);box(5.4,.2,4.8,roofM,0,2.7,.7,g);box(2.4,.25,.06,M(0xb5523b),0,2.25,1.72,g);const amb=new THREE.Group();box(1.8,.8,.9,white,0,.6,0,amb);box(.6,.5,.88,white,1.1,.45,0,amb);box(.5,.1,.05,M(0xb5523b),-.2,.8,.46,amb);add(amb,1.6,0,2.4,g);return add(g,x,0,z)}
+function hospital(x,z){const g=new THREE.Group();box(6,6,4,bldg,0,3,0,g);box(3,9,3.4,bldg,1.2,4.5,-.4,g);box(6.2,.2,4.2,roofM,0,6.1,0,g);for(let f=0;f<5;f++)for(let i=0;i<4;i++)box(.9,.6,.04,glass,-2.1+i*1.4,1+f*1.1,2.02,g);box(1.4,.35,.08,teal,1.2,8,1.32,g);box(.35,1.4,.08,teal,1.2,8,1.32,g);return add(g,x,0,z)}
+const SX=[-33,-16.5,0,16.5,33];
+house(SX[0],-.6,.9);clinic(SX[1],-.8);er(SX[2],-.8);hospital(SX[3],-1.4);house(SX[4],-.6,1);
+// icon library
+function icon(kind,c){const m=M(c),g=new THREE.Group();const A=(geo,mat,x,y,z,rx=0,ry=0,rz=0)=>{const o=mesh(geo,mat);o.rotation.set(rx,ry,rz);return add(o,x,y,z,g)};
+ switch(kind){
+ case 'heart':A(new THREE.SphereGeometry(.38,20,14),m,-.27,.95,0);A(new THREE.SphereGeometry(.38,20,14),m,.27,.95,0);A(new THREE.ConeGeometry(.62,.85,24),m,0,.5,0,Math.PI);break;
+ case 'cell':A(new THREE.SphereGeometry(.5,24,16),m,0,.65,0);for(let i=0;i<8;i++){const a=i*.785;A(new THREE.SphereGeometry(.12,10,8),m,Math.cos(a)*.55,.65+Math.sin(a)*.55,0)}break;
+ case 'brain':for(let i=0;i<8;i++)A(new THREE.SphereGeometry(.3,16,12),m,Math.cos(i*.8)*.32,.7+Math.sin(i*1.3)*.18,Math.sin(i*.8)*.22);break;
+ case 'eye':A(new THREE.SphereGeometry(.5,24,16),white,0,.65,0);A(new THREE.CylinderGeometry(.26,.26,.08,24),m,0,.65,.47,Math.PI/2);A(new THREE.CylinderGeometry(.11,.11,.1,16),M(0x111111),0,.65,.52,Math.PI/2);break;
+ case 'doc':A(new THREE.BoxGeometry(.85,1.1,.08),white,0,.7,0);for(let i=0;i<4;i++)A(new THREE.BoxGeometry(.6-i%2*.15,.07,.04),m,0,.98-i*.2,.06);A(new THREE.BoxGeometry(.85,.08,.5),m,0,.04,0);break;
+ case 'drop':A(new THREE.SphereGeometry(.42,24,18),m,0,.48,0);A(new THREE.ConeGeometry(.36,.62,24),m,0,1.0,0);break;
+ case 'triage':A(new THREE.BoxGeometry(.8,1.0,.08),m,0,.65,0);A(new THREE.BoxGeometry(.35,.14,.1),white,0,1.15,.02);A(new THREE.BoxGeometry(.4,.1,.04),white,0,.75,.06);A(new THREE.BoxGeometry(.1,.4,.04),white,0,.75,.06);break;
+ case 'scanner':A(new THREE.TorusGeometry(.48,.18,14,32),m,0,.75,0);A(new THREE.BoxGeometry(.35,.15,1.3),white,0,.38,.35);break;
+ case 'trauma':A(new THREE.BoxGeometry(1.1,.32,.12),m,0,.6,0,0,0,.6);A(new THREE.BoxGeometry(1.1,.32,.12),m,0,.6,0,0,0,-.6);A(new THREE.BoxGeometry(.3,.3,.14),white,0,.6,.01);break;
+ case 'monitor':A(new THREE.BoxGeometry(1.05,.75,.12),dark,0,.85,0);{const p=[[-.4,0],[-.15,0],[-.08,.18],[0,-.15],[.08,.25],[.15,0],[.4,0]].map(([x,y])=>new THREE.Vector3(x,y+.85,.08));A(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p,false,'catmullrom',0),60,.03,6,false),M(c,{emissive:c,emissiveIntensity:.4}),0,0,0)}A(new THREE.CylinderGeometry(.05,.05,.45,8),white,0,.25,0);break;
+ case 'scalpel':A(new THREE.BoxGeometry(.9,.1,.16),white,-.15,.25,0,0,0,.15);A(new THREE.BoxGeometry(.55,.05,.2),m,.5,.34,0,0,0,.15);A(new THREE.BoxGeometry(.9,.06,.9),m,0,.03,0);break;
+ case 'iv':A(new THREE.CylinderGeometry(.03,.03,1.5,8),white,0,.75,0);A(new THREE.BoxGeometry(.45,.6,.14),m,0,1.25,.08);A(new THREE.TorusGeometry(.32,.025,6,20,Math.PI),white,0,.6,.08);break;
+ case 'kidney':{const k=A(new THREE.SphereGeometry(.5,24,16),m,-.1,.6,0);k.scale.set(.7,1.05,.5);const k2=A(new THREE.SphereGeometry(.5,24,16),m,.3,.6,0);k2.scale.set(.6,1.05,.5);}break;
+ case 'lungs':{const a=A(new THREE.CapsuleGeometry(.24,.5,8,14),m,-.27,.65,0);const b=A(new THREE.CapsuleGeometry(.24,.5,8,14),m,.27,.65,0);A(new THREE.CylinderGeometry(.05,.05,.4,8),white,0,1.1,0)}break;
+ case 'device':A(new THREE.BoxGeometry(.9,.6,.5),m,0,.35,0);A(new THREE.CylinderGeometry(.12,.12,.06,16),white,.2,.45,.26,Math.PI/2);A(new THREE.BoxGeometry(.3,.18,.04),white,-.2,.45,.26);break;
+ case 'rehab':A(new THREE.CylinderGeometry(.04,.04,1,8),white,-.35,.5,-.25);A(new THREE.CylinderGeometry(.04,.04,1,8),white,.35,.5,-.25);A(new THREE.CylinderGeometry(.04,.04,1,8),white,-.35,.5,.25);A(new THREE.CylinderGeometry(.04,.04,1,8),white,.35,.5,.25);A(new THREE.BoxGeometry(.8,.08,.08),m,0,1,-.25);A(new THREE.BoxGeometry(.8,.08,.08),m,0,1,.25);A(new THREE.BoxGeometry(.08,.08,.58),m,-.35,1.0,0);A(new THREE.BoxGeometry(.08,.08,.58),m,.35,1.0,0);break;
+ }return g}
+// districts: [name, all25, ai25, all24, ai24, topics]
+const D=(await (await fetch('data/journey.json')).json()).districts;
+const pct=(a,b)=>Math.round((a/b-1)*100);
+const DET=[],TOP=[],DL=[];
+D.forEach(([n,a25,i25,a24,i24,tp],k)=>{const x=SX[k],z=12.5,cols=tp.length>4?3:2,rows=Math.ceil(tp.length/cols),CW=tp.length>4?5.0:5.8,CD=5.6,pw=cols*CW+.8,pd=rows*CD+.8;
+ const pl=box(pw,.14,pd,plate,x,.07,z);pl.userData.view=k+1;
+ const edge=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(pw,.14,pd)),new THREE.LineBasicMaterial({color:0xc9ced3}));edge.position.set(x,.07,z);S.add(edge);
+ const bw=pw-.6,share=i25/a25;box(bw,.12,.35,M(0xd3d6d9),x,.2,z-pd/2+.35);box(Math.max(.12,bw*share*4),.16,.37,teal,x-bw/2+Math.max(.12,bw*share*4)/2,.22,z-pd/2+.35);
+ // overview: only the topic with the most AI papers, large and centred
+ const top=new THREE.Group();S.add(top);TOP.push(top);const [tn0,c0,k0]=tp[0];const g0=icon(k0,tierC(c0));g0.scale.setScalar(3.2);g0.rotation.y=-.2;add(g0,x,.14,z-.6,top);
+ label(`Top topic: ${tn0}<br><span>${c0} AI papers · ${tp.length-1} more inside</span>`,'lab',x,-.05,z+2.4,.5,0,top);
+ // close-up: every topic in its own cell
+ const det=new THREE.Group();S.add(det);DET.push(det);
+ tp.forEach(([tn,cnt,kind],j)=>{const cx=x-pw/2+.4+CW*(j%cols)+CW/2,cz=z-pd/2+.4+CD*Math.floor(j/cols)+1.6;const g=icon(kind,tierC(cnt));g.scale.setScalar(1.9);g.rotation.y=-.2;add(g,cx,.14,cz,det);
+  label(`${tn}<br><span>${cnt} AI papers</span>`,'lab',cx,.1,cz+1.2,.5,0,det)});
+ DL.push(label(`${n}<span class="b"><i style="width:${(share*100*4).toFixed(1)}%"></i></span><small><em>${i25.toLocaleString('en-US')} AI papers</em>, ${(share*100).toFixed(1)}% of all</small><small>AI ${pct(i25,i24)>0?'+':''}${pct(i25,i24)}% vs 2024<sup>1</sup></small>`,'dist',x,0,z+pd/2+.6,.5,0));
+});
+// the "no setting named" piles, far back left
+function sheetPile(n,cx,cz,rad,hmax,mat){const im=new THREE.InstancedMesh(new THREE.BoxGeometry(.7,.05,.5),mat,n);im.castShadow=im.receiveShadow=true;const mt=new THREE.Matrix4(),e=new THREE.Euler(),p=new THREE.Vector3(),qq=new THREE.Quaternion(),s=new THREE.Vector3(1,1,1);
+ for(let i=0;i<n;i++){const a=Math.random()*6.283,rr=Math.sqrt(Math.random())*rad,h=Math.max(.05,(1-rr/rad)**1.4*hmax*Math.random()**.3);p.set(Math.cos(a)*rr*1.3,h,Math.sin(a)*rr*.8);e.set((Math.random()-.5)*.6,Math.random()*3,(Math.random()-.5)*.6);qq.setFromEuler(e);mt.compose(p,qq,s);im.setMatrixAt(i,mt)}im.position.set(cx,0,cz);S.add(im)}
+const LZ=-46,NX=-24,NS=new THREE.Group();S.add(NS);
+sheetPile(2000,NX-13,LZ,7.5,6.5,paper);
+sheetPile(260,NX,LZ+1,2.6,2.2,paperD);
+// reviews: bound volumes on a shelf
+for(let i=0;i<30;i++){const b=box(.32,1.3+((i*7)%5)*.08,1,M([0x7d8a96,0x9aa6b1,0x6b7884][i%3]),NX+8+i*.34,.65,LZ+1);b.position.y=b.geometry.parameters.height/2}
+box(10.6,.12,1.4,M(0xd9dde0),NX+8+15*.34-.17,.06,LZ+1);
+box(.9,.4,.6,M(0xb3a898),NX+23,.2,LZ+1);box(.7,.16,.5,teal,NX+24.4,.08,LZ+1);
+const BIG=label(`48,318 AI papers name no care setting<span>more than nine in ten AI papers in PubMed, 2025: built, validated or reviewed, but not placed in care</span>`,'big',NX-6,-.4,LZ+7.5,.5,0);
+label(`<b>~37,200</b> build or validate a model<br>(incl. ~900 on drug discovery)`,'pile',NX-13,-.4,LZ+8,.5,0,NS);
+label(`<b>4,281</b> analyse past<br>patient records`,'pile',NX,-.4,LZ+4.2,.5,0,NS);
+label(`<b>5,997</b> reviews: a sign the<br>field is mature enough to summarise`,'pile',NX+13,-.4,LZ+3.4,.5,0,NS);
+label(`<b>459</b> case reports or<br>observational · <b>333</b> trials`,'pile',NX+24,-.4,LZ+3.4,.5,0,NS);
+// drug development and trials: glass biotech building far back right
+const tb=new THREE.Group(),TW=12,TD=7,TH=5.2;
+for(let i=0;i<3;i++)box(TW+.3,.22,TD+.3,roofM,0,i*TH/2+.11,0,tb);
+[[TW,TH,0,TH/2,TD/2,0],[TW,TH,0,TH/2,-TD/2,Math.PI],[TD,TH,TW/2,TH/2,0,Math.PI/2],[TD,TH,-TW/2,TH/2,0,-Math.PI/2]].forEach(([w,h,x,y,z,ry])=>{const p=mesh(new THREE.PlaneGeometry(w,h),glass);p.position.set(x,y,z);p.rotation.y=ry;tb.add(p)});
+for(let x=-TW/2;x<=TW/2+.01;x+=1)box(.06,TH,.06,frame,x,TH/2,TD/2,tb);for(let z=-TD/2;z<=TD/2+.01;z+=1)box(.06,TH,.06,frame,TW/2,TH/2,z,tb);
+for(let f=0;f<2;f++)for(let i=0;i<4;i++){const bx=-4.2+i*2.8,by=f*TH/2;box(2.2,.7,.8,white,bx,by+.57,0,tb);box(2.3,.05,.85,dark,bx,by+.95,0,tb);
+ const ms=new THREE.Group();box(.3,.05,.24,white,0,.03,0,ms);box(.06,.4,.06,frame,-.09,.22,-.05,ms);const tu=box(.07,.28,.07,white,0,.38,.02,ms);tu.rotation.x=-.35;add(ms,bx-.6,by+.98,.1,tb);
+ box(.45,.06*(1+((i+f)%3)),.32,teal,bx+.5,by+.98+.03*(1+((i+f)%3)),.1,tb)}
+// microscope sign on roof
+const sg=new THREE.Group();box(.9,.12,.6,dark,0,.06,0,sg);box(.16,1.1,.16,dark,-.25,.6,-.1,sg);const st=box(.2,.8,.2,teal,.05,1.0,.05,sg);st.rotation.z=-.4;box(.6,.08,.4,dark,.1,.5,.05,sg);sg.scale.setScalar(1.4);add(sg,-3.5,TH+.22,-1,tb);
+const DX=8,DZ=-17;add(tb,DX,0,DZ);tb.traverse(c=>c.userData.view=6);
+const DS=label(`Drug discovery and trials<span><em>1,252</em> AI drug papers · <em>599</em> AI trials registered, 2025</span>`,'big',DX,TH+2.6,DZ,.5,1);
+const DF=label(`Drug discovery and trials<span><em>1,252 AI</em> of 11,145 drug papers (11.2%), already<br>inside the 48,318, so not added again; 1,117 more<br>mention AI but lack PubMed's AI tag (undercount)</span><span>AI trials registered: 599 of 31,355 (1.9%) in 2025,<br>0.6% in 2020; 45 company-sponsored</span>`,'big',DX+TW/2+1,TH+1,DZ,0,1);
+for(const [x,z,s] of [[-38,-6,1],[-9,-8,1.1],[26,-9,.9],[38,-8,1],[40,12,.9],[-40,14,.8],[7,-1,.7],[-48,-22,1.2],[22,-34,1]]){box(.22*s,1.2*s,.22*s,trunk,x,.6*s,z);add(mesh(new THREE.SphereGeometry(1.1*s,20,14),tree),x,1.9*s,z)}
+const C=(p,t,f=40)=>({p,t,f});
+const cams=[C([0,36,60],[0,0,-12],52),
+ ...SX.map(x=>C([x,17,35],[x,.5,13],40)),
+ C([DX-15,7,DZ+9],[DX+1,3,DZ],50),
+ C([NX+3,20,LZ+34],[NX+3,1,LZ+1],55)];
+const NAMES=['Overview','Home and prevention','Primary care','Emergency room','Hospital and ICU','Discharge and home','Drug discovery and trials','No care setting'];
+const cam=new THREE.PerspectiveCamera(cams[0].f,W/H,.1,500);
+const ctr=new OrbitControls(cam,lr.domElement);lr.domElement.style.pointerEvents='auto';ctr.enableDamping=true;ctr.maxPolarAngle=1.45;ctr.minDistance=8;ctr.maxDistance=120;
+let cur=0;
+function vis(k){DET.forEach((g,i)=>g.visible=k===i+1);TOP.forEach((g,i)=>g.visible=k!==i+1);NS.visible=k===7;DF.visible=k===6;DS.visible=k!==6;DL.forEach((o,i)=>o.visible=k===0||k===i+1);TOP.forEach((g,i)=>g.visible=k===0);BIG.visible=k===0||k===7;DS.visible=k===0;
+ if(k===7){BIG.position.set(NX+3,9.5,LZ);BIG.center.set(.5,1)}else{BIG.position.set(NX-6,-.4,LZ+7.5);BIG.center.set(.5,0)}
+ document.getElementById('title').style.display=k?'none':'';document.getElementById('src').style.display=k?'none':'';document.getElementById('leg').style.display=k?'none':'';
+ document.querySelectorAll('#nav button').forEach((b,i)=>b.classList.toggle('on',i===k))}
+function go(k,anim=true){cur=k;vis(k);const c=cams[k],p0=cam.position.clone(),t0=ctr.target.clone(),f0=cam.fov,p1=new THREE.Vector3(...c.p),t1=new THREE.Vector3(...c.t);
+ if(!anim){cam.position.copy(p1);ctr.target.copy(t1);cam.fov=c.f;cam.updateProjectionMatrix();ctr.update();return}
+ const t=performance.now();(function step(){const u=Math.min(1,(performance.now()-t)/900),e=u<.5?2*u*u:1-(-2*u+2)**2/2;cam.position.lerpVectors(p0,p1,e);ctr.target.lerpVectors(t0,t1,e);cam.fov=f0+(c.f-f0)*e;cam.updateProjectionMatrix();if(u<1)requestAnimationFrame(step)})()}
+const nav=document.getElementById('nav');NAMES.forEach((n,i)=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>go(i);nav.appendChild(b)});
+// click a district plate, the lab or the paper mound to zoom in
+const ray=new THREE.Raycaster(),mp=new THREE.Vector2();
+lr.domElement.addEventListener('dblclick',ev=>{mp.set(ev.clientX/W*2-1,-ev.clientY/H*2+1);ray.setFromCamera(mp,cam);const h=ray.intersectObjects(S.children,true).find(i=>i.object.userData.view);if(h)go(h.object.userData.view)});
+S.traverse(o=>{if(o.isInstancedMesh)o.userData.view=7});
+const still=q.has('view');if(still)nav.style.display='none';
+go(view,false);
+if(still){r.render(S,cam);lr.render(S,cam);window.done=true}
+else (function loop(){ctr.update();r.render(S,cam);lr.render(S,cam);requestAnimationFrame(loop)})();
+</script></body></html>
