@@ -441,13 +441,13 @@ function drawTopics(D) {
       el("span", { class: "tl-say", text: `${L.say(t)}, ${s}–${e}.` }))));
   };
   pick.replaceChildren(...Object.entries(LISTS).map(([k, L]) => el("button", { type: "button", "data-key": k, text: L.name, onclick: () => { which = k; render(); } })));
-  more.textContent = `Show all ${T.length.toLocaleString()} topics`;
+  more.textContent = `Show the full ranking of ${T.length.toLocaleString()} topics`;
   const toggle = () => {
     open = !open;
     full.hidden = !open;
     if (open && !full.childElementCount) drawAllTopics(D, full);
     more.setAttribute("aria-expanded", open);
-    more.textContent = open ? "Show the top five" : `Show all ${T.length.toLocaleString()} topics`;
+    more.textContent = open ? "Show the top five" : `Show the full ranking of ${T.length.toLocaleString()} topics`;
   };
   more.addEventListener("click", toggle);
   render();

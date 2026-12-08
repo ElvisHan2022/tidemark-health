@@ -96,3 +96,9 @@ or ScrollTrigger timeline. That is for the hospital-visual thread; see `style-ti
   when #9 merges. J5 (tokens import, dark scene) follows after this PR merges.
 - Left: T2 (wide watchlist table on phones), C2 (mixed precision in one sentence), P3 (atlas
   weight on phones), M1, L7 (placeholder): listed for Elvis at Gate 2.
+
+## Round 3 critique and last fix (2026-12-08)
+CRITIQUE-round-3.md: no P0/P1 on the pages a visitor sees. Its one P1 (F1: style tile swatches
+collapsed because `.sw` is also site.css's legend dot) is fixed by renaming the class; the tile
+no longer overflows sideways. T1's first pill now reads "Show the full ranking of 1,065 topics".
+The loop stops here (three rounds). Open items for Gate 2 are in the PR description.
