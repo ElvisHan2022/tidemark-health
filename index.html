@@ -39,6 +39,7 @@
       <a href="#academia" data-tab="academia">Academia</a>
       <a href="#explore" data-tab="explore">Explore a term</a>
       <a href="#methodology" data-tab="methodology">Methodology</a>
+      <a href="journey.html">Patient journey (draft)</a>
       <span class="soon" title="Planned: health trade press, incubators, VC funds and funding rounds">Media, soon</span>
     </nav>
   </div>
@@ -226,6 +227,16 @@
       <p>Papers in <a href="https://openalex.org">OpenAlex</a>, an open index of scholarly work, limited to the Life and Health Sciences and to articles and reviews. Each field or term is a phrase search over titles and abstracts, and is counted by publication year from 2010.</p>
       <p>A paper counts as an <b>AI paper</b> when it also uses one of these terms: <span id="ai-terms"></span>.</p>
       <p>The current year is still filling up, so it is shown greyed out where it appears and never compared with full years.</p>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>One count per source</h2>
+    <div>
+      <p>A paper can be listed in several databases, so adding counts from two of them would count it twice. Tidemark follows one rule: every public paper count comes from OpenAlex, and counts from different sources are never added together.</p>
+      <p>PubMed is used only to describe papers, never to count them: an OpenAlex record carries the paper's PubMed ID where it has one, and PubMed then says what kind of paper it is (a randomised trial, a review, a case report) and which care setting and topic it is tagged with.</p>
+      <p>Trial registrations from <a href="https://clinicaltrials.gov">ClinicalTrials.gov</a> are a different thing from papers, so they form their own series and are never added to paper counts.</p>
+      <p>Not everything follows the rule yet. The 26 fields on the map are still counted with PubMed searches, and are being moved to OpenAlex; the change will be logged below with its date when it lands.</p>
     </div>
   </div>
 
