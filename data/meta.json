@@ -2,7 +2,7 @@
   "schema_version": 1,
   "exported": "2026-12-07",
   "source": "https://github.com/ElvisHan2022/paper-atlas",
-  "source_commit": "d6deb087ef1e9ce536389976003c023a280b8114",
+  "source_commit": "775b366a593247e3e14f1f4c2ea208088e272db5",
   "last_full_year": 2025,
   "files": [
     "backtest.csv",
@@ -12,6 +12,8 @@
     "meta.json",
     "shape_history.csv",
     "shapes.csv",
+    "term_log.csv",
+    "topics.csv",
     "yearly_counts.csv"
   ],
   "counts": {
@@ -55,6 +57,17 @@
   },
   "backtest": {
     "rise_tolerance": 1
+  },
+  "topics": {
+    "min_papers": 200,
+    "picks": 20,
+    "exclude_fields": [
+      "Agricultural and Biological Sciences"
+    ],
+    "window": [
+      2021,
+      2025
+    ]
   },
   "map": {
     "opportunity_weights": {

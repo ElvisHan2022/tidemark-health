@@ -90,3 +90,79 @@ term,ambient_scribe,ambient scribe OR ambient documentation,all,medicine,emergin
 term,prior_authorization,prior authorization,all,medicine,s-curve,2013,2025,1.0,1.0,2013 emerging -> 2015 steady -> 2019 s-curve
 term,revenue_cycle,revenue cycle,all,medicine,emerging,2025,,,,2013 too few -> 2025 emerging
 term,value_based_care,value-based care,all,medicine,s-curve,2016,2025,1.0,1.0,2013 too few -> 2014 emerging -> 2017 s-curve
+topic,T11636,Artificial Intelligence in Healthcare and Education,all,medicine,s-curve,2023,2025,1.0,1.0,2013 steady -> 2014 s-curve
+topic,T11636,Artificial Intelligence in Healthcare and Education,ai,ai_medicine,s-curve,2017,2025,1.0,1.0,2013 too few -> 2015 emerging -> 2018 s-curve
+topic,T11767,Poxvirus research and outbreaks,all,medicine,fad,2010,2023,0.628,0.774,2013 absorbed -> 2015 steady -> 2016 absorbed -> 2018 steady -> 2019 absorbed -> 2022 s-curve -> 2024 fad
+topic,T11767,Poxvirus research and outbreaks,ai,ai_medicine,emerging,2023,,,,2013 too few -> 2023 emerging
+topic,T11297,Ferroptosis and cancer prognosis,all,medicine,s-curve,2021,2025,1.0,1.0,2013 too few -> 2015 emerging -> 2018 s-curve
+topic,T11297,Ferroptosis and cancer prognosis,ai,ai_medicine,s-curve,2022,2024,0.986,1.0,2013 too few -> 2022 emerging -> 2025 s-curve
+topic,T14495,Public Health and Nutrition,all,medicine,s-curve,2019,2024,0.965,1.0,2013 steady -> 2014 s-curve
+topic,T14495,Public Health and Nutrition,ai,ai_medicine,emerging,2025,,,,2013 too few -> 2025 emerging
+topic,T14416,"Health, Technology, Consumer Behavior",all,medicine,s-curve,2018,2025,1.0,1.0,2013 steady -> 2014 s-curve
+topic,T14416,"Health, Technology, Consumer Behavior",ai,ai_medicine,emerging,2024,,,,2013 too few -> 2024 emerging
+topic,T12539,Pharmacology and Obesity Treatment,all,medicine,s-curve,2010,2025,1.0,1.0,2013 steady -> 2014 fad -> 2015 steady -> 2017 absorbed -> 2018 steady -> 2020 absorbed -> 2021 steady -> 2024 s-curve
+topic,T12539,Pharmacology and Obesity Treatment,ai,ai_medicine,too few,,,,,2013 too few
+topic,T11396,Artificial Intelligence in Healthcare,all,medicine,s-curve,2018,2025,1.0,1.0,2013 steady -> 2019 s-curve
+topic,T11396,Artificial Intelligence in Healthcare,ai,ai_medicine,absorbed,2010,2016,0.714,1.0,2013 steady -> 2025 absorbed
+topic,T14090,Health and Conflict Studies,all,medicine,s-curve,2010,2025,1.0,1.0,2013 steady -> 2025 s-curve
+topic,T14090,Health and Conflict Studies,ai,ai_medicine,too few,,,,,2013 too few
+topic,T13243,Innovation in Digital Healthcare Systems,all,medicine,s-curve,2010,2025,1.0,1.0,2013 steady -> 2020 fad -> 2023 burst-plateau -> 2024 steady -> 2025 s-curve
+topic,T13243,Innovation in Digital Healthcare Systems,ai,ai_medicine,emerging,2024,,,,2013 too few -> 2024 emerging
+topic,T12654,Xenotransplantation and immune response,all,medicine,steady,2010,2010,0.843,1.0,2013 absorbed -> 2014 steady -> 2015 burst-plateau -> 2016 fad -> 2017 burst-plateau -> 2018 absorbed -> 2019 fad -> 2021 burst-plateau -> 2022 steady
+topic,T12654,Xenotransplantation and immune response,ai,ai_medicine,too few,,,,,2013 too few
+topic,T13106,"Neuroscience, Education and Cognitive Function",all,medicine,steady,2010,2025,1.0,1.0,2013 steady
+topic,T13106,"Neuroscience, Education and Cognitive Function",ai,ai_medicine,emerging,2025,,,,2013 too few -> 2025 emerging
+topic,T13202,Pharmacology and Nanomedicine Research,all,medicine,s-curve,2019,2025,1.0,1.0,2013 emerging -> 2015 steady -> 2020 s-curve
+topic,T13202,Pharmacology and Nanomedicine Research,ai,ai_medicine,too few,,,,,2013 too few
+topic,T12534,Protein Degradation and Inhibitors,all,medicine,s-curve,2016,2025,1.0,1.0,2013 s-curve
+topic,T12534,Protein Degradation and Inhibitors,ai,ai_medicine,emerging,2025,,,,2013 too few -> 2025 emerging
+topic,T11243,Respiratory viral infections research,all,medicine,steady,2010,2025,1.0,1.0,2013 steady
+topic,T11243,Respiratory viral infections research,ai,ai_medicine,too few,,,,,2013 too few
+topic,T11977,Technology Use by Older Adults,all,medicine,steady,2010,2025,1.0,1.0,2013 steady
+topic,T11977,Technology Use by Older Adults,ai,ai_medicine,s-curve,2021,2025,1.0,1.0,2013 too few -> 2021 emerging -> 2024 steady -> 2025 s-curve
+topic,T12054,Menstrual Health and Disorders,all,medicine,steady,2010,2025,1.0,1.0,2013 steady
+topic,T12054,Menstrual Health and Disorders,ai,ai_medicine,too few,,,,,2013 too few
+topic,T14358,Healthcare Quality and Satisfaction,all,medicine,s-curve,2013,2024,0.995,1.0,2013 steady -> 2015 s-curve
+topic,T14358,Healthcare Quality and Satisfaction,ai,ai_medicine,too few,,,,,2013 too few
+topic,T12996,Bacterial Cancer Therapy,all,medicine,s-curve,2010,2025,1.0,1.0,2013 steady -> 2023 s-curve
+topic,T12996,Bacterial Cancer Therapy,ai,ai_medicine,too few,,,,,2013 too few
+topic,T14053,Dengue and Mosquito Control Research,all,medicine,steady,2010,2025,1.0,1.0,2013 steady
+topic,T14053,Dengue and Mosquito Control Research,ai,ai_medicine,too few,,,,,2013 too few
+topic,T12422,Radiomics and Machine Learning in Medical Imaging,all,medicine,s-curve,2018,2025,1.0,1.0,2013 steady -> 2015 s-curve
+topic,T12422,Radiomics and Machine Learning in Medical Imaging,ai,ai_medicine,s-curve,2014,2021,0.837,1.0,2013 emerging -> 2016 fad -> 2017 s-curve
+topic,T11943,Pharmacovigilance and Adverse Drug Reactions,all,medicine,steady,2010,2025,1.0,1.0,2013 steady -> 2020 absorbed -> 2021 steady
+topic,T11943,Pharmacovigilance and Adverse Drug Reactions,ai,ai_medicine,s-curve,2017,2025,1.0,1.0,2013 too few -> 2017 emerging -> 2020 absorbed -> 2024 steady -> 2025 s-curve
+topic,T10408,Chronic Kidney Disease and Diabetes,all,medicine,steady,2010,2025,1.0,1.0,2013 steady
+topic,T10408,Chronic Kidney Disease and Diabetes,ai,ai_medicine,s-curve,2021,2025,1.0,1.0,2013 too few -> 2021 emerging -> 2024 steady -> 2025 s-curve
+topic,T10397,Nutrition and Health in Aging,all,medicine,steady,2010,2025,1.0,1.0,2013 steady
+topic,T10397,Nutrition and Health in Aging,ai,ai_medicine,s-curve,2021,2025,1.0,1.0,2013 too few -> 2021 emerging -> 2024 steady -> 2025 s-curve
+topic,T10157,Sports Performance and Training,all,medicine,steady,2010,2025,1.0,1.0,2013 steady
+topic,T10157,Sports Performance and Training,ai,ai_medicine,steady,2018,2025,1.0,1.0,2013 too few -> 2018 emerging -> 2021 absorbed -> 2024 steady
+topic,T10773,Extracellular vesicles in disease,all,medicine,s-curve,2016,2025,1.0,1.0,2013 s-curve
+topic,T10773,Extracellular vesicles in disease,ai,ai_medicine,steady,2021,2025,1.0,1.0,2013 too few -> 2021 emerging -> 2024 steady
+topic,T10207,Advanced biosensing and bioanalysis techniques,all,medicine,steady,2010,2023,0.953,1.0,2013 steady
+topic,T10207,Advanced biosensing and bioanalysis techniques,ai,ai_medicine,steady,2021,2025,1.0,1.0,2013 too few -> 2021 emerging -> 2024 steady
+topic,T10356,Orthodontics and Dentofacial Orthopedics,all,medicine,steady,2010,2025,1.0,1.0,2013 steady
+topic,T10356,Orthodontics and Dentofacial Orthopedics,ai,ai_medicine,steady,2021,2025,1.0,1.0,2013 too few -> 2021 emerging -> 2024 steady
+topic,T10257,Oral microbiology and periodontitis research,all,medicine,steady,2010,2025,1.0,1.0,2013 steady
+topic,T10257,Oral microbiology and periodontitis research,ai,ai_medicine,s-curve,2021,2025,1.0,1.0,2013 too few -> 2021 emerging -> 2024 steady -> 2025 s-curve
+topic,T10105,Osteoarthritis Treatment and Mechanisms,all,medicine,steady,2010,2024,0.999,1.0,2013 steady
+topic,T10105,Osteoarthritis Treatment and Mechanisms,ai,ai_medicine,steady,2020,2025,1.0,1.0,2013 too few -> 2020 emerging -> 2023 steady
+topic,T10183,Breast Cancer Treatment Studies,all,medicine,steady,2010,2011,0.86,1.0,2013 steady
+topic,T10183,Breast Cancer Treatment Studies,ai,ai_medicine,steady,2019,2024,0.99,1.0,2013 too few -> 2019 emerging -> 2022 steady
+topic,T11030,Scoliosis diagnosis and treatment,all,medicine,steady,2010,2025,1.0,1.0,2013 steady
+topic,T11030,Scoliosis diagnosis and treatment,ai,ai_medicine,steady,2020,2024,0.977,1.0,2013 too few -> 2020 emerging -> 2023 steady
+topic,T10158,Cancer Immunotherapy and Biomarkers,all,medicine,s-curve,2015,2022,0.947,1.0,2013 steady -> 2014 s-curve
+topic,T10158,Cancer Immunotherapy and Biomarkers,ai,ai_medicine,s-curve,2020,2025,1.0,1.0,2013 too few -> 2020 emerging -> 2023 steady -> 2025 s-curve
+topic,T10307,Head and Neck Cancer Studies,all,medicine,steady,2010,2017,0.91,1.0,2013 steady
+topic,T10307,Head and Neck Cancer Studies,ai,ai_medicine,s-curve,2020,2025,1.0,1.0,2013 too few -> 2020 emerging -> 2023 steady -> 2025 s-curve
+topic,T10329,Thyroid Cancer Diagnosis and Treatment,all,medicine,steady,2010,2017,0.909,1.0,2013 steady
+topic,T10329,Thyroid Cancer Diagnosis and Treatment,ai,ai_medicine,steady,2020,2023,0.996,1.0,2013 too few -> 2020 emerging -> 2023 steady
+topic,T10696,Gastric Cancer Management and Outcomes,all,medicine,absorbed,2010,2010,0.662,0.914,2013 steady -> 2018 burst-plateau -> 2019 steady -> 2020 absorbed -> 2022 burst-plateau -> 2024 absorbed
+topic,T10696,Gastric Cancer Management and Outcomes,ai,ai_medicine,s-curve,2021,2025,1.0,1.0,2013 too few -> 2021 emerging -> 2024 steady -> 2025 s-curve
+topic,T10285,Venous Thromboembolism Diagnosis and Management,all,medicine,steady,2010,2012,0.856,1.0,2013 steady
+topic,T10285,Venous Thromboembolism Diagnosis and Management,ai,ai_medicine,steady,2021,2025,1.0,1.0,2013 too few -> 2021 emerging -> 2024 steady
+topic,T10231,Pancreatic and Hepatic Oncology Research,all,medicine,steady,2010,2019,0.91,1.0,2013 steady
+topic,T10231,Pancreatic and Hepatic Oncology Research,ai,ai_medicine,steady,2020,2024,0.994,1.0,2013 too few -> 2020 emerging -> 2023 steady
+topic,T10073,Hepatocellular Carcinoma Treatment and Prognosis,all,medicine,steady,2010,2014,0.871,1.0,2013 steady
+topic,T10073,Hepatocellular Carcinoma Treatment and Prognosis,ai,ai_medicine,s-curve,2020,2025,1.0,1.0,2013 too few -> 2020 emerging -> 2023 steady -> 2024 s-curve

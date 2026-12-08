@@ -103,17 +103,56 @@ The shape of each count's history, read from its share of its baseline year by y
 | `papers_vs_peak` | latest papers as a fraction of the most papers in any year |
 | `path` | how the shape read as of each year since 2013, changes only |
 
+## term_log.csv
+
+Every addition to what is counted, with its date and reason: hand-picked watchlist fields and backtest terms (from landscape/term_log.csv) and topics entering or leaving the data-picked list (logged by topic_scan.py). Appended, never rewritten.
+
+| Column | Meaning |
+|---|---|
+| `date` | when it was added, changed or removed |
+| `list` | watchlist (chosen by hand), backtest (chosen by hand to test the rules), data-picked (chosen by rank) or suggested (proposed by a visitor) |
+| `id` | as in yearly_counts.csv |
+| `label` | human-readable name |
+| `action` | added, changed or removed |
+| `reason` | why, in plain words |
+| `source` | hand, topic_scan.py, or the link to the public suggestion |
+
+## topics.csv
+
+Every OpenAlex topic in the Life and Health Sciences with enough papers, ranked the same way with nobody choosing. Growth is over the last window in meta.json; percentiles are among these topics only (0-100).
+
+| Column | Meaning |
+|---|---|
+| `id` | OpenAlex topic id, e.g. T10001 (https://openalex.org/T10001) |
+| `label` | OpenAlex's name for the topic |
+| `subfield` | OpenAlex subfield the topic belongs to |
+| `field` | OpenAlex field the topic belongs to |
+| `n_start` | papers whose primary topic it is, first year of the window |
+| `n_end` | the same, last year of the window |
+| `growth` | n_end / n_start; empty when n_start is below the minimum count |
+| `excess` | growth / growth of all of medicine over the same years |
+| `ai_start` | of those papers, the ones using an AI term, first year |
+| `ai_end` | the same, last year |
+| `ai_growth` | ai_end / ai_start; empty when ai_start is below the minimum count |
+| `ai_excess` | ai_growth / growth of all AI in medicine |
+| `ai_share_end` | ai_end / n_end |
+| `momentum` | percentile of growth and of AI growth, averaged where both exist |
+| `crowding` | percentile of ai_end |
+| `whitespace` | percentile of papers per AI paper in the last year |
+| `quadrant` | where the topic sits on the 2x2 map, by the same rules as the fields |
+| `picked` | why it was picked for yearly counts, e.g. '#3 by growth'; empty if not |
+
 ## yearly_counts.csv
 
 Papers per publication year, 2010 on, at every level growth is compared against. OpenAlex articles and reviews in the Life and Health Sciences only.
 
 | Column | Meaning |
 |---|---|
-| `level` | medicine (every paper), ai_medicine (papers using any AI term), field (a landscape field) or term (a backtest term) |
+| `level` | medicine (every paper), ai_medicine (papers using any AI term), field (a hand-picked watchlist field), term (a backtest term) or topic (an OpenAlex topic picked by the data, see topics.csv) |
 | `id` | stable identifier within its level |
 | `label` | human-readable name |
 | `kind` | all = every matching paper; ai = only those that also use an AI term |
 | `year` | publication year |
 | `count` | number of papers (0 where OpenAlex found none) |
 | `partial_year` | True for the current year, which is still filling up; never compared with full years |
-| `query` | the OpenAlex title-and-abstract search used, empty for all of medicine |
+| `query` | the OpenAlex title-and-abstract search used, empty for all of medicine; primary_topic.id:T... for a topic, counted by OpenAlex's own topic label |
