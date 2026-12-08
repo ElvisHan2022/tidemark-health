@@ -1,5 +1,10 @@
 {
  "note": "Interim numbers from PubMed 2025 vs 2024 (MeSH Artificial Intelligence with setting and topic tags), counted 2026-12-07 through the PubMed connector. To be replaced by OpenAlex counts from paper-atlas's public export; PubMed will then only label papers by PMID.",
+ "ai_all": [
+  38085,
+  51979
+ ],
+ "ai_all_note": "All PubMed papers with MeSH Artificial Intelligence, publication years 2024 and 2025 (same source as the districts).",
  "columns": [
   "district",
   "all_2025",
