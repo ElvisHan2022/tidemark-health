@@ -1,28 +1,12 @@
 /* Tidemark. Plain page in the style of elvishan2022.github.io's simple view:
    Cambria heads (Caladea as its web twin), Source Sans light text, section names in a
    left margin column on wide screens, light or dark following the system. */
-@import url("https://fonts.googleapis.com/css2?family=Caladea:wght@400;700&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;1,300&display=swap");
+/* Fonts are linked from each page head (not @import) so they load in parallel. */
 
 :root {
   --head: Cambria, "Caladea", Georgia, serif;
   --body: "Source Sans 3", "Source Sans Pro", system-ui, sans-serif;
-  --text: #1f1f1f; --muted: #666; --line: #e2e2e2; --faint: #f4f4f4; --bg: #fff; --accent: #2f4470;
-  /* regions of the map; checked for contrast on both backgrounds */
-  --q-bloom: #2a7f62; --q-hot: #b5523b; --q-crowd: #7d828c; --q-dorm: #3b6ea8; --q-quiet: #a07a1f;
-  --ok: #2a7f62; --miss: #b5523b;
-  color-scheme: light;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --text: #e8e8e8; --muted: #9a9a9a; --line: #2c2c2c; --faint: #1b1b1b; --bg: #121212; --accent: #9db4e6;
-    --q-bloom: #5cc19a; --q-hot: #e48a6f; --q-crowd: #a3a8b1; --q-dorm: #7fa8dc; --q-quiet: #d3ad55;
-    --ok: #5cc19a; --miss: #e48a6f; color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --text: #e8e8e8; --muted: #9a9a9a; --line: #2c2c2c; --faint: #1b1b1b; --bg: #121212; --accent: #9db4e6;
-  --q-bloom: #5cc19a; --q-hot: #e48a6f; --q-crowd: #a3a8b1; --q-dorm: #7fa8dc; --q-quiet: #d3ad55;
-  --ok: #5cc19a; --miss: #e48a6f; color-scheme: dark;
+  /* colours come from assets/tokens.css (generated from design/tokens.json) */
 }
 
 * { box-sizing: border-box; }
@@ -123,7 +107,7 @@ details.read { margin-top: 1rem; }
 details.read summary { cursor: pointer; color: var(--muted); font-style: italic; }
 details.read[open] summary { margin-bottom: .6rem; }
 
-.tip { position: fixed; z-index: 20; pointer-events: none; background: var(--bg); color: var(--text); border: 1px solid var(--line); padding: .35rem .6rem; font-size: .9rem; line-height: 1.35; max-width: 18rem; box-shadow: 0 2px 10px rgba(0,0,0,.08); }
+.tip { position: fixed; z-index: 20; pointer-events: none; background: var(--bg); color: var(--text); border: 1px solid var(--line); padding: .35rem .6rem; font-size: .9rem; line-height: 1.35; max-width: 18rem; box-shadow: 0 2px 10px color-mix(in srgb, var(--text) 8%, transparent); }
 
 /* ---------- field detail ---------- */
 .fd-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
@@ -215,4 +199,23 @@ ul.plain li, ul.log li, ul.files li { margin-bottom: .5rem; }
 table.data td.wrap { white-space: normal; min-width: 18rem; }
 table.data .sub { display: block; font-size: .82rem; color: var(--muted); white-space: normal; }
 #topics-body table.data th.l { white-space: normal; min-width: 14rem; }
+
+/* ---------- plain-language summaries and short lists (2026-12 redesign) ---------- */
+.home { margin: 0 0 1rem; font-size: .98rem; }
+.home a { text-decoration: none; color: var(--muted); }
+.home a:hover { color: var(--accent); }
+.plainer { font-size: 1.15rem; line-height: 1.5; max-width: 38rem; }
+.toplist { list-style: none; counter-reset: top; padding: 0; margin: 1rem 0 .4rem; }
+.toplist li { counter-increment: top; display: grid; grid-template-columns: 2.2rem 1fr; column-gap: .4rem; padding: .7rem 0; border-bottom: 1px solid var(--line); }
+.toplist li::before { content: counter(top); grid-row: span 2; font-family: var(--head); font-size: 1.5rem; line-height: 1.1; color: var(--accent); }
+.toplist .tl-name { font-family: var(--head); font-size: 1.18rem; text-decoration: none; }
+.toplist .tl-name:hover { text-decoration: underline; }
+.toplist .tl-say { color: var(--muted); font-size: .98rem; }
+#topics-body > .switch { margin-top: .4rem; }
+.more { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; margin-top: .6rem; padding: .35rem 1rem; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--text); font-size: .98rem; }
+.more::after { content: "↓"; color: var(--muted); }
+.more[aria-expanded="true"]::after { content: "↑"; }
+.more:hover { border-color: var(--accent); color: var(--accent); }
+.topics-full { margin-top: 1.6rem; }
 .sec[hidden] { display: none; }
+.notice { margin: 1.4rem 0 0; padding: .6rem .9rem; border: 1px solid var(--line); border-radius: 4px; }

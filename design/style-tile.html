@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidemark style tile</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caladea:wght@400;700&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;1,300&display=swap">
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  /* The tile itself: layout only. Every colour below is read from assets/tokens.js. */
+  body { padding: 2rem 1.5rem 4rem; overflow-x: hidden; }
+  .tile { max-width: 72rem; margin: 0 auto; display: grid; gap: 2.4rem; }
+  h1 { font-size: 2rem; }
+  h2.t { font-size: 1.2rem; margin-bottom: .6rem; }
+  .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.2rem; }
+  .scene { border-radius: 14px; overflow: hidden; position: relative; aspect-ratio: 4 / 3; }
+  .scene canvas { width: 100%; height: 100%; display: block; }
+  .scene span { position: absolute; left: .8rem; bottom: .6rem; font-family: var(--head); font-size: 1.1rem; }
+  #swatches h3 { display: block; margin: 1rem 0 .4rem; }
+  .swatch { vertical-align: top; display: inline-flex; flex-direction: column; width: 7.5rem; margin: 0 .6rem .8rem 0; font-size: .85rem; }
+  .swatch i { display: block; width: auto; height: 2.4rem; border-radius: 6px; border: 1px solid var(--line); margin-bottom: .3rem; }
+  .type p { margin: .2rem 0; }
+    .pick button { font: inherit; }
+</style>
+</head>
+<body>
+<div class="tile">
+  <header>
+    <h1>Tidemark style tile</h1>
+    <p class="muted">One page to compare the landing gradient, the hospital pipeline render, the type scale and the palette. Every colour comes from <code>design/tokens.json</code> through <code>assets/tokens.js</code>. Serve the repo root and open <code>/design/style-tile.html</code>.</p>
+    <div class="switch pick" role="group" aria-label="Palette">
+      <button type="button" data-p="shallows" aria-pressed="true">shallows</button>
+      <button type="button" data-p="deepwater" aria-pressed="false">deepwater</button>
+    </div>
+  </header>
+
+  <section>
+    <h2 class="t">Gradient scenes (the six landing sections)</h2>
+    <div class="row" id="scenes"></div>
+  </section>
+
+  <section>
+    <h2 class="t">Hospital pipeline render (journey.html, live)</h2>
+    <div style="position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border:1px solid var(--line);border-radius:14px"><iframe src="../journey.html" title="Patient journey draft render" loading="lazy" style="position:absolute;left:0;top:0;width:1440px;height:810px;border:0;transform-origin:0 0;transform:scale(var(--k,.8))" id="jf"></iframe></div>
+    <script>addEventListener("load",()=>{const f=document.getElementById("jf");const k=f.parentElement.clientWidth/1440;f.style.setProperty("--k",k);});</script>
+    <p class="muted small">Check: background and fog equal the "journey" scene's c2; accents are limited to the AI part and the tiers below; tone mapping and roughness match <code>effects</code> and <code>three.material</code>.</p>
+  </section>
+
+  <section class="type">
+    <h2 class="t">Type scale</h2>
+    <p style="font-family:var(--head);font-size:clamp(2.6rem,7vw,5.2rem);line-height:1.04">Where AI is moving.</p>
+    <p style="font-family:var(--head);font-size:clamp(2rem,4.6vw,3.4rem);line-height:1.1">Section headline</p>
+    <p style="font-family:var(--head);font-size:1.45rem">Academia big number, ×3.2</p>
+    <p class="plainer">Plain summary at the top of each Academia section, 1.15rem Source Sans light.</p>
+    <p>Body text, 1.1rem Source Sans light.</p>
+    <p class="muted small">Caption and source line, 0.95rem.</p>
+  </section>
+
+  <section>
+    <h2 class="t">Palette</h2>
+    <div id="swatches"></div>
+  </section>
+</div>
+
+<script type="module">
+  import T from "../assets/tokens.js";
+  import { startGradient } from "../assets/gradient.js";
+  const sw = (name, hex) => `<span class="swatch"><i style="background:${hex}"></i>${name}<br><code>${hex}</code></span>`;
+  const groups = [
+    ["Site, light", T.site.light], ["Site, dark", T.site.dark],
+    ["Three: light and accents", { sky: T.three.hemisphere_sky, ground: T.three.hemisphere_ground, base: T.three.material.base, ...T.three.accents }],
+    ["Three: AI tiers", Object.fromEntries(T.three.ai_tiers.map((c, i) => [`tier ${i + 1}`, c]))],
+  ];
+  document.getElementById("swatches").innerHTML = groups.map(([n, g]) => `<h3 class="small muted">${n}</h3>` + Object.entries(g).filter(([k, v]) => typeof v === "string" && v.startsWith("#")).map(([k, v]) => sw(k, v)).join("")).join("");
+
+  const draw = p => {
+    const P = T.landing[p];
+    const box = document.getElementById("scenes"); box.replaceChildren();
+    for (const [name, s] of Object.entries(P.sections)) {
+      const d = document.createElement("div"); d.className = "scene";
+      const c = document.createElement("canvas"); const l = document.createElement("span");
+      l.textContent = `${name} · speed ${s.speed}`; l.style.color = P.text;
+      d.append(c, l); box.append(d);
+      startGradient(c, { animate: false, effects: T.effects, initial: s });
+    }
+  };
+  for (const b of document.querySelectorAll(".pick button")) b.addEventListener("click", () => {
+    for (const x of document.querySelectorAll(".pick button")) x.setAttribute("aria-pressed", x === b);
+    draw(b.dataset.p);
+  });
+  draw("shallows");
+</script>
+</body>
+</html>

@@ -21,6 +21,9 @@ stays the engine; this repo only presents them. Background and decisions so far:
   forbid it (LinkedIn, news paywalls); use official APIs, RSS or open data.
 
 ## Planned layout
-- `index.html` the site; tabs: Academia, Methodology, Media, Timing (later)
+- `index.html` landing page; `atlas.html` the map (tabs: Academia, Explore a term, Methodology;
+  Media and Timing later); `journey.html` patient-journey draft; `404.html`
+- `design/tokens.json` the only place colours live; `python scripts/build_tokens.py` regenerates
+  `assets/tokens.css` and `assets/tokens.js`
 - `data/` exported counts, growth, shapes and backtest from paper-atlas
 - `docs/CONTEXT.md` decisions, plan and open questions

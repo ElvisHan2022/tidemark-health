@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wireframe: Academia</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,sans-serif;color:#222;background:#fff}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;margin:.2rem 0 .5rem}
+h1{font-size:1.6rem}h2{font-size:1.6rem}h3{font-size:1.15rem}
+.top{border-bottom:1px solid #ccc;padding:.8rem 2rem}
+.top a{font-size:.9rem;text-decoration:underline}
+.tabs{display:flex;gap:1.4rem;margin-top:.6rem;flex-wrap:wrap}.tabs span{padding:.3rem 0}.tabs .on{border-bottom:3px solid #222;font-weight:600}.tabs .soon{color:#999}
+.wrap{display:grid;grid-template-columns:minmax(0,52rem) 16rem;gap:2.5rem;max-width:72rem;margin:0 auto;padding:1.5rem 2rem}
+section{border-bottom:1px solid #ddd;padding:1.6rem 0}
+.plainer{font-size:1.05rem;background:#f2f2f2;border-left:4px solid #888;padding:.6rem .9rem;margin:.4rem 0 1rem}
+.box{background:#ddd;border:1px solid #aaa;display:flex;align-items:center;justify-content:center;color:#555;font-size:.85rem;text-align:center;margin:.6rem 0}
+.more{display:inline-block;border:1.5px solid #222;border-radius:2rem;padding:.3rem 1rem;font-size:.9rem;margin:.6rem 0}
+.sw{display:inline-flex;border:1px solid #888;border-radius:2rem;font-size:.85rem;margin:.3rem 0}.sw span{padding:.2rem .8rem}.sw .on{background:#222;color:#fff;border-radius:2rem}
+ol.rows{padding:0;margin:.4rem 0}ol.rows li{list-style:none;border-top:1px solid #ddd;padding:.45rem 0;display:flex;justify-content:space-between;gap:1rem}
+.m{color:#777;font-size:.85rem}
+table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{border-bottom:1px solid #ddd;padding:.35rem .4rem;text-align:left}th{font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.note{font:12px/1.4 system-ui,sans-serif;color:#555;border:1px dashed #888;padding:.3rem .5rem;margin:0 0 .6rem;background:#fff}
+aside .note{position:sticky;top:1rem}
+.state{font:12px monospace;background:#222;color:#fff;padding:.15rem .5rem;display:inline-block;margin-bottom:.4rem}
+.notice{border:1px solid #888;padding:.4rem .7rem;font-size:.9rem}
+@media(max-width:760px){.wrap{grid-template-columns:1fr;padding:1rem}.top{padding:.7rem 1rem}.grid{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}aside .note{position:static}.hide-s{display:none}}
+</style></head><body>
+<header class="top"><a>← Tidemark home</a><h1>Tidemark</h1>
+<nav class="tabs"><span class="on">Academia</span><span>Explore a term</span><span>Methodology</span><span class="soon">Media · soon</span><span class="soon">Hiring · soon</span></nav></header>
+<div class="wrap"><main>
+<p class="notice">This link includes a search for "federated learning". <u>Run it in Explore a term</u></p>
+
+<section id="tide"><h2>The tide</h2>
+<p class="plainer">How much of medical research uses AI, year by year. Medicine as a whole is the <i>baseline</i>, the yardstick everything here is measured against. AI is rising much faster than it.</p>
+<p><b>AI in medicine grew 3.2× from 2021 to 2025. Medicine grew 1.2×.</b></p>
+<div class="box" style="height:12rem">chart: AI share of medical papers per year, 2010–2025</div><p class="m">Source: OpenAlex · yearly_counts.csv</p></section>
+
+<section id="topics-sec"><h2>Picked by the data</h2>
+<p class="plainer">Every health research topic, ranked by how fast its AI papers grew compared with AI in medicine overall. Switch to rank all papers against medicine as a whole. Nobody chose this list. <u>How this works</u></p>
+<div class="sw" role="group"><span class="on">AI spreading fastest</span><span>Growing fastest overall</span></div>
+<ol class="rows"><li><span>1 · Topic name</span><span class="m">AI papers 1,583 → 12,699, 2.5× AI in medicine</span></li><li><span>2 · Topic name</span><span class="m">… 2.1×</span></li><li><span>3 · Topic name</span><span class="m">… 1.9×</span></li><li><span>4 · Topic name</span><span class="m">… 1.8×</span></li><li><span>5 · Topic name</span><span class="m">… 1.7×</span></li></ol>
+<span class="more">Show all 1,065 topics</span>
+<div id="topics-all"><span class="state">STATE 2: expanded (#topics-all)</span>
+<p class="m">Ranks compare these topics with each other. <u>How this works</u></p>
+<div class="box" style="height:14rem">map: all 1,065 topics (momentum × crowding)</div>
+<table><tr><th>#</th><th>Topic</th><th>AI papers</th><th>vs AI in medicine</th></tr><tr><td>1</td><td>Topic name</td><td>1,583 → 12,699</td><td>2.5</td></tr><tr><td>2</td><td>Topic name</td><td>…</td><td>2.1</td></tr><tr><td>…</td><td>rows 3–25</td><td></td><td></td></tr></table>
+<span class="more">Show all 1,065 topics</span> <span class="more">Show the top five</span></div></section>
+
+<section id="watchlist-map"><h2>Watchlist map</h2>
+<p class="plainer">26 areas chosen by hand to follow. Higher means more <i>momentum</i> (growing faster than the others). Further right means more <i>crowding</i> (more AI papers already). Pick a dot to see its history.</p>
+<div class="sw"><span class="on">3D</span><span>2D</span></div>
+<div class="box" style="height:20rem">map: 26 watchlist fields (y momentum, x crowding)<br>dot "ECG AI" selected</div>
+<p class="m">legend · <u>How to read the map</u> (details)</p></section>
+
+<section id="field-sec"><h2>Field</h2>
+<p class="plainer">One watchlist area up close: papers per year, AI papers per year, and the <i>shape</i> of its growth, meaning whether it is still taking off, levelling out or fading.</p>
+<h3>ECG AI</h3><p class="m">momentum 81 · crowding 46 · shape: still taking off</p>
+<div class="two"><div class="box" style="height:10rem">chart: papers per year</div><div class="box" style="height:10rem">chart: AI papers per year</div></div>
+<p class="m">Empty: "Pick a field on the map or in the table to see its history here."</p></section>
+
+<section id="watchlist-table"><h2>All watchlist fields</h2>
+<p class="plainer">The same 26 areas as a table you can sort, fastest-growing first. Under "vs medicine", 1.0 means a field kept pace with medicine. 2.0 means it grew twice as fast.</p>
+<table><tr><th>Field ↕</th><th>Growth ↕</th><th>vs medicine ↕</th><th class="hide-s">Shape</th></tr>
+<tr><td>Algorithmic fairness</td><td>17.9×</td><td>15.2</td><td class="hide-s">taking off</td></tr><tr><td>AI implementation science</td><td>6.0×</td><td>5.1</td><td class="hide-s">taking off</td></tr><tr><td>ECG AI</td><td>4.1×</td><td>3.5</td><td class="hide-s">taking off</td></tr><tr><td>Field name</td><td>…</td><td>…</td><td class="hide-s">…</td></tr><tr><td>Field name</td><td>…</td><td>…</td><td class="hide-s">…</td></tr></table>
+<span class="more">Show all 26 fields</span></section>
+
+<section id="shapes"><h2>Shapes</h2>
+<p class="plainer">Is each area still taking off, levelling out or fading? Each small chart is its slice of all medical papers each year. The shape names the pattern that line makes.</p>
+<p class="m">Filter: [All] [Taking off] [Levelling out] [Fading]</p>
+<div class="grid"><div class="box" style="height:6rem">field 1</div><div class="box" style="height:6rem">field 2</div><div class="box" style="height:6rem">field 3</div><div class="box" style="height:6rem">field 4</div><div class="box" style="height:6rem">field 5</div><div class="box" style="height:6rem">field 6</div></div>
+<span class="more">Show all 26 fields</span></section>
+</main>
+<aside>
+<div class="note">Notice only for old ?q= links (flow b). Button opens #explore and runs it.</div>
+<div class="note">Every section opens with a .plainer summary, ≤35 words. Method text lives in Methodology.</div>
+<div class="note">All "Show all" = .more pill disclosure, aria-expanded + aria-controls. Open label: "Show the top five" / "Show the top six".</div>
+<div class="note">Topics: top 5 closed. Link to #topics-all opens it expanded. "Two baselines…" text and region counts moved to #who-chooses.</div>
+<div class="note">Map dot → URL #field=ecg, scrolls to Field, opens the table if the row was hidden. Unknown: "There is no field called "xyz" on the watchlist. Pick one below."</div>
+<div class="note">3D fails → "The 3D map could not load here. Showing the 2D map, which has the same data."</div>
+<div class="note">Table caption (hidden) follows state: "Top 5 of 26 fields, sortable" / "All 26 fields, sortable".</div>
+<div class="note">Shapes: top 6 per filter; pill hidden when filter has ≤6.</div>
+</aside></div>
+</body></html>

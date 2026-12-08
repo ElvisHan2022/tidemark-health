@@ -131,7 +131,7 @@ function lineChart({ lines, w = 640, h = 220, pad = [14, 44, 24, 40], yfmt = fmt
 function setupTheme() {
   const btn = $("#theme-toggle");
   const eff = () => document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-  const paint = () => { btn.textContent = eff() === "dark" ? "light" : "dark"; };
+  const paint = () => { btn.textContent = eff() === "dark" ? "Light mode" : "Dark mode"; };
   btn.addEventListener("click", () => {
     const next = eff() === "dark" ? "light" : "dark";
     document.documentElement.dataset.theme = next;
@@ -151,7 +151,14 @@ function setupTabs() {
     for (const a of document.querySelectorAll(".tabs a")) {
       if (a.dataset.tab === tab) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     }
+    // A tab name (or no hash) opens the tab at the top, with the title and tabs in view;
+    // a section id scrolls to that section.
     if (target && !target.classList.contains("tab")) target.scrollIntoView();
+    else {
+      scrollTo(0, 0);
+      // The browser jumps to a tab's anchor again when loading finishes; undo that once.
+      if (document.readyState !== "complete") addEventListener("load", () => requestAnimationFrame(() => scrollTo(0, 0)), { once: true });
+    }
     document.dispatchEvent(new Event("tabchange"));
   };
   addEventListener("hashchange", show);
@@ -235,7 +242,7 @@ function hasWebGL() {
 function setupMapViews(D, state) {
   const gl = hasWebGL();
   let saved = null; try { saved = localStorage.getItem("mapView"); } catch (e) {}
-  const btns = document.querySelectorAll(".switch button");
+  const btns = document.querySelectorAll(".switch button[data-view]");
   let map3d = null, loading = null;
   const hint = $("#map-hint");
   const use = async view => {
@@ -252,7 +259,8 @@ function setupMapViews(D, state) {
           axes: { x: "Crowding →", y: "Momentum", z: "Whitespace →" },
         })).catch(err => {
           console.error(err);
-          $("#map3d").replaceChildren(el("p", { class: "map-fallback", text: "The 3D map could not load here. The 2D map shows the same data." }));
+          $("#map3d").replaceChildren(el("p", { class: "map-fallback", text: "The 3D map could not load here. Showing the 2D map, which has the same data." }));
+          setTimeout(() => { use("2d"); hint.textContent = "The 3D map could not load here. Showing the 2D map, which has the same data."; }, 0);
           return null;
         });
         map3d = await loading; state.map3d = map3d;
@@ -329,13 +337,20 @@ function drawTable(D, state) {
     { k: "shape", t: "Shape", s: f => fieldShape(D, f.id, "all")?.shape || "", f: f => fieldShape(D, f.id, "all")?.shape || "–", l: true },
     { k: "opportunity", t: "Opportunity", s: f => f.opportunity, f: f => fmtR(f.opportunity) },
   ];
-  let sortK = "momentum", asc = false;
+  let sortK = "momentum", asc = false, all = false;
   const t = $("#fields-table");
+  const more = el("button", { type: "button", class: "more", "aria-expanded": "false", "aria-controls": "fields-table", onclick: () => { all = !all; render(); } });
+  t.closest(".table-wrap").after(more);
   const render = () => {
     const c = cols.find(c => c.k === sortK);
-    const rows = [...D.fields].sort((a, b) => { const x = c.s(a), y = c.s(b); return (x < y ? -1 : x > y ? 1 : 0) * (asc ? 1 : -1); });
+    let rows = [...D.fields].sort((a, b) => { const x = c.s(a), y = c.s(b); return (x < y ? -1 : x > y ? 1 : 0) * (asc ? 1 : -1); });
+    if (!all && state.id && rows.findIndex(f => f.id === state.id) >= 5) all = true;   // keep a picked field visible
+    if (!all) rows = rows.slice(0, 5);
+    more.textContent = all ? "Show the top five" : `Show all ${D.fields.length} fields`;
+    const caption = all ? `All ${D.fields.length} fields, sortable` : `Top 5 of ${D.fields.length} fields, sortable`;
+    more.setAttribute("aria-expanded", all);
     t.replaceChildren(
-      el("caption", { class: "visually-hidden", text: "All 26 fields, sortable" }),
+      el("caption", { class: "visually-hidden", text: caption }),
       el("thead", {}, el("tr", {}, cols.map(c => el("th", { scope: "col", class: c.l ? "l" : null, "aria-sort": c.k === sortK ? (asc ? "ascending" : "descending") : null },
         el("button", { type: "button", text: c.t, onclick: () => { asc = sortK === c.k ? !asc : !!c.l; sortK = c.k; render(); } }))))),
       el("tbody", {}, rows.map(f => el("tr", { "data-id": f.id, class: f.id === state.id ? "sel" : null, onclick: () => state.select(f.id, true) },
@@ -345,7 +360,10 @@ function drawTable(D, state) {
     );
   };
   render();
-  state.onSelect.push(() => { for (const tr of t.querySelectorAll("tbody tr")) tr.classList.toggle("sel", tr.dataset.id === state.id); });
+  state.onSelect.push(() => {
+    if (!all && !t.querySelector(`tbody tr[data-id="${state.id}"]`)) { all = true; render(); }
+    for (const tr of t.querySelectorAll("tbody tr")) tr.classList.toggle("sel", tr.dataset.id === state.id);
+  });
 }
 
 function shareSeries(D, level, id, kind, baseKey) {
@@ -353,19 +371,28 @@ function shareSeries(D, level, id, kind, baseKey) {
   return s.filter(p => !p.partial).map((p, i) => [p.year, p.count / b[i].count]);
 }
 
-function multiples({ box, filterBox, items, filters }) {
-  let active = filters[0].key;
+const WORDS = { 5: "five", 6: "six", 12: "12", 25: "25" };
+function multiples({ box, filterBox, items, filters, limit = 0, noun = "charts" }) {
+  let active = filters[0].key, all = !limit;
+  const more = limit ? el("button", { type: "button", class: "more", "aria-controls": box.id, onclick: () => { all = !all; render(); } }) : null;
+  if (more) box.after(more);
   const render = () => {
     for (const b of filterBox.children) b.setAttribute("aria-pressed", b.dataset.key === active);
     const f = filters.find(f => f.key === active);
-    box.replaceChildren(...items.filter(f.test).map(it => it.node));
+    const shown = items.filter(f.test);
+    box.replaceChildren(...(all ? shown : shown.slice(0, limit)).map(it => it.node));
+    if (more) {
+      more.hidden = shown.length <= limit;
+      more.textContent = all ? `Show the top ${WORDS[limit] || limit}` : `Show all ${shown.length} ${noun}`;
+      more.setAttribute("aria-expanded", all);
+    }
   };
   filterBox.replaceChildren(...filters.map(f => el("button", { type: "button", "data-key": f.key, text: `${f.label} (${items.filter(f.test).length})`, onclick: () => { active = f.key; render(); } })));
   render();
 }
 
 function drawFieldShapes(D, state) {
-  const items = D.fields.map(f => {
+  const items = [...D.fields].sort((a, b) => b.momentum - a.momentum).map(f => {
     const s = fieldShape(D, f.id, "all");
     const pts = shareSeries(D, "field", f.id, "all", "medicine|medicine|all");
     return {
@@ -377,12 +404,15 @@ function drawFieldShapes(D, state) {
   });
   const shapes = [...new Set(items.map(i => i.shape))].sort();
   multiples({
-    box: $("#field-shapes"), filterBox: $("#shape-filter"), items,
+    box: $("#field-shapes"), filterBox: $("#shape-filter"), items, limit: 6, noun: "fields",
     filters: [{ key: "all", label: "All", test: () => true }, ...shapes.map(s => ({ key: s, label: s, test: f => f.shape === s }))],
   });
 }
 
 // ---------- Picked by the data ----------
+
+// Academia shows a short top list; the whole ranking opens on request (built only then).
+const rankOf = (t, key) => +((t.picked || "").match(new RegExp(`#(\\d+) by ${key}(;|$)`))?.[1] || Infinity);
 
 function drawTopics(D) {
   const box = $("#topics-body"), T = D.topics;
@@ -390,6 +420,43 @@ function drawTopics(D) {
     box.replaceChildren(el("p", { class: "muted", text: "The first ranking of every OpenAlex topic has not been exported yet. It arrives with the next data refresh; until then the watchlist below is the only map." }));
     return;
   }
+  const [s, e] = (D.meta.topics || { window: D.meta.growth.windows.at(-1) }).window;
+  const LISTS = {
+    ai: { name: "AI spreading fastest", key: "ai growth",
+      say: t => `AI papers grew ${t.ai_excess.toFixed(1)} times as fast as AI in medicine overall (${fmtN(t.ai_start)} → ${fmtN(t.ai_end)})` },
+    all: { name: "Growing fastest overall", key: "growth",
+      say: t => `grew ${t.excess.toFixed(1)} times as fast as medicine overall (${fmtN(t.n_start)} → ${fmtN(t.n_end)} papers)` },
+  };
+  let which = "ai", open = false;
+  const top = el("ol", { class: "toplist" });
+  const pick = el("div", { class: "switch", role: "group", "aria-label": "Which ranking" });
+  const full = el("div", { class: "topics-full", id: "topics-all", hidden: true });
+  const more = el("button", { type: "button", class: "more", "aria-expanded": "false", "aria-controls": "topics-all" });
+  const render = () => {
+    const L = LISTS[which];
+    for (const b of pick.children) b.setAttribute("aria-pressed", b.dataset.key === which);
+    const rows = T.filter(t => rankOf(t, L.key) < Infinity).sort((a, b) => rankOf(a, L.key) - rankOf(b, L.key)).slice(0, 5);
+    top.replaceChildren(...rows.map(t => el("li", {},
+      el("a", { href: `https://openalex.org/${t.id}`, target: "_blank", rel: "noopener", class: "tl-name", text: t.label }),
+      el("span", { class: "tl-say", text: `${L.say(t)}, ${s}–${e}.` }))));
+  };
+  pick.replaceChildren(...Object.entries(LISTS).map(([k, L]) => el("button", { type: "button", "data-key": k, text: L.name, onclick: () => { which = k; render(); } })));
+  more.textContent = `Show the full ranking of ${T.length.toLocaleString()} topics`;
+  const toggle = () => {
+    open = !open;
+    full.hidden = !open;
+    if (open && !full.childElementCount) drawAllTopics(D, full);
+    more.setAttribute("aria-expanded", open);
+    more.textContent = open ? "Show the top five" : `Show the full ranking of ${T.length.toLocaleString()} topics`;
+  };
+  more.addEventListener("click", toggle);
+  render();
+  box.replaceChildren(pick, top, more, full);
+  if (location.hash === "#topics-all") { toggle(); requestAnimationFrame(() => full.scrollIntoView()); }
+}
+
+function drawAllTopics(D, box) {
+  const T = D.topics;
   const tm = D.meta.topics || { window: D.meta.growth.windows.at(-1) };
   const [s, e] = tm.window;
   const med = D.growth.find(r => r.id === "ai_medicine" && +r.start === s && +r.end === e);
@@ -420,9 +487,6 @@ function drawTopics(D) {
     svg.append(c);
   }
 
-  const lede = el("p", { class: "big", text: `${T.length.toLocaleString()} health topics ranked with nobody choosing. ${counts["Hot and contested"].toLocaleString()} are hot and contested (fast-growing and already crowded with AI work) and ${counts["Blooming"].toLocaleString()} are blooming (fast-growing, little AI work yet).` });
-  const nTide = T.filter(t => t.ai_excess != null && t.ai_excess > 1).length, nAI = T.filter(t => t.ai_excess != null).length;
-  const sub = el("p", {}, `Two baselines, because AI is itself a rising tide. From ${s} to ${e} all of medicine grew ${med ? fmtX(+med.baseline_growth) : "–"}, but AI in medicine grew ${med ? fmtX(+med.growth) : "–"}. So a topic's papers are compared with all of medicine, and its AI papers with all AI in medicine. Of the ${nAI.toLocaleString()} topics with enough AI papers to measure, `, el("b", { text: `${nTide.toLocaleString()} are outpacing the AI tide` }), `: their AI papers grew faster than ${med ? fmtX(+med.growth) : "AI in medicine"}. Larger dots are the picked topics (the top ${tm.picks || 20} on each comparison), which get yearly counts and shapes.`);
 
   // table: top by default, every topic searchable
   const cols = [
@@ -436,7 +500,8 @@ function drawTopics(D) {
   ];
   let sortK = "excess", asc = false, limit = 25, find = "";
   const table = el("table", { class: "data static" });
-  const more = el("button", { type: "button", class: "tool" });
+  const more = el("button", { type: "button", class: "more", "aria-controls": "topics-table" });
+  table.id = "topics-table";
   const search = el("input", { type: "search", placeholder: "Find a topic", "aria-label": "Find a topic", class: "find" });
   const only = el("div", { class: "filter", role: "group", "aria-label": "Which topics" });
   let view = "all";
@@ -458,15 +523,31 @@ function drawTopics(D) {
       el("thead", {}, el("tr", {}, cols.map(c => el("th", { scope: "col", class: c.l ? "l" : null, "aria-sort": c.k === sortK ? (asc ? "ascending" : "descending") : null },
         el("button", { type: "button", text: c.t, onclick: () => { asc = sortK === c.k ? !asc : !!c.l; sortK = c.k; render(); } }))))),
       el("tbody", {}, rows.map(t => el("tr", {}, cols.map((c, i) => el(i ? "td" : "th", { class: c.l ? "l" : null, scope: i ? null : "row" }, c.f(t)))))));
-    more.textContent = limit && n > limit ? `show all ${n.toLocaleString()}` : n > 25 ? "show fewer" : "";
+    more.textContent = limit ? `Show all ${n.toLocaleString()} rows of the table` : "Show the first 25 rows";
+    more.setAttribute("aria-expanded", !limit);
     more.hidden = n <= 25;
   }
   render();
-  box.replaceChildren(lede, sub, el("figure", { class: "chart" }, svg,
+  const note = el("p", { class: "muted small" }, `Ranks compare these topics with each other. Larger dots are the picked topics (the top ${tm.picks || 20} on each comparison). `, el("a", { href: "#who-chooses", text: "How this works" }));
+  box.replaceChildren(note, el("figure", { class: "chart" }, svg,
     el("figcaption", { text: `Every OpenAlex topic in the Life and Health Sciences with enough papers, placed the same way as the watchlist map. Ranks are among these topics only. Source: OpenAlex, topics.csv.` })),
     el("div", { class: "map-bar" }, only, search),
     el("div", { class: "table-wrap" }, table), more,
     el("p", { class: "muted small" }, "Growth is papers in ", String(e), " divided by papers in ", String(s), ", then divided by the same ratio for its baseline: 1.0 kept pace. Source: ", el("a", { href: "data/topics.csv", text: "topics.csv" }), "."));
+}
+
+
+// Methodology: how many topics fall where, and the two baselines, in numbers.
+function topicCounts(D) {
+  const T = D.topics, box = $("#topics-counts");
+  if (!T.length || !box) return;
+  const tm = D.meta.topics || { window: D.meta.growth.windows.at(-1) };
+  const [s, e] = tm.window;
+  const med = D.growth.find(r => r.id === "ai_medicine" && +r.start === s && +r.end === e);
+  const n = k => T.filter(t => t.quadrant === k).length.toLocaleString();
+  const nTide = T.filter(t => t.ai_excess != null && t.ai_excess > 1).length, nAI = T.filter(t => t.ai_excess != null).length;
+  box.replaceChildren(`In this export, ${T.length.toLocaleString()} topics were ranked. ${n("Hot and contested")} are hot and contested (fast-growing and already crowded with AI work) and ${n("Blooming")} are blooming (fast-growing, little AI work yet). From ${s} to ${e} all of medicine grew ${med ? fmtX(+med.baseline_growth) : "–"}, but AI in medicine grew ${med ? fmtX(+med.growth) : "–"}. Of the ${nAI.toLocaleString()} topics with enough AI papers to measure, `,
+    el("b", { text: `${nTide.toLocaleString()} are outpacing the AI tide` }), ".");
 }
 
 const excessT = (v, n0, n1) => (v != null ? fmtX(v) : n1 >= 20 ? "new" : "too few");   // mirrors growth.csv notes
@@ -488,9 +569,10 @@ function drawLog(D) {
       el("b", { text: `${r.label || r.id}` }), ` ${r.action}, ${(NAMES[r.list] || r.list).toLowerCase()}. `,
       /^https?:/.test(r.source) ? el("a", { href: r.source, text: r.reason }) : r.reason.replace(/([^.])$/, "$1."))));
     more.hidden = rows.length <= 12;
-    more.textContent = all ? "show fewer" : `show all ${rows.length}`;
+    more.textContent = all ? "Show the latest 12" : `Show all ${rows.length} entries`;
+    more.setAttribute("aria-expanded", all);
   };
-  const more = el("button", { type: "button", class: "tool", onclick: () => { all = !all; render(); } });
+  const more = el("button", { type: "button", class: "more", "aria-controls": "log-table", onclick: () => { all = !all; render(); } });
   t.after(more);
   $("#log-filter").replaceChildren(...["all", ...lists].map(k => el("button", { type: "button", "data-key": k,
     text: `${k === "all" ? "All" : NAMES[k] || k} (${k === "all" ? L.length : L.filter(r => r.list === k).length})`, onclick: () => { active = k; render(); } })));
@@ -590,7 +672,7 @@ function drawMethod(D) {
     };
   });
   multiples({
-    box: $("#bt-multiples"), filterBox: $("#bt-filter"), items,
+    box: $("#bt-multiples"), filterBox: $("#bt-filter"), items, limit: 6, noun: "terms",
     filters: [{ key: "all", label: "All", test: () => true }, { key: "hit", label: "Shape right", test: i => i.ok }, { key: "miss", label: "Shape missed", test: i => !i.ok }],
   });
 
@@ -625,6 +707,15 @@ function drawMethod(D) {
     el("a", { href: `${m.source}/commit/${m.source_commit}`, text: m.source_commit.slice(0, 7) }), `. Schema version ${m.schema_version}.`);
 }
 
+// An old shared link such as ?q="federated learning"#academia opens Academia; say that it
+// carries a search, and offer to run it (loading without the hash runs it on Explore).
+function sharedSearchNotice() {
+  const q = new URLSearchParams(location.search).get("q");
+  if (!q || !location.hash || location.hash === "#explore") return;   // no hash: Explore runs it
+  const run = el("a", { href: location.pathname + location.search, text: "Run it in Explore a term" });
+  $("#academia").prepend(el("p", { class: "notice", role: "note" }, `This link includes a search for ${q}. `, run));
+}
+
 // ---------- start ----------
 
 async function main() {
@@ -656,11 +747,17 @@ async function main() {
   const want = location.hash.match(/^#field=([\w-]+)/)?.[1];
   if (want) history.replaceState(null, "", "#academia");
   setupTabs();
-  drawTide(D); drawTopics(D); drawAbsorption(D); legend(); drawTable(D, state); drawFieldShapes(D, state); drawMethod(D); drawLog(D);
+  sharedSearchNotice();
+  for (const n of document.querySelectorAll(".n-fields")) n.textContent = D.fields.length;
+  drawTide(D); drawTopics(D); topicCounts(D); drawAbsorption(D); legend(); drawTable(D, state); drawFieldShapes(D, state); drawMethod(D); drawLog(D);
   import("./explore.js").then(x => x.mount($("#explore"), D, { el, lineChart, fmtX, fmtPct, fmtN, SHAPE_SAY }))
     .catch(err => { console.error(err); $("#ex-out").textContent = "The search could not load in this browser."; });
   setupMapViews(D, state);
-  if (want) state.select(want, true);
+  if (want && D.fields.some(f => f.id === want)) state.select(want, true);
+  else if (want) {
+    $("#field-detail").replaceChildren(el("p", { class: "warn", text: `There is no field called "${want}" on the watchlist. Pick one below.` }));
+    $("#field-sec").scrollIntoView();
+  }
 }
 
 main();
