@@ -230,6 +230,16 @@
   </div>
 
   <div class="sec">
+    <h2>One count per source</h2>
+    <div>
+      <p>A paper can be listed in several databases, so adding counts from two of them would count it twice. Tidemark follows one rule: every public paper count comes from OpenAlex, and counts from different sources are never added together.</p>
+      <p>PubMed is used only to describe papers, never to count them: an OpenAlex record carries the paper's PubMed ID where it has one, and PubMed then says what kind of paper it is (a randomised trial, a review, a case report) and which care setting and topic it is tagged with.</p>
+      <p>Trial registrations from <a href="https://clinicaltrials.gov">ClinicalTrials.gov</a> are a different thing from papers, so they form their own series and are never added to paper counts.</p>
+      <p>Not everything follows the rule yet. The 26 fields on the map are still counted with PubMed searches, and are being moved to OpenAlex; the change will be logged below with its date when it lands.</p>
+    </div>
+  </div>
+
+  <div class="sec">
     <h2>Baselines</h2>
     <div>
       <p>A field's growth is divided by the growth of the level it belongs to. AI methods (deep learning, transformers and so on) are compared with AI in medicine; everything else is compared with all of medicine. A result of 1.0 means it kept pace; 2.0 means it grew twice as fast.</p>
