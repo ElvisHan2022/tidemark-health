@@ -12,15 +12,20 @@ sources (OpenAlex, arXiv) and exported here. This repository holds the website a
 
 ## The site
 
-`index.html` is the whole site: plain HTML, CSS and JavaScript with no build step, served by
-GitHub Pages as is. It reads the files in `data/` when it loads, so a new export updates every
-chart. Two tabs so far:
+Plain HTML, CSS and JavaScript with no build step, served by GitHub Pages as is. Every page
+reads the files in `data/` when it loads, so a new export updates every chart.
 
-- **Academia**: how fast AI in medicine is growing against medicine as a whole, the field map
-  (2D, or 3D with whitespace as a third axis, built with three.js 0.187.0 and loaded only when
-  shown), a page per field, a sortable table and every field's shape.
-- **Methodology**: how every number is made, in plain language, the backtest with every miss,
-  known weaknesses and a dated change log.
+- `index.html`: the landing page, a short scrolling introduction over an animated gradient
+  (plain WebGL after ruucm/shadergradient; GSAP 3.15.1 ScrollTrigger and Lenis 1.3.30 for the
+  scroll, both pinned). It works without them, with reduced motion, and without WebGL.
+- `atlas.html`: the research map. **Academia** (the tide, the data-picked topic ranking, the
+  watchlist map in 2D or 3D with three.js 0.187.0, a page per field, shapes), **Explore a term**
+  and **Methodology** (every formula in plain language, the backtest with every miss, known
+  weaknesses and a dated change log). Old links such as `/#academia` or `/?q=...` forward here.
+- `journey.html`: a draft 3D view of AI papers along a patient's path through care.
+- `design/`: the redesign's audit, IA, wireframes, decisions and style tile. Colours and effect
+  settings live only in `design/tokens.json`; after editing it run
+  `python scripts/build_tokens.py` (and `python scripts/check_contrast.py` for the landing text).
 
 To look at it locally, serve the folder (the charts are read with `fetch`, which browsers block
 for files opened directly):
