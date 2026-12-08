@@ -1,0 +1,68 @@
+/* Tidemark landing page: one tall page over a moving gradient (assets/gradient.js).
+   Same type as the map page (Cambria / Source Sans light). The gradient stays pale in light
+   mode and deep in dark mode, so body text keeps at least 4.5:1 contrast everywhere. */
+
+body.landing { padding: 0; background: var(--l-fallback, linear-gradient(160deg, #dfe9f3, #f6efe4 55%, #cfe3ea)); }
+:root { --l-text: #17202b; --l-muted: #3d4650; --l-glass: rgba(255, 255, 255, .55); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --l-text: #eef2f6; --l-muted: #b9c3cd; --l-glass: rgba(10, 16, 26, .45); }
+  :root:not([data-theme="light"]) body.landing { background: linear-gradient(160deg, #0f1a2b, #18304a 55%, #123a40); }
+}
+:root[data-theme="dark"] { --l-text: #eef2f6; --l-muted: #b9c3cd; --l-glass: rgba(10, 16, 26, .45); }
+:root[data-theme="dark"] body.landing { background: linear-gradient(160deg, #0f1a2b, #18304a 55%, #123a40); }
+
+.landing { color: var(--l-text); }
+#tide-bg { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -1; display: block; }
+
+.l-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; padding: 1rem clamp(1rem, 4vw, 2.5rem); }
+.l-nav nav { display: flex; gap: clamp(.8rem, 2.5vw, 1.8rem); align-items: center; font-size: 1rem; }
+.l-nav a { text-decoration: none; color: var(--l-text); }
+.l-nav a:hover { text-decoration: underline; color: var(--l-text); }
+.l-nav .tool { color: var(--l-muted); }
+.l-mark { font-family: var(--head); font-size: 1.3rem; }
+
+.l-sec { min-height: 100vh; min-height: 100svh; display: flex; align-items: center; position: relative; padding: 6rem clamp(1.1rem, 6vw, 5rem); }
+.l-inner { max-width: 44rem; }
+.l-wide { max-width: 64rem; width: 100%; }
+.landing h1 { font-size: clamp(2.6rem, 7vw, 5.2rem); line-height: 1.04; letter-spacing: -.01em; margin: .2rem 0 1.4rem; font-weight: 400; }
+.landing h2 { font-size: clamp(2rem, 4.6vw, 3.4rem); line-height: 1.1; margin: .2rem 0 1rem; }
+.l-kicker { font-size: .92rem; letter-spacing: .08em; text-transform: uppercase; color: var(--l-muted); margin-bottom: .4rem; font-weight: 400; }
+.l-lede { font-size: clamp(1.15rem, 2.1vw, 1.4rem); line-height: 1.5; max-width: 36rem; }
+.l-source { font-size: .92rem; color: var(--l-muted); margin-top: 1.2rem; }
+.landing a { text-decoration-color: currentColor; }
+.landing a:hover { color: inherit; }
+.l-number { font-size: clamp(2.2rem, 5.4vw, 4.2rem) !important; }
+.l-number b { font-weight: 400; color: var(--l-text); white-space: nowrap; }
+
+.l-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.6rem; margin-top: 1.8rem; }
+.l-btn { display: inline-flex; align-items: center; min-height: 48px; padding: .55rem 1.5rem; border-radius: 999px; background: var(--l-text); color: var(--bg) !important; text-decoration: none; font-weight: 400; transition: transform .2s ease, box-shadow .2s ease; }
+:root[data-theme="dark"] .l-btn { color: #0f1a2b !important; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .l-btn { color: #0f1a2b !important; } }
+.l-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(0, 0, 0, .12); }
+.l-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--l-text); text-underline-offset: 4px; }
+.l-link::after { content: " →"; white-space: pre; }
+
+.l-scroll { position: absolute; bottom: 1.6rem; left: 50%; transform: translateX(-50%); font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; color: var(--l-muted); margin: 0; }
+
+.l-top { list-style: none; counter-reset: top; padding: 0; margin: 1.6rem 0 1rem; display: grid; gap: .9rem; }
+.l-top li { counter-increment: top; display: grid; grid-template-columns: 2.6rem 1fr; column-gap: .6rem; padding: 1rem 1.2rem; border-radius: 14px; background: var(--l-glass); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.l-top li::before { content: counter(top); grid-row: span 2; font-family: var(--head); font-size: 2rem; line-height: 1; }
+.l-top b { font-family: var(--head); font-weight: 400; font-size: 1.25rem; line-height: 1.25; }
+.l-top span { color: var(--l-muted); font-size: 1rem; }
+
+.l-steps { padding: 0; margin: 1.4rem 0 1rem; list-style: none; display: grid; gap: 1rem; counter-reset: step; }
+.l-steps li { counter-increment: step; font-size: 1.15rem; line-height: 1.5; padding: 1rem 1.2rem; border-radius: 14px; background: var(--l-glass); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.l-steps b { font-family: var(--head); font-weight: 400; font-size: 1.3rem; margin-right: .3rem; }
+
+.l-slot { margin-top: 1.6rem; aspect-ratio: 16 / 9; width: 100%; border-radius: 18px; border: 1.5px dashed color-mix(in srgb, var(--l-text) 35%, transparent); background: var(--l-glass); display: grid; place-items: center; color: var(--l-muted); font-style: italic; }
+
+/* Reveal on scroll only when motion is allowed and the libraries loaded (landing.js adds .motion). */
+.motion .reveal { opacity: 0; transform: translateY(24px); }
+
+@media (max-width: 640px) {
+  .l-nav nav a:not(:first-child) { display: none; }
+  .l-sec { padding: 5rem 1.1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .motion .reveal { opacity: 1; transform: none; }
+}

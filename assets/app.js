@@ -234,7 +234,7 @@ function hasWebGL() {
 function setupMapViews(D, state) {
   const gl = hasWebGL();
   let saved = null; try { saved = localStorage.getItem("mapView"); } catch (e) {}
-  const btns = document.querySelectorAll(".switch button");
+  const btns = document.querySelectorAll(".switch button[data-view]");
   let map3d = null, loading = null;
   const hint = $("#map-hint");
   const use = async view => {
@@ -328,11 +328,17 @@ function drawTable(D, state) {
     { k: "shape", t: "Shape", s: f => fieldShape(D, f.id, "all")?.shape || "", f: f => fieldShape(D, f.id, "all")?.shape || "–", l: true },
     { k: "opportunity", t: "Opportunity", s: f => f.opportunity, f: f => fmtR(f.opportunity) },
   ];
-  let sortK = "momentum", asc = false;
+  let sortK = "momentum", asc = false, all = false;
   const t = $("#fields-table");
+  const more = el("button", { type: "button", class: "more", "aria-expanded": "false", onclick: () => { all = !all; render(); } });
+  t.closest(".table-wrap").after(more);
   const render = () => {
     const c = cols.find(c => c.k === sortK);
-    const rows = [...D.fields].sort((a, b) => { const x = c.s(a), y = c.s(b); return (x < y ? -1 : x > y ? 1 : 0) * (asc ? 1 : -1); });
+    let rows = [...D.fields].sort((a, b) => { const x = c.s(a), y = c.s(b); return (x < y ? -1 : x > y ? 1 : 0) * (asc ? 1 : -1); });
+    if (!all && state.id && rows.findIndex(f => f.id === state.id) >= 5) all = true;   // keep a picked field visible
+    if (!all) rows = rows.slice(0, 5);
+    more.textContent = all ? "Show the top five" : `Show all ${D.fields.length} fields`;
+    more.setAttribute("aria-expanded", all);
     t.replaceChildren(
       el("caption", { class: "visually-hidden", text: "All 26 fields, sortable" }),
       el("thead", {}, el("tr", {}, cols.map(c => el("th", { scope: "col", class: c.l ? "l" : null, "aria-sort": c.k === sortK ? (asc ? "ascending" : "descending") : null },
@@ -344,7 +350,10 @@ function drawTable(D, state) {
     );
   };
   render();
-  state.onSelect.push(() => { for (const tr of t.querySelectorAll("tbody tr")) tr.classList.toggle("sel", tr.dataset.id === state.id); });
+  state.onSelect.push(() => {
+    if (!all && !t.querySelector(`tbody tr[data-id="${state.id}"]`)) { all = true; render(); }
+    for (const tr of t.querySelectorAll("tbody tr")) tr.classList.toggle("sel", tr.dataset.id === state.id);
+  });
 }
 
 function shareSeries(D, level, id, kind, baseKey) {
@@ -352,19 +361,27 @@ function shareSeries(D, level, id, kind, baseKey) {
   return s.filter(p => !p.partial).map((p, i) => [p.year, p.count / b[i].count]);
 }
 
-function multiples({ box, filterBox, items, filters }) {
-  let active = filters[0].key;
+function multiples({ box, filterBox, items, filters, limit = 0, noun = "charts" }) {
+  let active = filters[0].key, all = !limit;
+  const more = limit ? el("button", { type: "button", class: "more", onclick: () => { all = !all; render(); } }) : null;
+  if (more) box.after(more);
   const render = () => {
     for (const b of filterBox.children) b.setAttribute("aria-pressed", b.dataset.key === active);
     const f = filters.find(f => f.key === active);
-    box.replaceChildren(...items.filter(f.test).map(it => it.node));
+    const shown = items.filter(f.test);
+    box.replaceChildren(...(all ? shown : shown.slice(0, limit)).map(it => it.node));
+    if (more) {
+      more.hidden = shown.length <= limit;
+      more.textContent = all ? `Show only ${limit}` : `Show all ${shown.length} ${noun}`;
+      more.setAttribute("aria-expanded", all);
+    }
   };
   filterBox.replaceChildren(...filters.map(f => el("button", { type: "button", "data-key": f.key, text: `${f.label} (${items.filter(f.test).length})`, onclick: () => { active = f.key; render(); } })));
   render();
 }
 
 function drawFieldShapes(D, state) {
-  const items = D.fields.map(f => {
+  const items = [...D.fields].sort((a, b) => b.momentum - a.momentum).map(f => {
     const s = fieldShape(D, f.id, "all");
     const pts = shareSeries(D, "field", f.id, "all", "medicine|medicine|all");
     return {
@@ -376,12 +393,15 @@ function drawFieldShapes(D, state) {
   });
   const shapes = [...new Set(items.map(i => i.shape))].sort();
   multiples({
-    box: $("#field-shapes"), filterBox: $("#shape-filter"), items,
+    box: $("#field-shapes"), filterBox: $("#shape-filter"), items, limit: 6, noun: "fields",
     filters: [{ key: "all", label: "All", test: () => true }, ...shapes.map(s => ({ key: s, label: s, test: f => f.shape === s }))],
   });
 }
 
 // ---------- Picked by the data ----------
+
+// Academia shows a short top list; the whole ranking opens on request (built only then).
+const rankOf = (t, key) => +((t.picked || "").match(new RegExp(`#(\\d+) by ${key}(;|$)`))?.[1] || Infinity);
 
 function drawTopics(D) {
   const box = $("#topics-body"), T = D.topics;
@@ -389,6 +409,41 @@ function drawTopics(D) {
     box.replaceChildren(el("p", { class: "muted", text: "The first ranking of every OpenAlex topic has not been exported yet. It arrives with the next data refresh; until then the watchlist below is the only map." }));
     return;
   }
+  const [s, e] = (D.meta.topics || { window: D.meta.growth.windows.at(-1) }).window;
+  const LISTS = {
+    ai: { name: "AI spreading fastest", key: "ai growth",
+      say: t => `AI papers grew ${t.ai_excess.toFixed(1)} times as fast as AI in medicine overall (${fmtN(t.ai_start)} → ${fmtN(t.ai_end)})` },
+    all: { name: "Growing fastest overall", key: "growth",
+      say: t => `grew ${t.excess.toFixed(1)} times as fast as medicine overall (${fmtN(t.n_start)} → ${fmtN(t.n_end)} papers)` },
+  };
+  let which = "ai", open = false;
+  const top = el("ol", { class: "toplist" });
+  const pick = el("div", { class: "switch", role: "group", "aria-label": "Which ranking" });
+  const full = el("div", { class: "topics-full", hidden: true });
+  const more = el("button", { type: "button", class: "more", "aria-expanded": "false" });
+  const render = () => {
+    const L = LISTS[which];
+    for (const b of pick.children) b.setAttribute("aria-pressed", b.dataset.key === which);
+    const rows = T.filter(t => rankOf(t, L.key) < Infinity).sort((a, b) => rankOf(a, L.key) - rankOf(b, L.key)).slice(0, 5);
+    top.replaceChildren(...rows.map(t => el("li", {},
+      el("a", { href: `https://openalex.org/${t.id}`, target: "_blank", rel: "noopener", class: "tl-name", text: t.label }),
+      el("span", { class: "tl-say", text: `${L.say(t)}, ${s}–${e}.` }))));
+  };
+  pick.replaceChildren(...Object.entries(LISTS).map(([k, L]) => el("button", { type: "button", "data-key": k, text: L.name, onclick: () => { which = k; render(); } })));
+  more.textContent = `Show all ${T.length.toLocaleString()} topics`;
+  more.addEventListener("click", () => {
+    open = !open;
+    full.hidden = !open;
+    if (open && !full.childElementCount) drawAllTopics(D, full);
+    more.setAttribute("aria-expanded", open);
+    more.textContent = open ? "Show only the top five" : `Show all ${T.length.toLocaleString()} topics`;
+  });
+  render();
+  box.replaceChildren(pick, top, more, full);
+}
+
+function drawAllTopics(D, box) {
+  const T = D.topics;
   const tm = D.meta.topics || { window: D.meta.growth.windows.at(-1) };
   const [s, e] = tm.window;
   const med = D.growth.find(r => r.id === "ai_medicine" && +r.start === s && +r.end === e);

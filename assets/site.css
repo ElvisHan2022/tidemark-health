@@ -215,3 +215,21 @@ ul.plain li, ul.log li, ul.files li { margin-bottom: .5rem; }
 table.data td.wrap { white-space: normal; min-width: 18rem; }
 table.data .sub { display: block; font-size: .82rem; color: var(--muted); white-space: normal; }
 #topics-body table.data th.l { white-space: normal; min-width: 14rem; }
+
+/* ---------- plain-language summaries and short lists (2026-12 redesign) ---------- */
+.home { margin: 0 0 1rem; font-size: .98rem; }
+.home a { text-decoration: none; color: var(--muted); }
+.home a:hover { color: var(--accent); }
+.plainer { font-size: 1.15rem; line-height: 1.5; max-width: 38rem; }
+.toplist { list-style: none; counter-reset: top; padding: 0; margin: 1rem 0 .4rem; }
+.toplist li { counter-increment: top; display: grid; grid-template-columns: 2.2rem 1fr; column-gap: .4rem; padding: .7rem 0; border-bottom: 1px solid var(--line); }
+.toplist li::before { content: counter(top); grid-row: span 2; font-family: var(--head); font-size: 1.5rem; line-height: 1.1; color: var(--accent); }
+.toplist .tl-name { font-family: var(--head); font-size: 1.18rem; text-decoration: none; }
+.toplist .tl-name:hover { text-decoration: underline; }
+.toplist .tl-say { color: var(--muted); font-size: .98rem; }
+#topics-body > .switch { margin-top: .4rem; }
+.more { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; margin-top: .6rem; padding: .35rem 1rem; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--text); font-size: .98rem; }
+.more::after { content: "↓"; color: var(--muted); }
+.more[aria-expanded="true"]::after { content: "↑"; }
+.more:hover { border-color: var(--accent); color: var(--accent); }
+.topics-full { margin-top: 1.6rem; }
