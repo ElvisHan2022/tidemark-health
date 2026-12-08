@@ -251,7 +251,8 @@ function setupMapViews(D, state) {
           axes: { x: "Crowding →", y: "Momentum", z: "Whitespace →" },
         })).catch(err => {
           console.error(err);
-          $("#map3d").replaceChildren(el("p", { class: "map-fallback", text: "The 3D map could not load here. The 2D map shows the same data." }));
+          $("#map3d").replaceChildren(el("p", { class: "map-fallback", text: "The 3D map could not load here. Showing the 2D map, which has the same data." }));
+          setTimeout(() => { use("2d"); hint.textContent = "The 3D map could not load here. Showing the 2D map, which has the same data."; }, 0);
           return null;
         });
         map3d = await loading; state.map3d = map3d;
@@ -330,7 +331,7 @@ function drawTable(D, state) {
   ];
   let sortK = "momentum", asc = false, all = false;
   const t = $("#fields-table");
-  const more = el("button", { type: "button", class: "more", "aria-expanded": "false", onclick: () => { all = !all; render(); } });
+  const more = el("button", { type: "button", class: "more", "aria-expanded": "false", "aria-controls": "fields-table", onclick: () => { all = !all; render(); } });
   t.closest(".table-wrap").after(more);
   const render = () => {
     const c = cols.find(c => c.k === sortK);
@@ -338,9 +339,10 @@ function drawTable(D, state) {
     if (!all && state.id && rows.findIndex(f => f.id === state.id) >= 5) all = true;   // keep a picked field visible
     if (!all) rows = rows.slice(0, 5);
     more.textContent = all ? "Show the top five" : `Show all ${D.fields.length} fields`;
+    const caption = all ? `All ${D.fields.length} fields, sortable` : `Top 5 of ${D.fields.length} fields, sortable`;
     more.setAttribute("aria-expanded", all);
     t.replaceChildren(
-      el("caption", { class: "visually-hidden", text: "All 26 fields, sortable" }),
+      el("caption", { class: "visually-hidden", text: caption }),
       el("thead", {}, el("tr", {}, cols.map(c => el("th", { scope: "col", class: c.l ? "l" : null, "aria-sort": c.k === sortK ? (asc ? "ascending" : "descending") : null },
         el("button", { type: "button", text: c.t, onclick: () => { asc = sortK === c.k ? !asc : !!c.l; sortK = c.k; render(); } }))))),
       el("tbody", {}, rows.map(f => el("tr", { "data-id": f.id, class: f.id === state.id ? "sel" : null, onclick: () => state.select(f.id, true) },
@@ -361,9 +363,10 @@ function shareSeries(D, level, id, kind, baseKey) {
   return s.filter(p => !p.partial).map((p, i) => [p.year, p.count / b[i].count]);
 }
 
+const WORDS = { 5: "five", 6: "six", 12: "12", 25: "25" };
 function multiples({ box, filterBox, items, filters, limit = 0, noun = "charts" }) {
   let active = filters[0].key, all = !limit;
-  const more = limit ? el("button", { type: "button", class: "more", onclick: () => { all = !all; render(); } }) : null;
+  const more = limit ? el("button", { type: "button", class: "more", "aria-controls": box.id, onclick: () => { all = !all; render(); } }) : null;
   if (more) box.after(more);
   const render = () => {
     for (const b of filterBox.children) b.setAttribute("aria-pressed", b.dataset.key === active);
@@ -372,7 +375,7 @@ function multiples({ box, filterBox, items, filters, limit = 0, noun = "charts" 
     box.replaceChildren(...(all ? shown : shown.slice(0, limit)).map(it => it.node));
     if (more) {
       more.hidden = shown.length <= limit;
-      more.textContent = all ? `Show only ${limit}` : `Show all ${shown.length} ${noun}`;
+      more.textContent = all ? `Show the top ${WORDS[limit] || limit}` : `Show all ${shown.length} ${noun}`;
       more.setAttribute("aria-expanded", all);
     }
   };
@@ -419,8 +422,8 @@ function drawTopics(D) {
   let which = "ai", open = false;
   const top = el("ol", { class: "toplist" });
   const pick = el("div", { class: "switch", role: "group", "aria-label": "Which ranking" });
-  const full = el("div", { class: "topics-full", hidden: true });
-  const more = el("button", { type: "button", class: "more", "aria-expanded": "false" });
+  const full = el("div", { class: "topics-full", id: "topics-all", hidden: true });
+  const more = el("button", { type: "button", class: "more", "aria-expanded": "false", "aria-controls": "topics-all" });
   const render = () => {
     const L = LISTS[which];
     for (const b of pick.children) b.setAttribute("aria-pressed", b.dataset.key === which);
@@ -431,15 +434,17 @@ function drawTopics(D) {
   };
   pick.replaceChildren(...Object.entries(LISTS).map(([k, L]) => el("button", { type: "button", "data-key": k, text: L.name, onclick: () => { which = k; render(); } })));
   more.textContent = `Show all ${T.length.toLocaleString()} topics`;
-  more.addEventListener("click", () => {
+  const toggle = () => {
     open = !open;
     full.hidden = !open;
     if (open && !full.childElementCount) drawAllTopics(D, full);
     more.setAttribute("aria-expanded", open);
-    more.textContent = open ? "Show only the top five" : `Show all ${T.length.toLocaleString()} topics`;
-  });
+    more.textContent = open ? "Show the top five" : `Show all ${T.length.toLocaleString()} topics`;
+  };
+  more.addEventListener("click", toggle);
   render();
   box.replaceChildren(pick, top, more, full);
+  if (location.hash === "#topics-all") { toggle(); requestAnimationFrame(() => full.scrollIntoView()); }
 }
 
 function drawAllTopics(D, box) {
@@ -474,9 +479,6 @@ function drawAllTopics(D, box) {
     svg.append(c);
   }
 
-  const lede = el("p", { class: "big", text: `${T.length.toLocaleString()} health topics ranked with nobody choosing. ${counts["Hot and contested"].toLocaleString()} are hot and contested (fast-growing and already crowded with AI work) and ${counts["Blooming"].toLocaleString()} are blooming (fast-growing, little AI work yet).` });
-  const nTide = T.filter(t => t.ai_excess != null && t.ai_excess > 1).length, nAI = T.filter(t => t.ai_excess != null).length;
-  const sub = el("p", {}, `Two baselines, because AI is itself a rising tide. From ${s} to ${e} all of medicine grew ${med ? fmtX(+med.baseline_growth) : "–"}, but AI in medicine grew ${med ? fmtX(+med.growth) : "–"}. So a topic's papers are compared with all of medicine, and its AI papers with all AI in medicine. Of the ${nAI.toLocaleString()} topics with enough AI papers to measure, `, el("b", { text: `${nTide.toLocaleString()} are outpacing the AI tide` }), `: their AI papers grew faster than ${med ? fmtX(+med.growth) : "AI in medicine"}. Larger dots are the picked topics (the top ${tm.picks || 20} on each comparison), which get yearly counts and shapes.`);
 
   // table: top by default, every topic searchable
   const cols = [
@@ -490,7 +492,8 @@ function drawAllTopics(D, box) {
   ];
   let sortK = "excess", asc = false, limit = 25, find = "";
   const table = el("table", { class: "data static" });
-  const more = el("button", { type: "button", class: "tool" });
+  const more = el("button", { type: "button", class: "more", "aria-controls": "topics-table" });
+  table.id = "topics-table";
   const search = el("input", { type: "search", placeholder: "Find a topic", "aria-label": "Find a topic", class: "find" });
   const only = el("div", { class: "filter", role: "group", "aria-label": "Which topics" });
   let view = "all";
@@ -512,15 +515,31 @@ function drawAllTopics(D, box) {
       el("thead", {}, el("tr", {}, cols.map(c => el("th", { scope: "col", class: c.l ? "l" : null, "aria-sort": c.k === sortK ? (asc ? "ascending" : "descending") : null },
         el("button", { type: "button", text: c.t, onclick: () => { asc = sortK === c.k ? !asc : !!c.l; sortK = c.k; render(); } }))))),
       el("tbody", {}, rows.map(t => el("tr", {}, cols.map((c, i) => el(i ? "td" : "th", { class: c.l ? "l" : null, scope: i ? null : "row" }, c.f(t)))))));
-    more.textContent = limit && n > limit ? `show all ${n.toLocaleString()}` : n > 25 ? "show fewer" : "";
+    more.textContent = limit ? `Show all ${n.toLocaleString()} topics` : "Show the first 25";
+    more.setAttribute("aria-expanded", !limit);
     more.hidden = n <= 25;
   }
   render();
-  box.replaceChildren(lede, sub, el("figure", { class: "chart" }, svg,
+  const note = el("p", { class: "muted small" }, `Ranks compare these topics with each other. Larger dots are the picked topics (the top ${tm.picks || 20} on each comparison). `, el("a", { href: "#who-chooses", text: "How this works" }));
+  box.replaceChildren(note, el("figure", { class: "chart" }, svg,
     el("figcaption", { text: `Every OpenAlex topic in the Life and Health Sciences with enough papers, placed the same way as the watchlist map. Ranks are among these topics only. Source: OpenAlex, topics.csv.` })),
     el("div", { class: "map-bar" }, only, search),
     el("div", { class: "table-wrap" }, table), more,
     el("p", { class: "muted small" }, "Growth is papers in ", String(e), " divided by papers in ", String(s), ", then divided by the same ratio for its baseline: 1.0 kept pace. Source: ", el("a", { href: "data/topics.csv", text: "topics.csv" }), "."));
+}
+
+
+// Methodology: how many topics fall where, and the two baselines, in numbers.
+function topicCounts(D) {
+  const T = D.topics, box = $("#topics-counts");
+  if (!T.length || !box) return;
+  const tm = D.meta.topics || { window: D.meta.growth.windows.at(-1) };
+  const [s, e] = tm.window;
+  const med = D.growth.find(r => r.id === "ai_medicine" && +r.start === s && +r.end === e);
+  const n = k => T.filter(t => t.quadrant === k).length.toLocaleString();
+  const nTide = T.filter(t => t.ai_excess != null && t.ai_excess > 1).length, nAI = T.filter(t => t.ai_excess != null).length;
+  box.replaceChildren(`In this export, ${T.length.toLocaleString()} topics were ranked. ${n("Hot and contested")} are hot and contested (fast-growing and already crowded with AI work) and ${n("Blooming")} are blooming (fast-growing, little AI work yet). From ${s} to ${e} all of medicine grew ${med ? fmtX(+med.baseline_growth) : "–"}, but AI in medicine grew ${med ? fmtX(+med.growth) : "–"}. Of the ${nAI.toLocaleString()} topics with enough AI papers to measure, `,
+    el("b", { text: `${nTide.toLocaleString()} are outpacing the AI tide` }), ".");
 }
 
 const excessT = (v, n0, n1) => (v != null ? fmtX(v) : n1 >= 20 ? "new" : "too few");   // mirrors growth.csv notes
@@ -542,9 +561,10 @@ function drawLog(D) {
       el("b", { text: `${r.label || r.id}` }), ` ${r.action}, ${(NAMES[r.list] || r.list).toLowerCase()}. `,
       /^https?:/.test(r.source) ? el("a", { href: r.source, text: r.reason }) : r.reason.replace(/([^.])$/, "$1."))));
     more.hidden = rows.length <= 12;
-    more.textContent = all ? "show fewer" : `show all ${rows.length}`;
+    more.textContent = all ? "Show the latest 12" : `Show all ${rows.length} entries`;
+    more.setAttribute("aria-expanded", all);
   };
-  const more = el("button", { type: "button", class: "tool", onclick: () => { all = !all; render(); } });
+  const more = el("button", { type: "button", class: "more", "aria-controls": "log-table", onclick: () => { all = !all; render(); } });
   t.after(more);
   $("#log-filter").replaceChildren(...["all", ...lists].map(k => el("button", { type: "button", "data-key": k,
     text: `${k === "all" ? "All" : NAMES[k] || k} (${k === "all" ? L.length : L.filter(r => r.list === k).length})`, onclick: () => { active = k; render(); } })));
@@ -604,7 +624,7 @@ function drawMethod(D) {
     };
   });
   multiples({
-    box: $("#bt-multiples"), filterBox: $("#bt-filter"), items,
+    box: $("#bt-multiples"), filterBox: $("#bt-filter"), items, limit: 6, noun: "terms",
     filters: [{ key: "all", label: "All", test: () => true }, { key: "hit", label: "Shape right", test: i => i.ok }, { key: "miss", label: "Shape missed", test: i => !i.ok }],
   });
 
@@ -670,11 +690,16 @@ async function main() {
   const want = location.hash.match(/^#field=([\w-]+)/)?.[1];
   if (want) history.replaceState(null, "", "#academia");
   setupTabs();
-  drawTide(D); drawTopics(D); legend(); drawTable(D, state); drawFieldShapes(D, state); drawMethod(D); drawLog(D);
+  for (const n of document.querySelectorAll(".n-fields")) n.textContent = D.fields.length;
+  drawTide(D); drawTopics(D); topicCounts(D); legend(); drawTable(D, state); drawFieldShapes(D, state); drawMethod(D); drawLog(D);
   import("./explore.js").then(x => x.mount($("#explore"), D, { el, lineChart, fmtX, fmtPct, fmtN, SHAPE_SAY }))
     .catch(err => { console.error(err); $("#ex-out").textContent = "The search could not load in this browser."; });
   setupMapViews(D, state);
-  if (want) state.select(want, true);
+  if (want && D.fields.some(f => f.id === want)) state.select(want, true);
+  else if (want) {
+    $("#field-detail").replaceChildren(el("p", { class: "warn", text: `There is no field called "${want}" on the watchlist. Pick one below.` }));
+    $("#field-sec").scrollIntoView();
+  }
 }
 
 main();

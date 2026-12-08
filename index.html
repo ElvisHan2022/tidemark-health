@@ -4,18 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tidemark: where AI in healthcare research is moving</title>
-<meta name="description" content="An open map of where AI in healthcare research is moving, measured against the growth of medicine as a whole. Every number shows how it was made.">
+<meta name="description" content="Tidemark shows where AI in healthcare research is growing faster than medicine as a whole, using open data. Every number shows how it was made.">
+<meta property="og:title" content="Tidemark: where AI in healthcare research is moving">
+<meta property="og:description" content="An open map of AI in healthcare research, measured against the growth of medicine as a whole.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://elvishan2022.github.io/tidemark-health/">
+<meta name="claude:search" content="Tidemark landing page: a calm scrolling introduction over a soft moving colour gradient, in short sections (what Tidemark is, how fast AI in medicine is growing, the three topics where AI is spreading fastest, a coming patient-journey visual, how the method works), ending with a button that opens the research map.">
 <script>
   /* Old links such as /#academia or /#field=ecg now live on the map page. */
   (function () {
+    /* Any hash that is not a section of this page, and any ?q= search, belongs to the map page. */
+    var own = ["", "#main", "#hero", "#how-fast", "#spreading", "#journey", "#journey-slot", "#how", "#look"];
     var h = location.hash, q = location.search;
-    if (/[?&]q=/.test(q) || /^#(academia|explore|methodology|field=|who-chooses|term-log|backtest|topics-sec|field-sec)/.test(h)) location.replace("atlas.html" + q + h);
-    var t = null; try { t = localStorage.getItem("theme"); } catch (e) {}
-    if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+    if (/[?&]q=/.test(q) || own.indexOf(h) < 0) { location.replace("atlas.html" + q + h); return; }
+    var d = document.documentElement, t = null; try { t = localStorage.getItem("theme"); } catch (e) {}
+    if (t === "light" || t === "dark") d.dataset.theme = t;
+    /* Two palettes (design/tokens.json): shallows by day, deepwater by night; ?palette= previews either. */
+    var pick = (q.match(/[?&]palette=(shallows|deepwater)/) || [])[1];
+    var dark = t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    d.dataset.palette = pick || (dark ? "deepwater" : "shallows");
   })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="assets/tokens.css">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/landing.css">
 <!-- Smooth scrolling and scroll-linked colour; pinned. The page works without them. -->
@@ -40,71 +52,72 @@
 <main id="main">
 
   <!-- Each section names its gradient: three colours and a speed. landing.js blends between them as you scroll. -->
-  <section class="l-sec l-hero" data-palette="hero">
+  <section class="l-sec l-hero" id="hero" data-scene="hero">
     <div class="l-inner">
       <p class="l-kicker reveal">Beta · open data</p>
       <h1 class="reveal">Where AI in healthcare research is moving.</h1>
       <p class="l-lede reveal">Tidemark counts medical research papers every year and asks one question of each count: is it growing faster than the tide of medicine around it?</p>
       <p class="l-ctas reveal">
-        <a class="l-btn" href="atlas.html#academia">Open the map</a>
+        <a class="l-btn" href="atlas.html#academia">Open the research map</a>
         <a class="l-link" href="#how">How it works</a>
       </p>
     </div>
     <p class="l-scroll" aria-hidden="true">scroll</p>
   </section>
 
-  <section class="l-sec" data-palette="tide" aria-labelledby="h-tide">
+  <section class="l-sec" id="how-fast" data-scene="tide" aria-labelledby="h-tide">
     <div class="l-inner">
       <p class="l-kicker reveal">The tide</p>
       <h2 id="h-tide" class="l-number reveal"><span id="l-ai-growth">…</span></h2>
       <p class="l-lede reveal" id="l-tide-say">AI research in medicine is growing several times faster than medicine itself.</p>
+      <p class="reveal"><a class="l-link" href="atlas.html#tide">See it year by year</a></p>
       <p class="l-source reveal">Source: OpenAlex, articles and reviews in the life and health sciences. <a href="data/growth.csv">growth.csv</a></p>
     </div>
   </section>
 
-  <section class="l-sec" data-palette="topics" aria-labelledby="h-topics">
+  <section class="l-sec" id="spreading" data-scene="topics" aria-labelledby="h-topics">
     <div class="l-inner">
       <p class="l-kicker reveal">Picked by the data, not by us</p>
       <h2 id="h-topics" class="reveal">Where AI is spreading fastest</h2>
-      <p class="l-lede reveal" id="l-topics-say">Every health research topic is ranked the same way. These three are pulling ahead.</p>
+      <p class="l-lede reveal" id="l-topics-say">Every health research topic is ranked the same way, by how fast its AI papers grew compared with AI in medicine overall. Nobody chose these three.</p>
       <ol class="l-top" id="l-top"></ol>
-      <p class="reveal"><a class="l-link" href="atlas.html#topics-sec" id="l-all-topics">See all topics</a></p>
+      <p class="reveal"><a class="l-link" href="atlas.html#topics-all" id="l-all-topics">See the ranking</a></p>
     </div>
   </section>
 
   <!-- Slot for the patient-journey visual (being designed in its own thread). Replace the
        placeholder inside #journey-slot; keep the section and its palette. -->
-  <section class="l-sec" data-palette="journey" aria-labelledby="h-journey">
+  <section class="l-sec" id="journey" data-scene="journey" aria-labelledby="h-journey">
     <div class="l-inner l-wide">
       <p class="l-kicker reveal">Coming next</p>
       <h2 id="h-journey" class="reveal">Built in the lab, rarely at the bedside</h2>
-      <p class="l-lede reveal">Most AI models in medicine are built and tested, but few reach a patient's path through care. This view will follow that path.</p>
+      <p class="l-lede reveal">Most AI tools in medicine are built and tested, but few reach a patient's path through care. This view follows that path, stage by stage.</p>
       <div id="journey-slot" class="l-slot reveal" role="img" aria-label="Placeholder for the patient journey visual">
         <span>Patient-journey visual goes here</span>
       </div>
     </div>
   </section>
 
-  <section class="l-sec" data-palette="how" id="how" aria-labelledby="h-how">
+  <section class="l-sec" id="how" data-scene="how" aria-labelledby="h-how">
     <div class="l-inner">
       <p class="l-kicker reveal">How it works</p>
       <h2 id="h-how" class="reveal">Three steps, all in the open</h2>
       <ol class="l-steps">
         <li class="reveal"><b>Count.</b> Papers per year from OpenAlex, an open index of research, from 2010 on.</li>
-        <li class="reveal"><b>Compare.</b> Every count is divided by the growth of medicine as a whole, so a field only stands out if it outgrows the tide.</li>
+        <li class="reveal"><b>Compare.</b> Every count is set against the growth of medicine as a whole, so a field only stands out if it outgrows the tide.</li>
         <li class="reveal"><b>Check.</b> Predictions were written down before counting, then scored: <span id="l-backtest">the misses are published too</span>.</li>
       </ol>
-      <p class="reveal"><a class="l-link" href="atlas.html#methodology">Read the method</a></p>
+      <p class="l-ctas reveal"><a class="l-btn l-btn-quiet" href="atlas.html#methodology">Read the method</a> <a class="l-link" href="atlas.html#backtest">See the misses</a></p>
     </div>
   </section>
 
-  <section class="l-sec l-end" data-palette="end" aria-labelledby="h-end">
+  <section class="l-sec l-end" id="look" data-scene="end" aria-labelledby="h-end">
     <div class="l-inner">
       <h2 id="h-end" class="reveal">Look for yourself.</h2>
       <p class="l-lede reveal">Explore the map, count your own term, or download every number under CC BY 4.0.</p>
       <p class="l-ctas reveal">
-        <a class="l-btn" href="atlas.html#academia">Open the map</a>
-        <a class="l-link" href="atlas.html#explore">Count a term</a>
+        <a class="l-btn" href="atlas.html#academia">Open the research map</a>
+        <a class="l-link" href="atlas.html#explore">Count your own term</a>
         <a class="l-link" href="https://github.com/ElvisHan2022/tidemark-health">Code and data</a>
       </p>
       <p class="l-source" id="l-stamp"></p>

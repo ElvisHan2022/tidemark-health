@@ -2,14 +2,8 @@
    Same type as the map page (Cambria / Source Sans light). The gradient stays pale in light
    mode and deep in dark mode, so body text keeps at least 4.5:1 contrast everywhere. */
 
-body.landing { padding: 0; background: var(--l-fallback, linear-gradient(160deg, #dfe9f3, #f6efe4 55%, #cfe3ea)); }
-:root { --l-text: #17202b; --l-muted: #3d4650; --l-glass: rgba(255, 255, 255, .55); }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { --l-text: #eef2f6; --l-muted: #b9c3cd; --l-glass: rgba(10, 16, 26, .45); }
-  :root:not([data-theme="light"]) body.landing { background: linear-gradient(160deg, #0f1a2b, #18304a 55%, #123a40); }
-}
-:root[data-theme="dark"] { --l-text: #eef2f6; --l-muted: #b9c3cd; --l-glass: rgba(10, 16, 26, .45); }
-:root[data-theme="dark"] body.landing { background: linear-gradient(160deg, #0f1a2b, #18304a 55%, #123a40); }
+body.landing { padding: 0; background: var(--l-fallback); }
+/* Landing colours (text, glass, button) come from the active palette in assets/tokens.css. */
 
 .landing { color: var(--l-text); }
 #tide-bg { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -1; display: block; }
@@ -35,10 +29,8 @@ body.landing { padding: 0; background: var(--l-fallback, linear-gradient(160deg,
 .l-number b { font-weight: 400; color: var(--l-text); white-space: nowrap; }
 
 .l-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.6rem; margin-top: 1.8rem; }
-.l-btn { display: inline-flex; align-items: center; min-height: 48px; padding: .55rem 1.5rem; border-radius: 999px; background: var(--l-text); color: var(--bg) !important; text-decoration: none; font-weight: 400; transition: transform .2s ease, box-shadow .2s ease; }
-:root[data-theme="dark"] .l-btn { color: #0f1a2b !important; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .l-btn { color: #0f1a2b !important; } }
-.l-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(0, 0, 0, .12); }
+.l-btn { display: inline-flex; align-items: center; min-height: 48px; padding: .55rem 1.5rem; border-radius: 999px; background: var(--l-button); color: var(--l-button-text) !important; text-decoration: none; font-weight: 400; transition: transform .2s ease, box-shadow .2s ease; }
+.l-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 20px var(--l-shadow); }
 .l-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--l-text); text-underline-offset: 4px; }
 .l-link::after { content: " →"; white-space: pre; }
 
@@ -66,3 +58,7 @@ body.landing { padding: 0; background: var(--l-fallback, linear-gradient(160deg,
 @media (prefers-reduced-motion: reduce) {
   .motion .reveal { opacity: 1; transform: none; }
 }
+#tide-bg { opacity: 0; transition: opacity .8s ease; }
+#tide-bg.on { opacity: 1; }
+.l-btn-quiet { background: transparent; color: var(--l-text) !important; border: 1px solid var(--l-text); }
+@media (prefers-reduced-motion: reduce) { #tide-bg { transition: none; } }

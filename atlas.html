@@ -8,6 +8,7 @@
 <meta name="description" content="An open map of where AI in healthcare research is moving, measured against the growth of medicine as a whole. Every number shows how it was made.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="assets/tokens.css">
 <link rel="stylesheet" href="assets/site.css">
 <script>
   /* light or dark: a saved choice wins, otherwise the system setting */
@@ -51,10 +52,10 @@
 <section id="academia" class="tab" aria-labelledby="h-academia">
   <h2 class="visually-hidden" id="h-academia">Academia</h2>
 
-  <div class="sec">
+  <div class="sec" id="tide">
     <h2>The tide</h2>
     <div>
-      <p class="plainer">How much of medical research uses AI, year by year. This is the baseline everything else is measured against.</p>
+      <p class="plainer">How much of medical research uses AI, year by year. Medicine as a whole is the <i>baseline</i>, the yardstick everything here is measured against. AI is rising much faster than it.</p>
       <p class="big" id="tide-headline"></p>
       <p class="muted" id="tide-sub"></p>
       <figure class="chart">
@@ -67,15 +68,15 @@
   <div class="sec" id="topics-sec">
     <h2>Picked by the data</h2>
     <div id="topics">
-      <p class="plainer">Every health research topic, ranked by how fast it grew compared with medicine as a whole. Nobody chose this list; <a href="#who-chooses">here is how it is made</a>.</p>
+      <p class="plainer">Every health research topic, ranked by how fast its AI papers grew compared with AI in medicine overall. Switch to rank all papers against medicine as a whole. Nobody chose this list. <a href="#who-chooses">How this works</a></p>
       <div id="topics-body"><p class="muted">Loading…</p></div>
     </div>
   </div>
 
-  <div class="sec">
+  <div class="sec" id="watchlist-map">
     <h2>Watchlist map</h2>
     <div>
-      <p class="plainer">Twenty-six areas <b>chosen by hand</b> to follow. Higher up means growing faster, further right means more AI work already; pick one to see its history.</p>
+      <p class="plainer"><span class="n-fields">26</span> areas <b>chosen by hand</b> to follow. Higher means more <i>momentum</i> (growing faster than the others). Further right means more <i>crowding</i> (more AI papers already). Pick a dot to see its history.</p>
       <div class="map-bar">
         <div class="switch" role="group" aria-label="Map view">
           <button type="button" data-view="3d" aria-pressed="false">3D</button>
@@ -105,25 +106,28 @@
 
   <div class="sec" id="field-sec">
     <h2>Field</h2>
+    <div>
+    <p class="plainer">One watchlist area up close: papers per year, AI papers per year, and the <i>shape</i> of its growth, meaning whether it is still taking off, levelling out or fading.</p>
     <div id="field-detail" aria-live="polite">
-      <p class="muted">Pick a field on the map or in the table below.</p>
+      <p class="muted">Pick a field on the map or in the table to see its history here.</p>
+    </div>
     </div>
   </div>
 
-  <div class="sec">
+  <div class="sec" id="watchlist-table">
     <h2>All watchlist fields</h2>
     <div>
-      <p class="plainer">The same 26 areas as numbers. The five fastest-growing are shown first.</p>
+      <p class="plainer">The same <span class="n-fields">26</span> areas as a table you can sort, fastest-growing first. Under "vs medicine", 1.0 means a field kept pace with medicine; 2.0 means it grew twice as fast.</p>
       <p class="muted small">Click a column heading to sort. Growth is papers in 2025 divided by papers in 2021; "vs medicine" divides that by how much all of medicine grew (<span class="med-growth"></span>), so 1.0 means it kept pace.</p>
       <div class="table-wrap"><table id="fields-table" class="data"></table></div>
       <p class="muted small">Source: <a href="data/fields.csv">fields.csv</a>, <a href="data/growth.csv">growth.csv</a>, <a href="data/shapes.csv">shapes.csv</a>.</p>
     </div>
   </div>
 
-  <div class="sec">
+  <div class="sec" id="shapes">
     <h2>Shapes</h2>
     <div>
-      <p class="plainer">Is each area still taking off, levelling out or fading? Each small chart is its share of all medical papers, year by year.</p>
+      <p class="plainer">Is each area still taking off, levelling out or fading? Each small chart is its slice of all medical papers each year. The shape names the pattern that line makes.</p>
       <div class="filter" role="group" aria-label="Filter by shape" id="shape-filter"></div>
       <div class="multiples" id="field-shapes"></div>
     </div>
@@ -137,6 +141,7 @@
   <div class="sec">
     <h2>Your term</h2>
     <div>
+      <p class="plainer">Type any word or phrase to see how many papers used it each year, and whether it grew faster than medicine. Your browser asks OpenAlex directly, and nothing is saved here.</p>
       <p>Count any term the way the map counts its fields, and see whether it grew faster than medicine as a whole. Your browser asks <a href="https://openalex.org">OpenAlex</a> directly: Tidemark does not see or keep your search, and it never changes the map.</p>
       <form class="ex-form" autocomplete="off">
         <label for="ex-q" class="visually-hidden">Term to count</label>
@@ -191,9 +196,10 @@
 <section id="methodology" class="tab" aria-labelledby="h-method" hidden>
   <h2 class="visually-hidden" id="h-method">Methodology</h2>
 
-  <div class="sec">
+  <div class="sec" id="in-short">
     <h2>In short</h2>
     <div>
+      <p class="plainer">How every number here is made: what is counted, what it is compared with, and how the rules were tested before the results were known, misses included.</p>
       <p>Tidemark counts research papers per year and asks one question of every count: did it grow faster than the literature around it? Raw counts mislead, because medicine as a whole publishes more every year. So every number here is compared with a baseline, and every rule was written down before it was scored.</p>
       <p>The numbers come from <a href="https://github.com/ElvisHan2022/paper-atlas">paper-atlas</a>, an open tool, and are exported here as plain CSV files. Nothing on this page is adjusted by hand.</p>
     </div>
@@ -210,6 +216,7 @@
         <dt>Your searches</dt><dd>On <a href="#explore">Explore a term</a> anyone can count their own term, with the same filters, baseline and rules. Those results stay in the visitor's browser and never enter the map.</dd>
       </dl>
       <p>Anyone can <a href="https://github.com/ElvisHan2022/tidemark-health/issues/new?template=suggest-a-term.yml">suggest a term</a> for the watchlist in public. Nothing is added without an entry in the log below saying when and why.</p>
+      <p id="topics-counts"></p>
       <p><b>Two baselines.</b> AI is itself a rising tide, so a topic's papers are compared with all of medicine, and its AI papers with all AI in medicine. A topic "outpaces the AI tide" when its AI papers grew faster than AI in medicine as a whole.</p>
       <p class="muted small">Weakness: OpenAlex's topics are made by a model, and some are broad or oddly named. They are still a list nobody here chose, which is the point.</p>
     </div>
@@ -224,7 +231,7 @@
     </div>
   </div>
 
-  <div class="sec">
+  <div class="sec" id="counted">
     <h2>What is counted</h2>
     <div>
       <p>Papers in <a href="https://openalex.org">OpenAlex</a>, an open index of scholarly work, limited to the Life and Health Sciences and to articles and reviews. Each field or term is a phrase search over titles and abstracts, and is counted by publication year from 2010.</p>
@@ -233,7 +240,7 @@
     </div>
   </div>
 
-  <div class="sec">
+  <div class="sec" id="baselines">
     <h2>Baselines</h2>
     <div>
       <p>A field's growth is divided by the growth of the level it belongs to. AI methods (deep learning, transformers and so on) are compared with AI in medicine; everything else is compared with all of medicine. A result of 1.0 means it kept pace; 2.0 means it grew twice as fast.</p>
@@ -242,7 +249,7 @@
     </div>
   </div>
 
-  <div class="sec">
+  <div class="sec" id="map-method">
     <h2>The map</h2>
     <div>
       <dl class="defs">
@@ -282,7 +289,7 @@
     </div>
   </div>
 
-  <div class="sec">
+  <div class="sec" id="weaknesses">
     <h2>Known weaknesses</h2>
     <div>
       <ul class="plain">

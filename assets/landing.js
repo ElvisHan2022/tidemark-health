@@ -4,31 +4,18 @@
 // per section without animation, native scrolling, nothing hidden.
 
 import { startGradient, flat } from "./gradient.js";
+import TOKENS from "./tokens.js";
 
 const $ = s => document.querySelector(s);
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 
-// One palette per section: three colours and a speed (higher = faster drift).
-// Light palettes stay pale and dark ones deep, so text contrast holds over any blend.
-const PALETTES = {
-  light: {
-    hero:    { c1: "#dce8f3", c2: "#f6efe4", c3: "#a9cbd8", speed: 0.35 },
-    tide:    { c1: "#e3f1ec", c2: "#f7f3ea", c3: "#a8d5c4", speed: 0.7 },
-    topics:  { c1: "#fbe8da", c2: "#fdf6ee", c3: "#f2c4a2", speed: 1.0 },
-    journey: { c1: "#e6ecf7", c2: "#ffffff", c3: "#bccbe8", speed: 0.3 },
-    how:     { c1: "#eaf2e6", c2: "#faf8f2", c3: "#c6dcb9", speed: 0.25 },
-    end:     { c1: "#dce8f3", c2: "#f6efe4", c3: "#b5cbe6", speed: 0.4 },
-  },
-  dark: {
-    hero:    { c1: "#0e1828", c2: "#1a3150", c3: "#235060", speed: 0.35 },
-    tide:    { c1: "#0d1f1c", c2: "#163a33", c3: "#1f5a4c", speed: 0.7 },
-    topics:  { c1: "#241612", c2: "#4a2a1e", c3: "#6b3b25", speed: 1.0 },
-    journey: { c1: "#0f1626", c2: "#1b2944", c3: "#2c4170", speed: 0.3 },
-    how:     { c1: "#121a12", c2: "#22331f", c3: "#33502c", speed: 0.25 },
-    end:     { c1: "#0e1828", c2: "#1a3150", c3: "#2a4a78", speed: 0.4 },
-  },
-};
+// Palettes live in design/tokens.json (two options: shallows and deepwater), never here.
+// The head script in index.html picks one: ?palette= wins, otherwise the light or dark theme.
+const PALETTES = TOKENS.landing;
+const forced = new URLSearchParams(location.search).get("palette");
 const theme = () => document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+const paletteName = () => (PALETTES[forced] ? forced : theme() === "dark" ? "deepwater" : "shallows");
+const palette = () => PALETTES[paletteName()].sections;
 
 // ---------- data ----------
 
@@ -55,12 +42,12 @@ async function fillNumbers() {
   if (g) {
     const times = v => `${(+v).toFixed(1)}×`;
     $("#l-ai-growth").innerHTML = `AI in medicine grew <b>${times(g.growth)}</b> from ${s} to ${e}. Medicine grew <b>${times(g.baseline_growth)}</b>.`;
-    $("#l-tide-say").textContent = `That is ${(+g.excess).toFixed(1)} times as fast as the field around it: ${(+g.n_end).toLocaleString()} AI papers in ${e}, up from ${(+g.n_start).toLocaleString()}.`;
+    $("#l-tide-say").textContent = `That is ${(+g.excess).toFixed(1)} times as fast as the field around it: ${(+g.n_end).toLocaleString()} AI papers in ${e}, up from ${(+g.n_start).toLocaleString()}. Medicine's own growth is the baseline, the yardstick every number here is measured against.`;
   }
   const rank = t => +((t.picked || "").match(/#(\d+) by ai growth/)?.[1] || Infinity);
   const top = topics.filter(t => rank(t) < Infinity).sort((a, b) => rank(a) - rank(b)).slice(0, 3);
   if (top.length) {
-    $("#l-topics-say").textContent = `All ${topics.length.toLocaleString()} health research topics are ranked the same way, by how fast their AI papers grew compared with AI in medicine overall. These three are pulling ahead.`;
+    $("#l-topics-say").textContent = `All ${topics.length.toLocaleString()} health research topics are ranked the same way, by how fast their AI papers grew compared with AI in medicine overall. Nobody chose these three.`;
     $("#l-top").replaceChildren(...top.map(t => {
       const li = document.createElement("li"); li.className = "reveal";
       const b = document.createElement("b"); b.textContent = t.label;
@@ -68,7 +55,7 @@ async function fillNumbers() {
       sp.textContent = `AI papers ${(+t.ai_start).toLocaleString()} → ${(+t.ai_end).toLocaleString()}, ${(+t.ai_excess).toFixed(1)} times the pace of AI in medicine`;
       li.append(b, sp); return li;
     }));
-    $("#l-all-topics").textContent = `See all ${topics.length.toLocaleString()} topics`;
+    $("#l-all-topics").textContent = "See the full ranking";
   }
   if (backtest.length) {
     const ok = backtest.filter(r => r.shape_ok === "True").length;
@@ -94,13 +81,13 @@ function setupTheme(onChange) {
 
 // ---------- motion ----------
 
-const sections = [...document.querySelectorAll("[data-palette]")];
+const sections = [...document.querySelectorAll("[data-scene]")];
 let bg = null, triggers = [];
 
 // Without GSAP or with reduced motion: switch palettes as a section crosses the middle.
 function switchOnScroll() {
   const io = new IntersectionObserver(es => {
-    for (const e of es) if (e.isIntersecting) bg?.setPalette(PALETTES[theme()][e.target.dataset.palette]);
+    for (const e of es) if (e.isIntersecting) bg?.setPalette(palette()[e.target.dataset.scene]);
   }, { rootMargin: "-45% 0px -45% 0px" });
   sections.forEach(s => io.observe(s));
 }
@@ -110,12 +97,12 @@ function switchOnScroll() {
 function blendOnScroll() {
   const { gsap, ScrollTrigger } = window;
   triggers.forEach(t => t.kill()); triggers = [];
-  const P = PALETTES[theme()];
-  bg.setPalette(P[sections[0].dataset.palette]);
+  const P = palette();
+  bg.setPalette(P[sections[0].dataset.scene]);
   sections.slice(1).forEach((sec, i) => {
-    const from = flat(P[sections[i].dataset.palette]), to = flat(P[sec.dataset.palette]);
+    const from = flat(P[sections[i].dataset.scene]), to = flat(P[sec.dataset.scene]);
     const tw = gsap.fromTo(bg.state, from, { ...to, ease: "none", immediateRender: false, onUpdate: bg.redraw,
-      scrollTrigger: { trigger: sec, start: "top bottom", end: "top 30%", scrub: 0.8 } });
+      scrollTrigger: { trigger: sec, start: "top bottom", end: "top 30%", scrub: TOKENS.effects.scrub_seconds } });
     triggers.push(tw.scrollTrigger);
   });
   ScrollTrigger.refresh();
@@ -125,7 +112,6 @@ function main() {
   const canvas = $("#tide-bg");
   const motionOK = !reduced.matches;
   const libs = window.gsap && window.ScrollTrigger;
-  bg = startGradient(canvas, { animate: motionOK, onFail: () => { canvas.hidden = true; } });
 
   if (libs && motionOK) {
     const { gsap, ScrollTrigger } = window;
@@ -138,22 +124,31 @@ function main() {
     }
     document.documentElement.classList.add("motion");
     for (const el of document.querySelectorAll(".reveal")) {
-      gsap.to(el, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out", scrollTrigger: { trigger: el, start: "top 90%" } });
+      gsap.to(el, { opacity: 1, y: 0, duration: TOKENS.effects.reveal_seconds, ease: TOKENS.effects.ease, scrollTrigger: { trigger: el, start: "top 90%" } });
     }
-    if (bg) blendOnScroll();
-  } else if (bg) switchOnScroll();
+  }
 
-  setupTheme(() => { if (!bg) return; if (libs && motionOK) blendOnScroll(); else switchOnScroll(); });
+  // The canvas is decoration: start it once the text has painted, so it never delays the page.
+  // Until then the CSS fallback gradient (same palette) shows.
+  const startBg = () => {
+    bg = startGradient(canvas, { animate: motionOK, effects: TOKENS.effects, initial: palette()[sections[0].dataset.scene], onFail: () => { canvas.hidden = true; } });
+    if (!bg) return;
+    if (libs && motionOK) blendOnScroll(); else switchOnScroll();
+    canvas.classList.add("on");
+  };
+  (window.requestIdleCallback || (f => setTimeout(f, 200)))(startBg, { timeout: 800 });
+
+  setupTheme(() => { document.documentElement.dataset.palette = paletteName(); if (!bg) return; if (libs && motionOK) blendOnScroll(); else switchOnScroll(); });
   fillNumbers().then(() => {
     // Rows added from data need the same reveal; recompute trigger positions after the text settles.
     if (libs && motionOK) {
-      for (const el of document.querySelectorAll("#l-top .reveal")) window.gsap.to(el, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out", scrollTrigger: { trigger: el, start: "top 92%" } });
+      for (const el of document.querySelectorAll("#l-top .reveal")) window.gsap.to(el, { opacity: 1, y: 0, duration: TOKENS.effects.reveal_seconds, ease: TOKENS.effects.ease, scrollTrigger: { trigger: el, start: "top 92%" } });
       window.ScrollTrigger.refresh();
     }
   }).catch(err => {
     console.error(err);
-    $("#l-ai-growth").textContent = "AI research in medicine is growing faster than medicine itself.";
-    $("#l-stamp").textContent = "The data files could not be loaded here. If you opened this file directly, serve the folder instead (python -m http.server).";
+    $("#l-ai-growth").textContent = "AI research in medicine is growing several times faster than medicine itself.";
+    $("#l-stamp").textContent = `The numbers could not load here. The map and method are one click away.${location.protocol === "file:" ? " Serve the folder instead (python -m http.server)." : ""}`;
   });
 }
 

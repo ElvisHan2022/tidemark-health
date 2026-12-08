@@ -51,7 +51,8 @@ void main(){
 
 export const hex = h => { const n = parseInt(h.slice(1), 16); return [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255]; };
 
-export function startGradient(canvas, { animate = true, onFail } = {}) {
+export function startGradient(canvas, { animate = true, effects = {}, initial, onFail } = {}) {
+  const E = { grain: 0.035, strength: 1.4, density: 1.1, dpr_cap_mobile: 1, dpr_cap_desktop: 1.5, render_scale_mobile: 0.35, render_scale_desktop: 0.5, ...effects };
   const gl = canvas.getContext("webgl", { antialias: false, alpha: false, powerPreference: "low-power", preserveDrawingBuffer: false });
   if (!gl) { onFail?.(); return null; }
   const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
@@ -66,14 +67,14 @@ export function startGradient(canvas, { animate = true, onFail } = {}) {
   const u = { res: U("uRes"), time: U("uTime"), c1: U("uC1"), c2: U("uC2"), c3: U("uC3"), strength: U("uStrength"), density: U("uDensity"), grain: U("uGrain") };
 
   // The state other code tweens: plain numbers, so GSAP can animate them.
-  const S = { r1: .87, g1: .91, b1: .95, r2: .96, g2: .94, b2: .89, r3: .62, g3: .78, b3: .84, speed: .4, strength: 1.4, density: 1.1, grain: .035 };
+  const S = { ...flat(initial), strength: E.strength, density: E.density, grain: E.grain };
 
   // A soft gradient needs few pixels: render at a fraction of the screen and let CSS scale it.
   // The pixel ratio is capped lower on phones, where the GPU and battery matter most.
   const resize = () => {
     const mobile = matchMedia("(max-width: 760px), (pointer: coarse)").matches;
-    const dpr = Math.min(devicePixelRatio || 1, mobile ? 1 : 1.5);
-    const scale = mobile ? 0.35 : 0.5;
+    const dpr = Math.min(devicePixelRatio || 1, mobile ? E.dpr_cap_mobile : E.dpr_cap_desktop);
+    const scale = mobile ? E.render_scale_mobile : E.render_scale_desktop;
     const w = Math.max(1, Math.round(innerWidth * dpr * scale)), h = Math.max(1, Math.round(innerHeight * dpr * scale));
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; gl.viewport(0, 0, w, h); }
     if (!running) draw();
@@ -107,5 +108,5 @@ export function startGradient(canvas, { animate = true, onFail } = {}) {
 
 export const flat = p => {
   const [a, b, c] = [hex(p.c1), hex(p.c2), hex(p.c3)];
-  return { r1: a[0], g1: a[1], b1: a[2], r2: b[0], g2: b[1], b2: b[2], r3: c[0], g3: c[1], b3: c[2], speed: p.speed, strength: p.strength ?? 1.4 };
+  return { r1: a[0], g1: a[1], b1: a[2], r2: b[0], g2: b[1], b2: b[2], r3: c[0], g3: c[1], b3: c[2], speed: p.speed };
 };

@@ -1,0 +1,8 @@
+/* Generated from design/tokens.json by scripts/build_tokens.py. Do not edit. */
+:root { --text: #1f1f1f; --muted: #666666; --line: #e2e2e2; --faint: #f4f4f4; --bg: #ffffff; --accent: #2f4470; --q-bloom: #2a7f62; --q-hot: #b5523b; --q-crowd: #7d828c; --q-dorm: #3b6ea8; --q-quiet: #a07a1f; --ok: #2a7f62; --miss: #b5523b; color-scheme: light; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --text: #e8e8e8; --muted: #9a9a9a; --line: #2c2c2c; --faint: #1b1b1b; --bg: #121212; --accent: #9db4e6; --q-bloom: #5cc19a; --q-hot: #e48a6f; --q-crowd: #a3a8b1; --q-dorm: #7fa8dc; --q-quiet: #d3ad55; --ok: #5cc19a; --miss: #e48a6f; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --text: #e8e8e8; --muted: #9a9a9a; --line: #2c2c2c; --faint: #1b1b1b; --bg: #121212; --accent: #9db4e6; --q-bloom: #5cc19a; --q-hot: #e48a6f; --q-crowd: #a3a8b1; --q-dorm: #7fa8dc; --q-quiet: #d3ad55; --ok: #5cc19a; --miss: #e48a6f; color-scheme: dark; }
+:root { --l-text: #17202b; --l-muted: #3d4650; --l-glass: #ffffff8c; --l-button: #17202b; --l-button-text: #ffffff; --l-shadow: #0000001f; --l-fallback: linear-gradient(160deg, #dce8f3, #f6efe4, #a9cbd8); }
+:root[data-palette="deepwater"] { --l-text: #eef2f6; --l-muted: #b9c3cd; --l-glass: #0a101a73; --l-button: #eef2f6; --l-button-text: #0f1a2b; --l-shadow: #00000059; --l-fallback: linear-gradient(160deg, #0e1828, #1a3150, #235060); }

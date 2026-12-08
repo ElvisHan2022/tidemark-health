@@ -1,7 +1,9 @@
 // The field map in 3D: crowding across, momentum up, whitespace into the distance.
-// Loaded only when the 3D view is shown. three.js is pinned in index.html's import map.
+// Loaded only when the 3D view is shown. three.js is pinned in atlas.html's import map.
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import TOKENS from "./tokens.js";
+const L = TOKENS.three.field_map_lights;
 
 const S = 10;                       // the cube is S units a side; ranks 0-100 map onto it
 const pos = f => new THREE.Vector3(f.crowding / 100 * S - S / 2, f.momentum / 100 * S, -(f.whitespace / 100 * S - S / 2));
@@ -26,8 +28,8 @@ export function mount(box, fields, { color, onSelect, selected, axes }) {
   const target = new THREE.Vector3(0, S / 2 - 0.6, 0);
   camera.position.copy(home);
 
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x888888, 2.2));
-  const sun = new THREE.DirectionalLight(0xffffff, 1.2); sun.position.set(5, 12, 8); scene.add(sun);
+  scene.add(new THREE.HemisphereLight(L.sky, L.ground, 2.2));
+  const sun = new THREE.DirectionalLight(L.sun, 1.2); sun.position.set(5, 12, 8); scene.add(sun);
 
   // frame: cube edges, floor grid, the two lines at 50 drawn as faint planes
   const lineMat = new THREE.LineBasicMaterial({ transparent: true, opacity: 0.9 });
