@@ -507,6 +507,7 @@ function drawAbsorption(D) {
   $("#absorption-sec").hidden = false;
   // each line as a fraction of its own highest share, so a small new word and a big old one
   // can be compared on one scale; it is also how the shape rules read them
+  const lastN = (id, kind) => (D.series[`check|${id}|${kind}`] || []).find(p => p.year === D.meta.last_full_year)?.count ?? 0;
   const ofPeak = pts => { const m = Math.max(...pts.map(p => p[1])) || 1; return pts.map(p => [p[0], p[1] / m]); };
   const shape = (id, kind) => D.shapes.find(r => r.level === "check" && r.id === id && r.kind === kind);
   const read = (o, n) => {
@@ -525,7 +526,7 @@ function drawAbsorption(D) {
           { points: ofPeak(shareSeries(D, "check", n.id, kind, base)), cls: "ai", end: "new" }],
           w: 340, h: 170, pad: [10, 34, 22, 44], yticks: 4, xticks: [2010, 2018, 2025], yfmt: v => fmtPct(v),
           label: `${o.label} against ${n.label}, ${what}` }),
-        el("p", {}, `Old: ${so?.shape || "–"}. New: ${sn?.shape || "–"}. ${read(so, sn)}`));
+        el("p", {}, `Old: ${so?.shape || "–"}, ${fmtN(lastN(o.id, kind))} papers in ${D.meta.last_full_year}. New: ${sn?.shape || "–"}, ${fmtN(lastN(n.id, kind))} papers. ${lastN(n.id, kind) < D.meta.growth.min_count * 5 ? "The new word has so few papers that its line is mostly noise. " : ""}${read(so, sn)}`));
     };
     return el("div", {},
       el("p", {}, el("b", { text: o.label }), " (old word, dark line) against ", el("b", { text: n.label }), " (new word, blue line)."),
