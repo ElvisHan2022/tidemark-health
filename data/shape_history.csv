@@ -166,3 +166,7 @@ date,level,id,kind,shape,previous
 2026-12-07,topic,T10231,ai,steady,
 2026-12-07,topic,T10073,all,steady,
 2026-12-07,topic,T10073,ai,s-curve,
+2026-12-07,check,ecg_words,all,steady,
+2026-12-07,check,ecg_words,ai,absorbed,
+2026-12-07,check,cardiac_waveform,all,absorbed,
+2026-12-07,check,cardiac_waveform,ai,absorbed,
