@@ -90,6 +90,10 @@ term,ambient_scribe,ambient scribe OR ambient documentation,all,medicine,emergin
 term,prior_authorization,prior authorization,all,medicine,s-curve,2013,2025,1.0,1.0,2013 emerging -> 2015 steady -> 2019 s-curve
 term,revenue_cycle,revenue cycle,all,medicine,emerging,2025,,,,2013 too few -> 2025 emerging
 term,value_based_care,value-based care,all,medicine,s-curve,2016,2025,1.0,1.0,2013 too few -> 2014 emerging -> 2017 s-curve
+check,ecg_words,"ECG, EKG or electrocardiogram",all,medicine,steady,2010,2022,0.955,1.0,2013 steady
+check,ecg_words,"ECG, EKG or electrocardiogram",ai,ai_medicine,absorbed,2010,2021,0.74,1.0,2013 steady -> 2025 absorbed
+check,cardiac_waveform,Heart waveform papers that never say ECG,all,medicine,absorbed,2010,2010,0.739,1.0,2013 steady -> 2025 absorbed
+check,cardiac_waveform,Heart waveform papers that never say ECG,ai,ai_medicine,absorbed,2022,2022,0.463,0.967,2013 too few -> 2022 emerging -> 2025 absorbed
 topic,T11636,Artificial Intelligence in Healthcare and Education,all,medicine,s-curve,2023,2025,1.0,1.0,2013 steady -> 2014 s-curve
 topic,T11636,Artificial Intelligence in Healthcare and Education,ai,ai_medicine,s-curve,2017,2025,1.0,1.0,2013 too few -> 2015 emerging -> 2018 s-curve
 topic,T11767,Poxvirus research and outbreaks,all,medicine,fad,2010,2023,0.628,0.774,2013 absorbed -> 2015 steady -> 2016 absorbed -> 2018 steady -> 2019 absorbed -> 2022 s-curve -> 2024 fad

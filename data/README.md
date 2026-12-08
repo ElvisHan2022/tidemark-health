@@ -4,6 +4,10 @@ Exported by `public_export.py` in [paper-atlas](https://github.com/ElvisHan2022/
 
 Every column below is on an allowlist; anything not listed never leaves paper-atlas.
 
+## absorption_checks.json
+
+Pairs of counts that test whether a word is being absorbed by another, copied as is from paper-atlas's landscape/absorption_checks.json.
+
 ## backtest.csv
 
 The shape detector scored against expectations frozen before any count was fetched (backtest_terms.json). Misses stay as misses.
@@ -110,7 +114,7 @@ Every addition to what is counted, with its date and reason: hand-picked watchli
 | Column | Meaning |
 |---|---|
 | `date` | when it was added, changed or removed |
-| `list` | watchlist (chosen by hand), backtest (chosen by hand to test the rules), data-picked (chosen by rank) or suggested (proposed by a visitor) |
+| `list` | watchlist (chosen by hand), backtest (chosen by hand to test the rules), absorption-check (an old word and its possible replacement, chosen by hand), data-picked (chosen by rank) or suggested (proposed by a visitor) |
 | `id` | as in yearly_counts.csv |
 | `label` | human-readable name |
 | `action` | added, changed or removed |
@@ -148,7 +152,7 @@ Papers per publication year, 2010 on, at every level growth is compared against.
 
 | Column | Meaning |
 |---|---|
-| `level` | medicine (every paper), ai_medicine (papers using any AI term), field (a hand-picked watchlist field), term (a backtest term) or topic (an OpenAlex topic picked by the data, see topics.csv) |
+| `level` | medicine (every paper), ai_medicine (papers using any AI term), field (a hand-picked watchlist field), term (a backtest term), check (one side of an absorption check: an old word or the new word that may replace it) or topic (an OpenAlex topic picked by the data, see topics.csv) |
 | `id` | stable identifier within its level |
 | `label` | human-readable name |
 | `kind` | all = every matching paper; ai = only those that also use an AI term |
