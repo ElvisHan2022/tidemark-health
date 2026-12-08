@@ -12,7 +12,7 @@ const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 // Palettes live in design/tokens.json (two options: shallows and deepwater), never here.
 // The head script in index.html picks one: ?palette= wins, otherwise the light or dark theme.
 const PALETTES = TOKENS.landing;
-const forced = new URLSearchParams(location.search).get("palette");
+let forced = new URLSearchParams(location.search).get("palette");
 const theme = () => document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
 const paletteName = () => (PALETTES[forced] ? forced : theme() === "dark" ? "deepwater" : "shallows");
 const palette = () => PALETTES[paletteName()].sections;
@@ -86,8 +86,11 @@ const sections = [...document.querySelectorAll("[data-scene]")];
 let bg = null, triggers = [];
 
 // Without GSAP or with reduced motion: switch palettes as a section crosses the middle.
+let io = null;
 function switchOnScroll() {
-  const io = new IntersectionObserver(es => {
+  io?.disconnect();
+  bg?.setPalette(palette()[sections[0].dataset.scene]);
+  io = new IntersectionObserver(es => {
     for (const e of es) if (e.isIntersecting) bg?.setPalette(palette()[e.target.dataset.scene]);
   }, { rootMargin: "-45% 0px -45% 0px" });
   sections.forEach(s => io.observe(s));
@@ -139,7 +142,8 @@ function main() {
   };
   (window.requestIdleCallback || (f => setTimeout(f, 200)))(startBg, { timeout: 800 });
 
-  setupTheme(() => { document.documentElement.dataset.palette = paletteName(); if (!bg) return; if (libs && motionOK) blendOnScroll(); else switchOnScroll(); });
+  // Choosing a theme by hand overrides a ?palette= preview, so the toggle always does something.
+  setupTheme(() => { forced = null; document.documentElement.dataset.palette = paletteName(); if (!bg) return; if (libs && motionOK) blendOnScroll(); else switchOnScroll(); });
   fillNumbers().then(() => {
     // Rows added from data need the same reveal; recompute trigger positions after the text settles.
     if (libs && motionOK) {

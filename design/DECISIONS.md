@@ -81,3 +81,18 @@ or ScrollTrigger timeline. That is for the hospital-visual thread; see `style-ti
 - Left as is: A3 (flat heading tree on atlas, unchanged from main), L2 (placeholder until the
   visual ships), L4, L5, P1x (a smaller landing.json would need a paper-atlas export change),
   X2 (404 paths must be absolute on GitHub Pages; noted).
+
+## Round 3 (2026-12-08): fixes from CRITIQUE-round-2.md
+- N1: a tab link (`#academia`, `#methodology`, `#explore`) opens the tab at the top, with the
+  title and tab bar in view; section links still scroll to their section. This also makes the
+  shared-search notice visible.
+- N2: the notice is not added when the link runs on Explore. T1: the table's own pill now says
+  "Show all 1,065 rows of the table", so the two disclosures no longer share a label.
+- A6: choosing a theme by hand overrides a `?palette=` preview; the fallback observer is
+  replaced, not stacked. C3: the journey section's claim now matches journey's own finding
+  (most AI papers never say where in care they would be used). S1: style tile swatch headings.
+- J1/J2 (journey.html, P0/P1): fixed by the hospital-visual thread in PR #9 (stacked layout
+  below 700px, DPR cap 1 / 1.5, smaller shadow map), waiting for Elvis's approval. L6 resolves
+  when #9 merges. J5 (tokens import, dark scene) follows after this PR merges.
+- Left: T2 (wide watchlist table on phones), C2 (mixed precision in one sentence), P3 (atlas
+  weight on phones), M1, L7 (placeholder): listed for Elvis at Gate 2.

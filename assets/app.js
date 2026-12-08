@@ -151,7 +151,14 @@ function setupTabs() {
     for (const a of document.querySelectorAll(".tabs a")) {
       if (a.dataset.tab === tab) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     }
+    // A tab name (or no hash) opens the tab at the top, with the title and tabs in view;
+    // a section id scrolls to that section.
     if (target && !target.classList.contains("tab")) target.scrollIntoView();
+    else {
+      scrollTo(0, 0);
+      // The browser jumps to a tab's anchor again when loading finishes; undo that once.
+      if (document.readyState !== "complete") addEventListener("load", () => requestAnimationFrame(() => scrollTo(0, 0)), { once: true });
+    }
     document.dispatchEvent(new Event("tabchange"));
   };
   addEventListener("hashchange", show);
@@ -516,7 +523,7 @@ function drawAllTopics(D, box) {
       el("thead", {}, el("tr", {}, cols.map(c => el("th", { scope: "col", class: c.l ? "l" : null, "aria-sort": c.k === sortK ? (asc ? "ascending" : "descending") : null },
         el("button", { type: "button", text: c.t, onclick: () => { asc = sortK === c.k ? !asc : !!c.l; sortK = c.k; render(); } }))))),
       el("tbody", {}, rows.map(t => el("tr", {}, cols.map((c, i) => el(i ? "td" : "th", { class: c.l ? "l" : null, scope: i ? null : "row" }, c.f(t)))))));
-    more.textContent = limit ? `Show all ${n.toLocaleString()} topics` : "Show the first 25";
+    more.textContent = limit ? `Show all ${n.toLocaleString()} rows of the table` : "Show the first 25 rows";
     more.setAttribute("aria-expanded", !limit);
     more.hidden = n <= 25;
   }
@@ -704,7 +711,7 @@ function drawMethod(D) {
 // carries a search, and offer to run it (loading without the hash runs it on Explore).
 function sharedSearchNotice() {
   const q = new URLSearchParams(location.search).get("q");
-  if (!q || location.hash === "#explore") return;
+  if (!q || !location.hash || location.hash === "#explore") return;   // no hash: Explore runs it
   const run = el("a", { href: location.pathname + location.search, text: "Run it in Explore a term" });
   $("#academia").prepend(el("p", { class: "notice", role: "note" }, `This link includes a search for ${q}. `, run));
 }
