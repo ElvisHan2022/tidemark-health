@@ -33,6 +33,8 @@ html,body{margin:0;height:100%;background:#fff;overflow:hidden;font-family:"Sour
 #nav button{font:13px "Source Sans 3","Inter",sans-serif;border:1px solid #d3d6d9;background:#fff;color:#3c4146;padding:5px 10px;border-radius:14px;cursor:pointer}
 #nav button.on{background:#1b1d1f;color:#fff;border-color:#1b1d1f}
 .dist sup{font-size:9px;color:#8a8f94}
+#lbl .lab,#lbl .dist,#lbl .big,#lbl .pile{transition:opacity .2s}
+#lbl.drag .lab,#lbl.drag .dist,#lbl.drag .big,#lbl.drag .pile,#lbl .clash{opacity:0!important}
 #back{position:absolute;left:52px;top:12px;z-index:3;font-size:13px;color:#5f646a;text-decoration:none}
 #back:hover{color:#1b1d1f}
 </style>
@@ -50,7 +52,7 @@ html,body{margin:0;height:100%;background:#fff;overflow:hidden;font-family:"Sour
   <div class="row"><i style="background:#4d6ea8"></i>50–99</div><div class="row"><i style="background:#1f3a68"></i>100 or more</div></div>
 </div>
 <div id="nav"></div>
-<div id="src"><sup>1</sup> Change in AI papers from 2024 to 2025. Over the same year all papers in each setting grew 2% to 11%, and all of medicine 13%. <b>One count per source, never added together.</b> Headline share and growth: OpenAlex via Tidemark (articles and reviews, life and health sciences), the source for every public paper count. Districts, topics, piles and drug papers: for now PubMed 2025 vs 2024 (MeSH "Artificial Intelligence" with setting and topic tags), shown as a labelled sample until the same cuts are rerun in OpenAlex with PubMed used only to label papers by PMID. Trials: ClinicalTrials.gov interventional studies by start year, a separate unit never added to paper counts. Setting tags are sparse, so district counts are floors.</div>
+<div id="src"><sup>1</sup> Change in AI papers from 2024 to 2025. Over the same year all papers in each setting grew 2% to 11%, and all of medicine 13%. <sup>2</sup> All AI papers in PubMed, the same source as the districts, grew 36% (MeSH "Artificial Intelligence": 38,085 in 2024, 51,979 in 2025); in OpenAlex, AI in medicine grew 47%. <b>One count per source, never added together.</b> Headline share and growth: OpenAlex via Tidemark (articles and reviews, life and health sciences), the source for every public paper count. Districts, topics, piles and drug papers: for now PubMed 2025 vs 2024 (MeSH "Artificial Intelligence" with setting and topic tags), shown as a labelled sample until the same cuts are rerun in OpenAlex with PubMed used only to label papers by PMID. Trials: ClinicalTrials.gov interventional studies by start year, a separate unit never added to paper counts. Setting tags are sparse, so district counts are floors.</div>
 <script type="module">
 import * as THREE from 'three';
 import {CSS2DRenderer,CSS2DObject} from 'three/addons/renderers/CSS2DRenderer.js';
@@ -59,7 +61,7 @@ const q=new URLSearchParams(location.search),view=+(q.get('view')||0);
 const W=innerWidth,H=innerHeight;
 const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setPixelRatio(devicePixelRatio);r.setSize(W,H);
 r.shadowMap.enabled=true;r.toneMapping=THREE.ACESFilmicToneMapping;document.body.appendChild(r.domElement);
-const lr=new CSS2DRenderer();lr.setSize(W,H);Object.assign(lr.domElement.style,{position:'absolute',top:0,left:0,pointerEvents:'none'});document.body.appendChild(lr.domElement);
+const lr=new CSS2DRenderer();lr.setSize(W,H);lr.domElement.id='lbl';Object.assign(lr.domElement.style,{position:'absolute',top:0,left:0,pointerEvents:'none'});document.body.appendChild(lr.domElement);
 const S=new THREE.Scene();S.background=new THREE.Color(0xffffff);S.fog=new THREE.Fog(0xffffff,120,240);
 S.add(new THREE.HemisphereLight(0xffffff,0xe4e7ea,2.1));
 const sun=new THREE.DirectionalLight(0xfff5e8,2.4);sun.position.set(-20,34,26);sun.castShadow=true;sun.shadow.mapSize.set(4096,4096);
@@ -105,8 +107,9 @@ function icon(kind,c){const m=M(c),g=new THREE.Group();const A=(geo,mat,x,y,z,rx
  case 'rehab':A(new THREE.CylinderGeometry(.04,.04,1,8),white,-.35,.5,-.25);A(new THREE.CylinderGeometry(.04,.04,1,8),white,.35,.5,-.25);A(new THREE.CylinderGeometry(.04,.04,1,8),white,-.35,.5,.25);A(new THREE.CylinderGeometry(.04,.04,1,8),white,.35,.5,.25);A(new THREE.BoxGeometry(.8,.08,.08),m,0,1,-.25);A(new THREE.BoxGeometry(.8,.08,.08),m,0,1,.25);A(new THREE.BoxGeometry(.08,.08,.58),m,-.35,1.0,0);A(new THREE.BoxGeometry(.08,.08,.58),m,.35,1.0,0);break;
  }return g}
 // districts: [name, all25, ai25, all24, ai24, topics]
-const D=(await (await fetch('data/journey.json')).json()).districts;
+const J=await (await fetch('data/journey.json')).json(),D=J.districts;
 const pct=(a,b)=>Math.round((a/b-1)*100);
+const AIG=pct(J.ai_all[1],J.ai_all[0]),gap=g=>g===AIG?'same as':`${Math.abs(g-AIG)} ${Math.abs(g-AIG)===1?"pt":"pts"} ${g>AIG?'above':'below'}`;
 const DET=[],TOP=[],DL=[];
 D.forEach(([n,a25,i25,a24,i24,tp],k)=>{const x=SX[k],z=12.5,cols=tp.length>4?3:2,rows=Math.ceil(tp.length/cols),CW=tp.length>4?5.0:5.8,CD=5.6,pw=cols*CW+.8,pd=rows*CD+.8;
  const pl=box(pw,.14,pd,plate,x,.07,z);pl.userData.view=k+1;
@@ -119,7 +122,7 @@ D.forEach(([n,a25,i25,a24,i24,tp],k)=>{const x=SX[k],z=12.5,cols=tp.length>4?3:2
  const det=new THREE.Group();S.add(det);DET.push(det);
  tp.forEach(([tn,cnt,kind],j)=>{const cx=x-pw/2+.4+CW*(j%cols)+CW/2,cz=z-pd/2+.4+CD*Math.floor(j/cols)+1.6;const g=icon(kind,tierC(cnt));g.scale.setScalar(1.9);g.rotation.y=-.2;add(g,cx,.14,cz,det);
   label(`${tn}<br><span>${cnt} AI papers</span>`,'lab',cx,.1,cz+1.2,.5,0,det)});
- DL.push(label(`${n}<span class="b"><i style="width:${(share*100*4).toFixed(1)}%"></i></span><small><em>${i25.toLocaleString('en-US')} AI papers</em>, ${(share*100).toFixed(1)}% of all</small><small>AI ${pct(i25,i24)>0?'+':''}${pct(i25,i24)}% vs 2024<sup>1</sup></small>`,'dist',x,0,z+pd/2+.6,.5,0));
+ DL.push(label(`${n}<span class="b"><i style="width:${(share*100*4).toFixed(1)}%"></i></span><small><em>${i25.toLocaleString('en-US')} AI papers</em>, ${(share*100).toFixed(1)}% of all</small><small>AI ${pct(i25,i24)>0?'+':''}${pct(i25,i24)}% vs 2024<sup>1</sup>, ${gap(pct(i25,i24))} all AI<sup>2</sup></small>`,'dist',x,0,z+pd/2+.6,.5,0));
 });
 // the "no setting named" piles, far back left
 function sheetPile(n,cx,cz,rad,hmax,mat){const im=new THREE.InstancedMesh(new THREE.BoxGeometry(.7,.05,.5),mat,n);im.castShadow=im.receiveShadow=true;const mt=new THREE.Matrix4(),e=new THREE.Euler(),p=new THREE.Vector3(),qq=new THREE.Quaternion(),s=new THREE.Vector3(1,1,1);
@@ -157,15 +160,22 @@ const cams=[C([0,36,60],[0,0,-12],52),
  C([NX+3,20,LZ+34],[NX+3,1,LZ+1],55)];
 const NAMES=['Overview','Home and prevention','Primary care','Emergency room','Hospital and ICU','Discharge and home','Drug discovery and trials','No care setting'];
 const cam=new THREE.PerspectiveCamera(cams[0].f,W/H,.1,500);
-const ctr=new OrbitControls(cam,lr.domElement);lr.domElement.style.pointerEvents='auto';ctr.enableDamping=true;ctr.maxPolarAngle=1.45;ctr.minDistance=8;ctr.maxDistance=120;
-let cur=0;
+const ctr=new OrbitControls(cam,lr.domElement);lr.domElement.style.pointerEvents='auto';ctr.enableDamping=true;ctr.maxPolarAngle=1.45;ctr.minDistance=8;ctr.minAzimuthAngle=-1.1;ctr.maxAzimuthAngle=1.1;ctr.maxDistance=120;
+let cur=0,dragging=false;
+const LB=lr.domElement;
+ctr.addEventListener('start',()=>{dragging=true;LB.classList.add('drag')});
+ctr.addEventListener('end',()=>{dragging=false;setTimeout(()=>{declutter();LB.classList.remove('drag')},250)});
+// hide any label that would sit on top of a more important one
+function declutter(){const placed=[];for(const sel of ['.dist','.big','.lab','.pile'])for(const el of LB.querySelectorAll(sel)){el.classList.remove('clash');if(el.style.display==='none')continue;
+ const r=el.getBoundingClientRect();if(!r.width)continue;if(r.right<0||r.left>innerWidth||r.bottom<0||r.top>innerHeight)continue;
+ if(placed.some(p=>r.left<p.right+4&&r.right>p.left-4&&r.top<p.bottom+2&&r.bottom>p.top-2))el.classList.add('clash');else placed.push(r)}}
 function vis(k){DET.forEach((g,i)=>g.visible=k===i+1);TOP.forEach((g,i)=>g.visible=k!==i+1);NS.visible=k===7;DF.visible=k===6;DS.visible=k!==6;DL.forEach((o,i)=>o.visible=k===0||k===i+1);TOP.forEach((g,i)=>g.visible=k===0);BIG.visible=k===0||k===7;DS.visible=k===0;
  if(k===7){BIG.position.set(NX+3,9.5,LZ);BIG.center.set(.5,1)}else{BIG.position.set(NX-6,-.4,LZ+7.5);BIG.center.set(.5,0)}
  document.getElementById('title').style.display=k?'none':'';document.getElementById('src').style.display=k?'none':'';document.getElementById('leg').style.display=k?'none':'';
  document.querySelectorAll('#nav button').forEach((b,i)=>b.classList.toggle('on',i===k))}
 function go(k,anim=true){cur=k;vis(k);const c=cams[k],p0=cam.position.clone(),t0=ctr.target.clone(),f0=cam.fov,p1=new THREE.Vector3(...c.p),t1=new THREE.Vector3(...c.t);
  if(!anim){cam.position.copy(p1);ctr.target.copy(t1);cam.fov=c.f;cam.updateProjectionMatrix();ctr.update();return}
- const t=performance.now();(function step(){const u=Math.min(1,(performance.now()-t)/900),e=u<.5?2*u*u:1-(-2*u+2)**2/2;cam.position.lerpVectors(p0,p1,e);ctr.target.lerpVectors(t0,t1,e);cam.fov=f0+(c.f-f0)*e;cam.updateProjectionMatrix();if(u<1)requestAnimationFrame(step)})()}
+ const t=performance.now();(function step(){const u=Math.min(1,(performance.now()-t)/900),e=u<.5?2*u*u:1-(-2*u+2)**2/2;cam.position.lerpVectors(p0,p1,e);ctr.target.lerpVectors(t0,t1,e);cam.fov=f0+(c.f-f0)*e;cam.updateProjectionMatrix();if(u<1)requestAnimationFrame(step);else setTimeout(declutter,50)})()}
 const nav=document.getElementById('nav');NAMES.forEach((n,i)=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>go(i);nav.appendChild(b)});
 // click a district plate, the lab or the paper mound to zoom in
 const ray=new THREE.Raycaster(),mp=new THREE.Vector2();
@@ -173,6 +183,6 @@ lr.domElement.addEventListener('dblclick',ev=>{mp.set(ev.clientX/W*2-1,-ev.clien
 S.traverse(o=>{if(o.isInstancedMesh)o.userData.view=7});
 const still=q.has('view');if(still)nav.style.display='none';
 go(view,false);
-if(still){r.render(S,cam);lr.render(S,cam);window.done=true}
-else (function loop(){ctr.update();r.render(S,cam);lr.render(S,cam);requestAnimationFrame(loop)})();
+if(still){r.render(S,cam);lr.render(S,cam);declutter();window.done=true}
+else {let f=0;(function loop(){ctr.update();r.render(S,cam);lr.render(S,cam);if(!dragging&&++f%15===0)declutter();requestAnimationFrame(loop)})()}
 </script></body></html>
