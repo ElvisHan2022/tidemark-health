@@ -65,3 +65,19 @@ MeshStandardMaterial roughness 0.65, white background and fog). Its values are r
 the same air. Still open: journey.html keeps its own literal colours rather than importing
 `assets/tokens.js`, it runs its own WebGL context and does not yet share the gradient's grain
 or ScrollTrigger timeline. That is for the hospital-visual thread; see `style-tile.html`.
+
+## Round 2 (2026-12-08): fixes from CRITIQUE-round-1.md
+- L1: the landing nav now sits on the palette's glass with a blur, so text no longer runs under it.
+- A1, A2: the skip link and focus ring on the landing use the palette's own text and button
+  colours, so they stay visible with either palette in either theme.
+- D1: old `?q=…#academia` links show "This link includes a search for … Run it in Explore a term".
+- C1: growth reads the same everywhere (×3.2, ×1.18).
+- A5: the theme toggle says "Dark mode" / "Light mode". X1: Explore's repeated paragraph cut.
+  L3: the no-JS and no-data fallback sentence sits in the landing's big number. P2x: fonts load
+  by `<link>` in each page head instead of a chained `@import`. V2: the style tile shows journey
+  at 1440×810, scaled.
+- J1–J4 and V1 (journey.html: phone layout, DPR cap, literal colours, dark scene) are the
+  hospital-visual thread's file; sent to that thread with the token paths. Not fixed here.
+- Left as is: A3 (flat heading tree on atlas, unchanged from main), L2 (placeholder until the
+  visual ships), L4, L5, P1x (a smaller landing.json would need a paper-atlas export change),
+  X2 (404 paths must be absolute on GitHub Pages; noted).

@@ -131,7 +131,7 @@ function lineChart({ lines, w = 640, h = 220, pad = [14, 44, 24, 40], yfmt = fmt
 function setupTheme() {
   const btn = $("#theme-toggle");
   const eff = () => document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-  const paint = () => { btn.textContent = eff() === "dark" ? "light" : "dark"; };
+  const paint = () => { btn.textContent = eff() === "dark" ? "Light mode" : "Dark mode"; };
   btn.addEventListener("click", () => {
     const next = eff() === "dark" ? "light" : "dark";
     document.documentElement.dataset.theme = next;
@@ -700,6 +700,15 @@ function drawMethod(D) {
     el("a", { href: `${m.source}/commit/${m.source_commit}`, text: m.source_commit.slice(0, 7) }), `. Schema version ${m.schema_version}.`);
 }
 
+// An old shared link such as ?q="federated learning"#academia opens Academia; say that it
+// carries a search, and offer to run it (loading without the hash runs it on Explore).
+function sharedSearchNotice() {
+  const q = new URLSearchParams(location.search).get("q");
+  if (!q || location.hash === "#explore") return;
+  const run = el("a", { href: location.pathname + location.search, text: "Run it in Explore a term" });
+  $("#academia").prepend(el("p", { class: "notice", role: "note" }, `This link includes a search for ${q}. `, run));
+}
+
 // ---------- start ----------
 
 async function main() {
@@ -731,6 +740,7 @@ async function main() {
   const want = location.hash.match(/^#field=([\w-]+)/)?.[1];
   if (want) history.replaceState(null, "", "#academia");
   setupTabs();
+  sharedSearchNotice();
   for (const n of document.querySelectorAll(".n-fields")) n.textContent = D.fields.length;
   drawTide(D); drawTopics(D); topicCounts(D); drawAbsorption(D); legend(); drawTable(D, state); drawFieldShapes(D, state); drawMethod(D); drawLog(D);
   import("./explore.js").then(x => x.mount($("#explore"), D, { el, lineChart, fmtX, fmtPct, fmtN, SHAPE_SAY }))

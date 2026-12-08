@@ -8,7 +8,7 @@ body.landing { padding: 0; background: var(--l-fallback); }
 .landing { color: var(--l-text); }
 #tide-bg { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -1; display: block; }
 
-.l-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; padding: 1rem clamp(1rem, 4vw, 2.5rem); }
+.l-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 5; background: var(--l-glass); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); display: flex; justify-content: space-between; align-items: center; padding: 1rem clamp(1rem, 4vw, 2.5rem); }
 .l-nav nav { display: flex; gap: clamp(.8rem, 2.5vw, 1.8rem); align-items: center; font-size: 1rem; }
 .l-nav a { text-decoration: none; color: var(--l-text); }
 .l-nav a:hover { text-decoration: underline; color: var(--l-text); }
@@ -62,3 +62,8 @@ body.landing { padding: 0; background: var(--l-fallback); }
 #tide-bg.on { opacity: 1; }
 .l-btn-quiet { background: transparent; color: var(--l-text) !important; border: 1px solid var(--l-text); }
 @media (prefers-reduced-motion: reduce) { #tide-bg { transition: none; } }
+
+/* Focus and skip link use the palette's own colours, so they stay visible on either palette. */
+.landing :focus-visible { outline-color: var(--l-text); }
+.landing .skip:focus { background: var(--l-button); color: var(--l-button-text); z-index: 10; }
+.l-sec { scroll-margin-top: 4rem; }

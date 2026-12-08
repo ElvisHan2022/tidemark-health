@@ -8,6 +8,7 @@
 <meta name="description" content="An open map of where AI in healthcare research is moving, measured against the growth of medicine as a whole. Every number shows how it was made.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caladea:wght@400;700&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;1,300&display=swap">
 <link rel="stylesheet" href="assets/tokens.css">
 <link rel="stylesheet" href="assets/site.css">
 <script>
@@ -28,7 +29,7 @@
 <a class="skip" href="#main">Skip to content</a>
 
 <nav class="tools" aria-label="Page options">
-  <button type="button" class="tool" id="theme-toggle" aria-label="Switch between light and dark mode"></button>
+  <button type="button" class="tool" id="theme-toggle"></button>
 </nav>
 
 <header class="page intro">
@@ -152,7 +153,7 @@
     <h2>Your term</h2>
     <div>
       <p class="plainer">Type any word or phrase to see how many papers used it each year, and whether it grew faster than medicine. Your browser asks OpenAlex directly, and nothing is saved here.</p>
-      <p>Count any term the way the map counts its fields, and see whether it grew faster than medicine as a whole. Your browser asks <a href="https://openalex.org">OpenAlex</a> directly: Tidemark does not see or keep your search, and it never changes the map.</p>
+      <p class="muted small">It is counted the way the map counts its fields, by <a href="https://openalex.org">OpenAlex</a>, and it never changes the map.</p>
       <form class="ex-form" autocomplete="off">
         <label for="ex-q" class="visually-hidden">Term to count</label>
         <input id="ex-q" name="q" type="search" placeholder='e.g. "digital twin"' required maxlength="300">

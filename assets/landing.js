@@ -40,7 +40,8 @@ async function fillNumbers() {
   const [s, e] = (meta.topics || { window: meta.growth.windows.at(-1) }).window;
   const g = growth.find(r => r.id === "ai_medicine" && +r.start === s && +r.end === e);
   if (g) {
-    const times = v => `${(+v).toFixed(1)}×`;
+    // Same format as the map page (app.js fmtX), so a number reads the same everywhere.
+    const times = v => (v = +v, `×${v >= 10 ? v.toFixed(0) : v.toFixed(v >= 1.95 ? 1 : 2)}`);
     $("#l-ai-growth").innerHTML = `AI in medicine grew <b>${times(g.growth)}</b> from ${s} to ${e}. Medicine grew <b>${times(g.baseline_growth)}</b>.`;
     $("#l-tide-say").textContent = `That is ${(+g.excess).toFixed(1)} times as fast as the field around it: ${(+g.n_end).toLocaleString()} AI papers in ${e}, up from ${(+g.n_start).toLocaleString()}. Medicine's own growth is the baseline, the yardstick every number here is measured against.`;
   }
@@ -68,7 +69,7 @@ async function fillNumbers() {
 
 function setupTheme(onChange) {
   const btn = $("#theme-toggle");
-  const paint = () => { btn.textContent = theme() === "dark" ? "light" : "dark"; };
+  const paint = () => { btn.textContent = theme() === "dark" ? "Light mode" : "Dark mode"; };
   btn.addEventListener("click", () => {
     const next = theme() === "dark" ? "light" : "dark";
     document.documentElement.dataset.theme = next;

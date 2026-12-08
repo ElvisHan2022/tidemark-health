@@ -1,7 +1,7 @@
 /* Tidemark. Plain page in the style of elvishan2022.github.io's simple view:
    Cambria heads (Caladea as its web twin), Source Sans light text, section names in a
    left margin column on wide screens, light or dark following the system. */
-@import url("https://fonts.googleapis.com/css2?family=Caladea:wght@400;700&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;1,300&display=swap");
+/* Fonts are linked from each page head (not @import) so they load in parallel. */
 
 :root {
   --head: Cambria, "Caladea", Georgia, serif;
@@ -218,3 +218,4 @@ table.data .sub { display: block; font-size: .82rem; color: var(--muted); white-
 .more:hover { border-color: var(--accent); color: var(--accent); }
 .topics-full { margin-top: 1.6rem; }
 .sec[hidden] { display: none; }
+.notice { margin: 1.4rem 0 0; padding: .6rem .9rem; border: 1px solid var(--line); border-radius: 4px; }
