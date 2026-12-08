@@ -47,8 +47,13 @@ async function counts(filter, key) {
   if (hit && Date.now() - hit.t < CACHE_DAYS * 864e5) return hit.c;
   for (let attempt = 0; attempt < 3; attempt++) {
     let r;
-    try { r = await fetch(urlFor(filter, key)); }
-    catch (e) { throw new Error("OpenAlex could not be reached from this browser. A network filter or an extension may be blocking api.openalex.org."); }
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 20000);
+    try { r = await fetch(urlFor(filter, key), { signal: ctl.signal }); }
+    catch (e) {
+      if (e.name === "AbortError") throw new Error("OpenAlex took too long to answer. Try again in a minute.");
+      if (attempt < 2) { await sleep(1500); continue; }   // a rate-limit answer without CORS headers reads as a network error
+      throw new Error("OpenAlex could not be reached from this browser. A network filter or an extension may be blocking api.openalex.org.");
+    } finally { clearTimeout(timer); }
     if (r.ok) {
       const c = parseYears(await r.json());
       try { ls?.setItem(id, JSON.stringify({ t: Date.now(), c })); } catch (e) { /* storage full: fine */ }
@@ -101,10 +106,9 @@ export function mount(box, D, ui) {
     out.replaceChildren(el("p", { class: "muted", text: "Asking OpenAlex…" }));
     form.querySelector("button[type=submit]").disabled = true;
     try {
-      const [c, b] = await Promise.all([
-        counts(filterFor(m, query, thisYear), key),
-        counts(filterFor(m, baseAI ? aiTerms(m) : null, thisYear), key),
-      ]);
+      // one after the other: OpenAlex limits requests per second, and both are cached for a week
+      const b = await counts(filterFor(m, baseAI ? aiTerms(m) : null, thisYear), key);
+      const c = await counts(filterFor(m, query, thisYear), key);
       show(term, query, c, b, baseAI);
     } catch (err) {
       out.replaceChildren(err instanceof Budget
