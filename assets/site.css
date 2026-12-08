@@ -215,3 +215,4 @@ ul.plain li, ul.log li, ul.files li { margin-bottom: .5rem; }
 table.data td.wrap { white-space: normal; min-width: 18rem; }
 table.data .sub { display: block; font-size: .82rem; color: var(--muted); white-space: normal; }
 #topics-body table.data th.l { white-space: normal; min-width: 14rem; }
+.sec[hidden] { display: none; }

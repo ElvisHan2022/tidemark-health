@@ -58,10 +58,11 @@ async function load() {
   for (const s of Object.values(series)) s.sort((a, b) => a.year - b.year);
   // Files added later are optional, so an older export still loads.
   const opt = f => get(f).then(parseCSV).catch(() => []);
+  const checks = await get("absorption_checks.json").then(JSON.parse).catch(() => ({ checks: [] }));
   const [topics, termLog] = await Promise.all([opt("topics.csv"), opt("term_log.csv")]);
   for (const t of topics) for (const k of ["n_start", "n_end", "growth", "excess", "ai_start", "ai_end", "ai_growth", "ai_excess", "ai_share_end", "momentum", "crowding", "whitespace"]) t[k] = num(t[k]);
   for (const f of fields) for (const k of ["momentum", "crowding", "whitespace", "evidence_maturity", "growth", "ai_growth", "arxiv_growth", "ai_share_2025", "rct_index", "opportunity"]) f[k] = num(f[k]);
-  return { meta, terms, fields, growth, shapes, history, series, backtest, termLabels, topics, termLog };
+  return { meta, terms, fields, growth, shapes, history, series, backtest, termLabels, topics, termLog, checks };
 }
 
 // ---------- formatting ----------
@@ -496,6 +497,45 @@ function drawLog(D) {
   render();
 }
 
+// ---------- Absorption checks ----------
+
+function drawAbsorption(D) {
+  const pairs = {};
+  for (const c of D.checks.checks || []) if (D.series[`check|${c.id}|all`]) (pairs[c.pair] ||= {})[c.role] = c;
+  const ready = Object.values(pairs).filter(p => p["old word"] && p["new word"]);
+  if (!ready.length) return;
+  $("#absorption-sec").hidden = false;
+  // each line as a fraction of its own highest share, so a small new word and a big old one
+  // can be compared on one scale; it is also how the shape rules read them
+  const ofPeak = pts => { const m = Math.max(...pts.map(p => p[1])) || 1; return pts.map(p => [p[0], p[1] / m]); };
+  const shape = (id, kind) => D.shapes.find(r => r.level === "check" && r.id === id && r.kind === kind);
+  const read = (o, n) => {
+    if (!o || !n) return "";
+    if (o.shape === "absorbed" && ["s-curve", "emerging", "steady"].includes(n.shape)) return "The old word reads absorbed while the new one holds or rises: the pattern absorption would make.";
+    if (o.shape === "absorbed") return "The old word reads absorbed, but the new one is not rising, so something else may be taking its share.";
+    return "The old word is not losing ground yet, so there is no sign of absorption in these counts.";
+  };
+  $("#absorption").replaceChildren(...ready.map(p => {
+    const o = p["old word"], n = p["new word"];
+    const panel = (kind, base, what) => {
+      const so = shape(o.id, kind), sn = shape(n.id, kind);
+      return el("figure", { class: "mult" }, el("h3", { text: what }),
+        lineChart({ lines: [
+          { points: ofPeak(shareSeries(D, "check", o.id, kind, base)), end: "old" },
+          { points: ofPeak(shareSeries(D, "check", n.id, kind, base)), cls: "ai", end: "new" }],
+          w: 340, h: 170, pad: [10, 34, 22, 44], yticks: 4, xticks: [2010, 2018, 2025], yfmt: v => fmtPct(v),
+          label: `${o.label} against ${n.label}, ${what}` }),
+        el("p", {}, `Old: ${so?.shape || "–"}. New: ${sn?.shape || "–"}. ${read(so, sn)}`));
+    };
+    return el("div", {},
+      el("p", {}, el("b", { text: o.label }), " (old word, dark line) against ", el("b", { text: n.label }), " (new word, blue line)."),
+      el("div", { class: "pair" },
+        panel("all", "medicine|medicine|all", "All papers"),
+        panel("ai", "ai_medicine|ai_medicine|all", "AI papers only")),
+      el("p", { class: "query" }, "New-word search: ", el("code", { text: n.query })));
+  }));
+}
+
 // ---------- Methodology ----------
 
 function drawMethod(D) {
@@ -615,7 +655,7 @@ async function main() {
   const want = location.hash.match(/^#field=([\w-]+)/)?.[1];
   if (want) history.replaceState(null, "", "#academia");
   setupTabs();
-  drawTide(D); drawTopics(D); legend(); drawTable(D, state); drawFieldShapes(D, state); drawMethod(D); drawLog(D);
+  drawTide(D); drawTopics(D); drawAbsorption(D); legend(); drawTable(D, state); drawFieldShapes(D, state); drawMethod(D); drawLog(D);
   import("./explore.js").then(x => x.mount($("#explore"), D, { el, lineChart, fmtX, fmtPct, fmtN, SHAPE_SAY }))
     .catch(err => { console.error(err); $("#ex-out").textContent = "The search could not load in this browser."; });
   setupMapViews(D, state);
