@@ -43,24 +43,26 @@ async function fillNumbers() {
     // Same format as the map page (app.js fmtX), so a number reads the same everywhere.
     const times = v => (v = +v, `×${v >= 10 ? v.toFixed(0) : v.toFixed(v >= 1.95 ? 1 : 2)}`);
     $("#l-ai-growth").innerHTML = `AI in medicine grew <b>${times(g.growth)}</b> from ${s} to ${e}. Medicine grew <b>${times(g.baseline_growth)}</b>.`;
-    $("#l-tide-say").textContent = `That is ${(+g.excess).toFixed(1)} times as fast as the field around it: ${(+g.n_end).toLocaleString()} AI papers in ${e}, up from ${(+g.n_start).toLocaleString()}. Medicine's own growth is the baseline, the yardstick every number here is measured against.`;
+    $("#l-tide-say").textContent = `${(+g.excess).toFixed(1)} times as fast as the tide: ${(+g.n_end).toLocaleString()} AI papers in ${e}, up from ${(+g.n_start).toLocaleString()}.`;
   }
   const rank = t => +((t.picked || "").match(/#(\d+) by ai growth/)?.[1] || Infinity);
   const top = topics.filter(t => rank(t) < Infinity).sort((a, b) => rank(a) - rank(b)).slice(0, 3);
   if (top.length) {
-    $("#l-topics-say").textContent = `All ${topics.length.toLocaleString()} health research topics are ranked the same way, by how fast their AI papers grew compared with AI in medicine overall. Nobody chose these three.`;
+    $("#l-topics-say").textContent = `The top three of ${topics.length.toLocaleString()} health topics. Nobody chose them.`;
     $("#l-top").replaceChildren(...top.map(t => {
       const li = document.createElement("li"); li.className = "reveal";
       const b = document.createElement("b"); b.textContent = t.label;
       const sp = document.createElement("span");
-      sp.textContent = `AI papers ${(+t.ai_start).toLocaleString()} → ${(+t.ai_end).toLocaleString()}, ${(+t.ai_excess).toFixed(1)} times the pace of AI in medicine`;
+      // the topic's quadrant in the growth-share ("cash cow") matrix, as on the Academia page
+      const role = { "Hot and contested": "Star", "Blooming": "Question mark", "Crowded, decelerating": "Cash cow" }[t.quadrant] || "Dog";
+      sp.textContent = `${role} · AI papers ${(+t.ai_start).toLocaleString()} → ${(+t.ai_end).toLocaleString()}, ${(+t.ai_excess).toFixed(1)}× the pace of AI in medicine`;
       li.append(b, sp); return li;
     }));
     $("#l-all-topics").textContent = "See the full ranking";
   }
   if (backtest.length) {
     const ok = backtest.filter(r => r.shape_ok === "True").length;
-    $("#l-backtest").textContent = `${ok} of ${backtest.length} right so far, and the misses are published too`;
+    $("#l-backtest").textContent = `${ok} of ${backtest.length} right, misses published`;
   }
   $("#l-stamp").textContent = `Data exported ${meta.exported}, counting papers through ${meta.last_full_year}.`;
 }

@@ -46,6 +46,9 @@ body.landing { padding: 0; background: var(--l-fallback); }
 .l-steps li { counter-increment: step; font-size: 1.15rem; line-height: 1.5; padding: 1rem 1.2rem; border-radius: 14px; background: var(--l-glass); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
 .l-steps b { font-family: var(--head); font-weight: 400; font-size: 1.3rem; margin-right: .3rem; }
 
+.l-still { display: block; margin-top: 1.6rem; border-radius: 18px; overflow: hidden; background: #fff; box-shadow: 0 1px 24px rgba(0,0,0,.06); }
+.l-still img { display: block; width: 100%; height: auto; transition: transform .6s; }
+.l-still:hover img { transform: scale(1.015); }
 .l-slot { margin-top: 1.6rem; aspect-ratio: 16 / 9; width: 100%; border-radius: 18px; border: 1.5px dashed color-mix(in srgb, var(--l-text) 35%, transparent); background: var(--l-glass); display: grid; place-items: center; color: var(--l-muted); font-style: italic; }
 
 /* Reveal on scroll only when motion is allowed and the libraries loaded (landing.js adds .motion). */

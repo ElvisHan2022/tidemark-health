@@ -102,3 +102,23 @@ CRITIQUE-round-3.md: no P0/P1 on the pages a visitor sees. Its one P1 (F1: style
 collapsed because `.sw` is also site.css's legend dot) is fixed by renaming the class; the tile
 no longer overflows sideways. T1's first pill now reads "Show the full ranking of 1,065 topics".
 The loop stops here (three rounds). Open items for Gate 2 are in the PR description.
+
+## Minimalist pass (2026-12-17)
+Elvis: text dominated; make it very clean, top-down, short headers, lead with the hottest
+fields explained against a cash-cow matrix, show only the first few topics, watchlist in 3D only.
+- Academia order: tide (one-line headline + chart), Hottest topics, Watchlist, Field (hidden until
+  a pick), Shapes, Is a word being absorbed. Section rules replaced by whitespace; one serif line
+  per section; sources stay in captions; detail moved behind disclosures or to Methodology.
+- Hottest topics: the 1,065-topic matrix is visible again (it was inside "full ranking"), quadrants
+  named as the growth-share matrix (stars, question marks, cash cows, dogs) with a one-line key;
+  top five only, each with its role and one number; a "hottest subfields" line counts subfields
+  among the top 20. Region names, thresholds and data are unchanged: this is a reading aid, noted
+  in Methodology > The map > Cash-cow matrix, including why "dog" can mean a gap worth filling.
+- Watchlist: 3D only, toggle removed; the 2D map remains only as the no-WebGL / load-failure
+  fallback. The 26-field table moved into a disclosure under the map.
+- Explore: one question as the header; tips, limits and key behind two disclosures.
+- Landing: the journey placeholder replaced by a still render of journey.html
+  (`assets/journey-still.jpg`, 133 KB) linking to the live 3D view; copy cut to one line per
+  section; topics show their matrix role. Nav gains Patient journey; "Media, soon" dropped.
+- journey.html: shorter title and subtitle, legend and sources behind "Key" and "Sources and
+  notes" toggles, district buttons moved under the title so they no longer cover labels.
