@@ -6,17 +6,22 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600&family=Caladea&display=swap">
 <style>
 html,body{margin:0;height:100%;background:#fff;overflow:hidden;font-family:"Source Sans 3","Inter",sans-serif;font-weight:300;color:#1b1d1f}
-#title{position:absolute;left:52px;top:38px;max-width:720px;z-index:2}
+#title{position:absolute;left:52px;top:38px;max-width:620px;z-index:2}
 #title h1{font-family:Cambria,Caladea,Georgia,serif;font-weight:400;font-size:42px;line-height:1.08;margin:0 0 10px}
 #title p{margin:0;font-size:16.5px;color:#5f646a;line-height:1.5}
 #title b{font-weight:600;color:#1b1d1f}
-#leg{position:absolute;right:52px;top:40px;z-index:2;display:flex;gap:26px;font-size:13px;color:#5f646a}
+#leg{position:absolute;right:52px;top:40px;z-index:3;font-size:13px;color:#5f646a;background:rgba(255,255,255,.92);padding:4px 8px;border-radius:4px}
+#leg .cols{display:flex;gap:26px;margin-top:8px}
+summary{cursor:pointer;font-style:italic;color:#5f646a;list-style-position:inside}
+summary:hover{color:#1b1d1f}
 #leg h4{font-family:Cambria,Caladea,Georgia,serif;font-weight:400;font-size:15px;color:#1b1d1f;margin:0 0 6px}
 #leg .row{display:flex;align-items:center;gap:7px;line-height:1.85}
 #leg i{display:inline-block;width:12px;height:12px;border-radius:2px}
 #leg .bar{display:inline-block;width:70px;height:9px;background:#d3d6d9;position:relative;border-radius:2px}
 #leg .bar:after{content:"";position:absolute;left:0;top:0;bottom:0;width:22%;background:#139085;border-radius:2px}
-#src{position:absolute;left:52px;bottom:18px;font-size:12px;color:#8a8f94;z-index:2;max-width:1500px;line-height:1.45}
+#src{position:absolute;left:52px;bottom:18px;font-size:12px;color:#8a8f94;z-index:4;max-width:760px;line-height:1.45;background:rgba(255,255,255,.95);padding:4px 8px;border-radius:4px}
+#src[open]{box-shadow:0 2px 14px rgba(0,0,0,.08)}
+#src summary{font-size:13px}
 .lab{font-size:13px;color:#1b1d1f;white-space:nowrap;line-height:1.2;text-align:center}
 .lab span{color:#7a7f84}
 .dist{font-family:Cambria,Caladea,Georgia,serif;font-size:17px;color:#1b1d1f;white-space:nowrap;text-align:center;line-height:1.2;background:rgba(255,255,255,.9);padding:4px 8px;border-radius:3px}
@@ -29,7 +34,7 @@ html,body{margin:0;height:100%;background:#fff;overflow:hidden;font-family:"Sour
 .big em{font-style:normal;color:#0f7c73}
 .pile{font-size:12px;color:#5f646a;white-space:nowrap;text-align:center;line-height:1.2}
 .pile b{font-weight:600;color:#1b1d1f}
-#nav{position:absolute;left:52px;bottom:92px;z-index:3;display:flex;gap:6px;flex-wrap:wrap}
+#nav{position:absolute;left:52px;top:196px;z-index:3;display:flex;gap:6px;flex-wrap:wrap}
 #nav button{font:13px "Source Sans 3","Inter",sans-serif;border:1px solid #d3d6d9;background:#fff;color:#3c4146;padding:5px 10px;border-radius:14px;cursor:pointer}
 #nav button.on{background:#1b1d1f;color:#fff;border-color:#1b1d1f}
 .dist sup{font-size:9px;color:#8a8f94}
@@ -45,7 +50,8 @@ html,body{margin:0;height:100%;background:#fff;overflow:hidden;font-family:"Sour
  #title{padding:10px 18px 0}
  #title h1{font-size:26px}
  #title p{font-size:15px}
- #leg{flex-wrap:wrap;gap:6px 22px;padding:14px 18px 0}
+ #leg{padding:14px 18px 0;background:none}
+ #leg .cols{flex-wrap:wrap;gap:6px 22px}
  #stage{position:relative;inset:auto;height:58vh;margin-top:8px}
  .dist{font-size:13px;padding:2px 4px}
  .dist .b{width:64px;margin:3px auto 2px}
@@ -61,19 +67,19 @@ html,body{margin:0;height:100%;background:#fff;overflow:hidden;font-family:"Sour
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
 </head><body>
 <a id="back" href="./">&larr; Tidemark · draft view, numbers interim</a>
-<div id="title"><h1>AI is 4% of medical research, and most of it never says where in care it would be used</h1>
-<p>AI papers rose from <b>1.1%</b> of medical papers in 2020 to <b>4.0%</b> in 2025. In 2025 they grew <b>47%</b> year on year, against <b>13%</b> for all of medicine. Below, a patient's path through care: each district shows how much of its research uses AI and its biggest AI topic. Double-click a district, the lab or the paper mound to look closer.</p></div>
-<div id="leg">
+<div id="title"><h1>Most AI in medicine never says where in care it would be used</h1>
+<p>AI is <b>4.0%</b> of medical papers in 2025, up from <b>1.1%</b> in 2020. Double-click a district to look closer.</p></div>
+<details id="leg"><summary>Key</summary><div class="cols">
  <div><h4>Layer 1 · How much is AI</h4>
   <div class="row"><span class="bar"></span>all papers in a setting (grey)</div>
   <div class="row"><i style="background:#139085"></i>the part that uses AI (teal)</div></div>
  <div><h4>Layer 2 · AI papers per topic</h4>
   <div class="row"><i style="background:#c9d4e6"></i>1–24</div><div class="row"><i style="background:#8ea6cc"></i>25–49</div>
   <div class="row"><i style="background:#4d6ea8"></i>50–99</div><div class="row"><i style="background:#1f3a68"></i>100 or more</div></div>
-</div>
+</div></details>
 <div id="stage"></div>
 <div id="nav"></div>
-<div id="src"><sup>1</sup> Change in AI papers from 2024 to 2025. Over the same year all papers in each setting grew 2% to 11%, and all of medicine 13%. <sup>2</sup> All AI papers in PubMed, the same source as the districts, grew 36% (MeSH "Artificial Intelligence": 38,085 in 2024, 51,979 in 2025); in OpenAlex, AI in medicine grew 47%. <b>One count per source, never added together.</b> Headline share and growth: OpenAlex via Tidemark (articles and reviews, life and health sciences), the source for every public paper count. Districts, topics, piles and drug papers: for now PubMed 2025 vs 2024 (MeSH "Artificial Intelligence" with setting and topic tags), shown as a labelled sample until the same cuts are rerun in OpenAlex with PubMed used only to label papers by PMID. Trials: ClinicalTrials.gov interventional studies by start year, a separate unit never added to paper counts. Setting tags are sparse, so district counts are floors.</div>
+<details id="src"><summary>Sources and notes</summary><sup>1</sup> Change in AI papers from 2024 to 2025. Over the same year all papers in each setting grew 2% to 11%, and all of medicine 13%. <sup>2</sup> All AI papers in PubMed, the same source as the districts, grew 36% (MeSH "Artificial Intelligence": 38,085 in 2024, 51,979 in 2025); in OpenAlex, AI in medicine grew 47%. <b>One count per source, never added together.</b> Headline share and growth: OpenAlex via Tidemark (articles and reviews, life and health sciences), the source for every public paper count. Districts, topics, piles and drug papers: for now PubMed 2025 vs 2024 (MeSH "Artificial Intelligence" with setting and topic tags), shown as a labelled sample until the same cuts are rerun in OpenAlex with PubMed used only to label papers by PMID. Trials: ClinicalTrials.gov interventional studies by start year, a separate unit never added to paper counts. Setting tags are sparse, so district counts are floors.</details>
 <script type="module">
 import * as THREE from 'three';
 import {CSS2DRenderer,CSS2DObject} from 'three/addons/renderers/CSS2DRenderer.js';

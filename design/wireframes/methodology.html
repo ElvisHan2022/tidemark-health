@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wireframe: Methodology</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,sans-serif;color:#222;background:#fff}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;margin:.2rem 0 .5rem}
+h1{font-size:1.6rem}h2{font-size:1.5rem}
+.top{border-bottom:1px solid #ccc;padding:.8rem 2rem}.top a{font-size:.9rem;text-decoration:underline}
+.tabs{display:flex;gap:1.4rem;margin-top:.6rem;flex-wrap:wrap}.tabs .on{border-bottom:3px solid #222;font-weight:600}.tabs .soon{color:#999}
+.wrap{display:grid;grid-template-columns:12rem minmax(0,46rem) 15rem;gap:2rem;max-width:80rem;margin:0 auto;padding:1.5rem 2rem}
+.toc{font-size:.85rem;position:sticky;top:1rem;align-self:start}.toc li{list-style:none;margin:.25rem 0}.toc ul{padding:0}
+section{border-bottom:1px solid #ddd;padding:1.4rem 0}
+.plainer{font-size:1.05rem;background:#f2f2f2;border-left:4px solid #888;padding:.6rem .9rem}
+.id{font:12px monospace;color:#666}
+.box{background:#ddd;border:1px solid #aaa;display:flex;align-items:center;justify-content:center;color:#555;font-size:.85rem;text-align:center}
+.more{display:inline-block;border:1.5px solid #222;border-radius:2rem;padding:.3rem 1rem;font-size:.9rem;margin:.6rem 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
+.m{color:#777;font-size:.85rem}.moved{border:2px solid #222;padding:.2rem .9rem .8rem;margin-top:.6rem}
+table{border-collapse:collapse;width:100%;font-size:.88rem}td,th{border-bottom:1px solid #ddd;padding:.3rem .4rem;text-align:left}
+details{border:1px solid #bbb;padding:.4rem .7rem;margin:.6rem 0}
+.note{font:12px/1.4 system-ui,sans-serif;color:#555;border:1px dashed #888;padding:.3rem .5rem;margin:0 0 .6rem}
+@media(max-width:900px){.wrap{grid-template-columns:1fr;padding:1rem}.toc{position:static}.toc ul{columns:2}.top{padding:.7rem 1rem}.grid{grid-template-columns:1fr 1fr}}
+</style></head><body>
+<header class="top"><a>← Tidemark home</a><h1>Tidemark</h1>
+<nav class="tabs"><span>Academia</span><span>Explore a term</span><span class="on">Methodology</span><span class="soon">Media · soon</span><span class="soon">Hiring · soon</span></nav></header>
+<div class="wrap">
+<nav class="toc" aria-label="On this page"><ul>
+<li>#in-short</li><li>#who-chooses</li><li>#term-log</li><li>#counted</li><li>#baselines</li><li>#map-method</li><li>#shape-rules</li><li>#backtest</li><li>#weaknesses</li><li>#change-log</li><li>#files</li></ul></nav>
+<main>
+<section id="in-short"><span class="id">#in-short</span><h2>In short</h2>
+<p class="plainer">How every number here is made: what is counted, what it is compared with, and how the rules were tested before the results were known, misses included.</p>
+<p>Count papers per year in OpenAlex. Compare each count with medicine as a whole. Check the rules against years they had not seen.</p></section>
+
+<section id="who-chooses"><span class="id">#who-chooses</span><h2>Who chooses what is counted</h2>
+<p>Hand-chosen watchlist (26 fields) vs topics picked by the data (all 1,065). Every hand addition is logged with its reason.</p>
+<div class="moved"><p class="m"><b>MOVED HERE from Academia "Picked by the data"</b></p>
+<p><b>Two baselines.</b> "AI spreading fastest" compares each topic's AI papers with AI in medicine overall. "Growing fastest overall" compares all its papers with medicine as a whole.</p>
+<p>Window 2021 → 2025 · minimum {min_papers} papers · {picks} picks per list. Regions of the topic map: {n} hot and contested · {n} … (counts per region).</p></div></section>
+
+<section id="term-log"><span class="id">#term-log</span><h2>Term log</h2>
+<table><tr><th>Date</th><th>Term</th><th>Reason</th></tr><tr><td>2026-11-02</td><td>term</td><td>reason</td></tr><tr><td>…</td><td colspan="2">latest 12 entries</td></tr></table>
+<span class="more">Show all 105 entries</span></section>
+
+<section id="counted"><span class="id">#counted (new)</span><h2>What is counted</h2><p>AI terms list from meta.counts.ai_terms, in plain words. One short paragraph.</p></section>
+<section id="baselines"><span class="id">#baselines (new)</span><h2>Baselines</h2><p>Medicine grew 1.2× from 2021 to 2025; that is the yardstick. Formula in one sentence plus a worked example.</p></section>
+<section id="map-method"><span class="id">#map-method (new)</span><h2>The map</h2><p>Momentum, crowding and whitespace, each in one sentence. Weights from meta.map.</p></section>
+<section id="shape-rules"><span class="id">#shape-rules</span><h2>Shapes</h2><p>Taking off / levelling out / fading: the rule for each, from meta.shapes.</p></section>
+
+<section id="backtest"><span class="id">#backtest</span><h2>Backtest</h2>
+<p id="bt-score"><b>20 of 38 right so far.</b> Predictions were written down before counting, then scored against later years. The misses are listed first.</p>
+<p class="m">Misses: term A (said taking off, was levelling out) · term B · term C …</p>
+<div class="grid"><div class="box" style="height:6rem">term 1</div><div class="box" style="height:6rem">term 2</div><div class="box" style="height:6rem">term 3</div><div class="box" style="height:6rem">term 4</div><div class="box" style="height:6rem">term 5</div><div class="box" style="height:6rem">term 6</div></div>
+<span class="more">Show all 38 terms</span>
+<details><summary>All 38 terms as a table</summary></details></section>
+
+<section id="weaknesses"><span class="id">#weaknesses (new)</span><h2>Known weaknesses</h2><p>Indexing lag in the latest year · term overlap · OpenAlex topic labels are machine-made · …</p></section>
+<section id="change-log"><span class="id">#change-log</span><h2>Change log</h2><p>2026-11-20 · what changed · dated reason</p></section>
+<section id="files"><span class="id">#files</span><h2>Data</h2><p>growth.csv · topics.csv · fields.csv · backtest.csv · … each with its source commit · CC BY 4.0</p></section>
+</main>
+<aside>
+<div class="note">Anchors are stable: old links /#backtest, /#who-chooses, /#term-log redirect from the landing to atlas.html with the same hash.</div>
+<div class="note">Plain summary only at the top of the tab; sections below stay as method text.</div>
+<div class="note">Boxed block: the method that used to sit in Academia's "Picked by the data" (audit P1-5). Academia keeps only "How this works" → #who-chooses.</div>
+<div class="note">Term log: old "show all 105" button becomes the .more pill, aria-expanded + aria-controls; open label "Show the latest 12".</div>
+<div class="note">Backtest (new disclosure): top 6 charts, then "Show all 38 terms" / "Show the top six". Landing "See the misses" lands on #backtest.</div>
+<div class="note">Mobile: table of contents folds to two columns above the text.</div>
+</aside></div>
+</body></html>

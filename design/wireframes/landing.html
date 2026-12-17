@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wireframe: landing</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.55 system-ui,sans-serif;color:#222;background:#fff}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;margin:.2rem 0 .8rem}
+h1{font-size:3.2rem;line-height:1.1}h2{font-size:2.2rem;line-height:1.15}
+.nav{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:.8rem 2rem;background:#fff;border-bottom:1px solid #ccc}
+.nav b{font-family:Georgia,serif;font-weight:400;font-size:1.2rem}.nav span{margin-left:1.2rem;font-size:.9rem}
+.band{min-height:100vh;display:flex;align-items:center;position:relative;border-bottom:2px dashed #bbb;padding:4rem 2rem}
+.band:nth-child(even){background:#f4f4f4}
+.in{max-width:46rem;margin:0 auto;width:100%}.wide{max-width:72rem}
+.pal{position:absolute;top:1rem;left:2rem;font:12px monospace;color:#666;border:1px solid #999;padding:.1rem .4rem;background:#fff}
+.kick{text-transform:uppercase;letter-spacing:.08em;font-size:.8rem;color:#666}
+.btn{display:inline-block;border:2px solid #222;padding:.6rem 1.2rem;border-radius:2rem;margin:.4rem .6rem .4rem 0;font-weight:600}
+.lnk{text-decoration:underline;margin-right:1rem}
+.src{font-size:.8rem;color:#777}
+.box{background:#ddd;border:1px solid #aaa;display:flex;align-items:center;justify-content:center;color:#555;font-size:.9rem;text-align:center}
+.note{font:12px/1.4 system-ui,sans-serif;color:#555;background:#fff;border:1px dashed #888;padding:.3rem .5rem;margin:.6rem 0;max-width:22rem}
+.side{position:absolute;right:2rem;top:4rem;width:16rem}
+.top3 li{margin:.8rem 0;padding:.6rem 0;border-top:1px solid #ccc;list-style:none}.top3{padding:0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}.steps div{border-top:2px solid #222;padding-top:.6rem}
+.big{font-size:3rem}
+footer{padding:2rem;font-size:.85rem;color:#666;text-align:center}
+@media(max-width:700px){h1{font-size:2.2rem}h2{font-size:1.6rem}.big{font-size:2rem}.band{padding:3.5rem 1.1rem}
+.steps{grid-template-columns:1fr}.side{position:static;width:auto}.nav{padding:.6rem 1rem}.nav span:not(:last-child){display:none}.pal{left:1.1rem}}
+</style></head><body>
+<header class="nav"><b>Tidemark</b><div><span>Academia</span><span>Explore a term</span><span>Methodology</span><span>[theme]</span></div></header>
+<main>
+<section class="band" id="hero"><span class="pal">palette: hero</span>
+ <div class="in"><p class="kick">Beta · open data</p>
+ <h1>Where AI in healthcare research is moving.</h1>
+ <p>Tidemark counts medical research papers every year and asks one question of each count: is it growing faster than the tide of medicine around it?</p>
+ <a class="btn">Open the research map</a><a class="lnk">How it works</a>
+ <p class="src" aria-hidden="true">scroll ↓</p></div>
+ <div class="side"><div class="note">Full-height band. Animated gradient sits behind the whole page (fixed layer); colours and speed shift band by band as you scroll. Reduced motion: still gradient, cross-fade only.</div>
+ <div class="note">Primary CTA → atlas.html#academia · "How it works" → #how</div>
+ <div class="note">Head script: unknown hash or ?q= → atlas.html + query + hash (location.replace)</div></div>
+</section>
+<section class="band" id="how-fast"><span class="pal">palette: tide</span>
+ <div class="in"><p class="kick">The tide</p>
+ <h2 class="big">AI in medicine grew 3.2× from 2021 to 2025. Medicine grew 1.2×.</h2>
+ <p>That is 2.7 times as fast as the field around it: 95,085 AI papers in 2025, up from 29,931. Medicine's own growth is the baseline, the yardstick every number here is measured against.</p>
+ <p class="src">OpenAlex · growth.csv</p><a class="lnk">See it year by year</a></div>
+ <div class="side"><div class="note">Numbers from growth.csv ai_medicine row. No JS: fallback sentence "AI research in medicine is growing several times faster than medicine itself."</div><div class="note">→ atlas.html#tide</div></div>
+</section>
+<section class="band" id="spreading"><span class="pal">palette: topics</span>
+ <div class="in"><p class="kick">Picked by the data, not by us</p>
+ <h2>Where AI is spreading fastest</h2>
+ <p>All 1,065 health research topics are ranked the same way, by how fast their AI papers grew compared with AI in medicine overall. Nobody chose these three.</p>
+ <ol class="top3">
+  <li><b>1 · Topic name</b><br><span class="src">AI papers 1,583 → 12,699, 2.5 times the pace of AI in medicine</span></li>
+  <li><b>2 · Topic name</b><br><span class="src">AI papers 210 → 1,140, 2.1 times the pace of AI in medicine</span></li>
+  <li><b>3 · Topic name</b><br><span class="src">AI papers 95 → 470, 1.9 times the pace of AI in medicine</span></li>
+ </ol><a class="lnk">See the full ranking</a></div>
+ <div class="side"><div class="note">Top 3 only (topics.csv "#n by ai growth"). Landing never shows more.</div><div class="note">→ atlas.html#topics-all (opens list expanded). No JS: list hidden, link "See the ranking".</div><div class="note">Open Q2: our own subject is #2. Keep or annotate?</div></div>
+</section>
+<section class="band" id="journey"><span class="pal">palette: journey</span>
+ <div class="in wide"><p class="kick">Coming next</p>
+ <h2>Built in the lab, rarely at the bedside</h2>
+ <p>Most AI tools in medicine are built and tested, but few reach a patient's path through care. This view follows that path, stage by stage.</p>
+ <div class="box" id="journey-slot" style="height:22rem">#journey-slot<br>3D patient-journey visual (full width, l-wide)<br>owned by the visual thread</div></div>
+ <div class="side" style="top:auto;bottom:2rem"><div class="note">No CTA until the visual ships; then "Follow the path".</div></div>
+</section>
+<section class="band" id="how"><span class="pal">palette: how</span>
+ <div class="in wide"><p class="kick">How it works</p>
+ <h2>Three steps, all in the open</h2>
+ <div class="steps">
+  <div><b>Count.</b> Papers per year from OpenAlex, an open index of research, from 2010 on.</div>
+  <div><b>Compare.</b> Every count is set against the growth of medicine as a whole, so a field only stands out if it outgrows the tide.</div>
+  <div><b>Check.</b> Predictions were written down before counting, then scored: <b>20 of 38</b> right so far, and the misses are published too.</div>
+ </div>
+ <p><a class="btn">Read the method</a><a class="lnk">See the misses</a></p>
+ <div class="note">"Read the method" → atlas.html#methodology · "See the misses" → atlas.html#backtest · score from backtest.csv</div></div>
+</section>
+<section class="band" id="look"><span class="pal">palette: end</span>
+ <div class="in"><h2>Look for yourself.</h2>
+ <p>Explore the map, count your own term, or download every number under CC BY 4.0.</p>
+ <a class="btn">Open the research map</a><a class="lnk">Count your own term</a><a class="lnk">Code and data</a>
+ <p class="src">Data exported 2026-11-30, counting papers through 2025.</p>
+ <div class="note">"Count your own term" → atlas.html#explore · "Code and data" → GitHub. Data failed: "The numbers could not load here. The map and method are one click away."</div></div>
+</section>
+</main>
+<footer>Author credit · gradient after shadergradient (credit) · CC BY 4.0</footer>
+</body></html>
