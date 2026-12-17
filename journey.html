@@ -37,6 +37,26 @@ html,body{margin:0;height:100%;background:#fff;overflow:hidden;font-family:"Sour
 #lbl.drag .lab,#lbl.drag .dist,#lbl.drag .big,#lbl.drag .pile,#lbl .clash{opacity:0!important}
 #back{position:absolute;left:52px;top:12px;z-index:3;font-size:13px;color:#5f646a;text-decoration:none}
 #back:hover{color:#1b1d1f}
+#stage{position:absolute;inset:0}
+@media (max-width:700px){
+ html,body{height:auto;overflow:auto}
+ #back,#title,#leg,#nav,#src{position:static;margin:0;max-width:none}
+ #back{display:block;padding:12px 18px 0}
+ #title{padding:10px 18px 0}
+ #title h1{font-size:26px}
+ #title p{font-size:15px}
+ #leg{flex-wrap:wrap;gap:6px 22px;padding:14px 18px 0}
+ #stage{position:relative;inset:auto;height:58vh;margin-top:8px}
+ .dist{font-size:13px;padding:2px 4px}
+ .dist .b{width:64px;margin:3px auto 2px}
+ .dist small{font-size:11px}
+ .dist small+small{display:none}
+ .big{font-size:13px;white-space:normal;max-width:180px}
+ .big span{display:none}
+ .lab{font-size:11px}
+ #nav{padding:10px 18px 0}
+ #src{padding:12px 18px 24px}
+}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
 </head><body>
@@ -51,6 +71,7 @@ html,body{margin:0;height:100%;background:#fff;overflow:hidden;font-family:"Sour
   <div class="row"><i style="background:#c9d4e6"></i>1–24</div><div class="row"><i style="background:#8ea6cc"></i>25–49</div>
   <div class="row"><i style="background:#4d6ea8"></i>50–99</div><div class="row"><i style="background:#1f3a68"></i>100 or more</div></div>
 </div>
+<div id="stage"></div>
 <div id="nav"></div>
 <div id="src"><sup>1</sup> Change in AI papers from 2024 to 2025. Over the same year all papers in each setting grew 2% to 11%, and all of medicine 13%. <sup>2</sup> All AI papers in PubMed, the same source as the districts, grew 36% (MeSH "Artificial Intelligence": 38,085 in 2024, 51,979 in 2025); in OpenAlex, AI in medicine grew 47%. <b>One count per source, never added together.</b> Headline share and growth: OpenAlex via Tidemark (articles and reviews, life and health sciences), the source for every public paper count. Districts, topics, piles and drug papers: for now PubMed 2025 vs 2024 (MeSH "Artificial Intelligence" with setting and topic tags), shown as a labelled sample until the same cuts are rerun in OpenAlex with PubMed used only to label papers by PMID. Trials: ClinicalTrials.gov interventional studies by start year, a separate unit never added to paper counts. Setting tags are sparse, so district counts are floors.</div>
 <script type="module">
@@ -58,13 +79,15 @@ import * as THREE from 'three';
 import {CSS2DRenderer,CSS2DObject} from 'three/addons/renderers/CSS2DRenderer.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 const q=new URLSearchParams(location.search),view=+(q.get('view')||0);
-const W=innerWidth,H=innerHeight;
-const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setPixelRatio(devicePixelRatio);r.setSize(W,H);
-r.shadowMap.enabled=true;r.toneMapping=THREE.ACESFilmicToneMapping;document.body.appendChild(r.domElement);
-const lr=new CSS2DRenderer();lr.setSize(W,H);lr.domElement.id='lbl';Object.assign(lr.domElement.style,{position:'absolute',top:0,left:0,pointerEvents:'none'});document.body.appendChild(lr.domElement);
+const ST=document.getElementById('stage');let W=ST.clientWidth,H=ST.clientHeight;
+// one pixel-ratio cap for every scene on the site: 1 on phones, 1.5 elsewhere
+const MOBILE=matchMedia('(max-width:700px)').matches||matchMedia('(pointer:coarse)').matches;
+const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setPixelRatio(Math.min(devicePixelRatio,MOBILE?1:1.5));r.setSize(W,H);
+r.shadowMap.enabled=true;r.toneMapping=THREE.ACESFilmicToneMapping;ST.appendChild(r.domElement);
+const lr=new CSS2DRenderer();lr.setSize(W,H);lr.domElement.id='lbl';Object.assign(lr.domElement.style,{position:'absolute',top:0,left:0,pointerEvents:'none'});ST.appendChild(lr.domElement);
 const S=new THREE.Scene();S.background=new THREE.Color(0xffffff);S.fog=new THREE.Fog(0xffffff,120,240);
 S.add(new THREE.HemisphereLight(0xffffff,0xe4e7ea,2.1));
-const sun=new THREE.DirectionalLight(0xfff5e8,2.4);sun.position.set(-20,34,26);sun.castShadow=true;sun.shadow.mapSize.set(4096,4096);
+const sun=new THREE.DirectionalLight(0xfff5e8,2.4);sun.position.set(-20,34,26);sun.castShadow=true;sun.shadow.mapSize.set(MOBILE?2048:4096,MOBILE?2048:4096);
 Object.assign(sun.shadow.camera,{left:-50,right:50,top:40,bottom:-40,near:1,far:140});sun.shadow.bias=-0.0004;S.add(sun);
 const M=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.65,metalness:0,...o});
 const white=M(0xffffff),bldg=M(0xf2f3f4),roofM=M(0xe4e7ea),road=M(0x3a4148,{roughness:.9}),paper=M(0xd9d3ca),paperD=M(0xc8bfb2),teal=M(0x139085,{roughness:.55}),tree=M(0xa5bfac),trunk=M(0x8b7d6b),frame=M(0x9aa3ab,{metalness:.4,roughness:.4}),plate=M(0xf7f8f9),dark=M(0x2f3a42);
@@ -167,22 +190,23 @@ ctr.addEventListener('start',()=>{dragging=true;LB.classList.add('drag')});
 ctr.addEventListener('end',()=>{dragging=false;setTimeout(()=>{declutter();LB.classList.remove('drag')},250)});
 // hide any label that would sit on top of a more important one
 function declutter(){const placed=[];for(const sel of ['.dist','.big','.lab','.pile'])for(const el of LB.querySelectorAll(sel)){el.classList.remove('clash');if(el.style.display==='none')continue;
- const r=el.getBoundingClientRect();if(!r.width)continue;if(r.right<0||r.left>innerWidth||r.bottom<0||r.top>innerHeight)continue;
+ const r=el.getBoundingClientRect();if(!r.width)continue;const B=ST.getBoundingClientRect();if(r.right<B.left||r.left>B.right||r.bottom<B.top||r.top>B.bottom)continue;
  if(placed.some(p=>r.left<p.right+4&&r.right>p.left-4&&r.top<p.bottom+2&&r.bottom>p.top-2))el.classList.add('clash');else placed.push(r)}}
 function vis(k){DET.forEach((g,i)=>g.visible=k===i+1);TOP.forEach((g,i)=>g.visible=k!==i+1);NS.visible=k===7;DF.visible=k===6;DS.visible=k!==6;DL.forEach((o,i)=>o.visible=k===0||k===i+1);TOP.forEach((g,i)=>g.visible=k===0);BIG.visible=k===0||k===7;DS.visible=k===0;
  if(k===7){BIG.position.set(NX+3,9.5,LZ);BIG.center.set(.5,1)}else{BIG.position.set(NX-6,-.4,LZ+7.5);BIG.center.set(.5,0)}
  document.getElementById('title').style.display=k?'none':'';document.getElementById('src').style.display=k?'none':'';document.getElementById('leg').style.display=k?'none':'';
  document.querySelectorAll('#nav button').forEach((b,i)=>b.classList.toggle('on',i===k))}
-function go(k,anim=true){cur=k;vis(k);const c=cams[k],p0=cam.position.clone(),t0=ctr.target.clone(),f0=cam.fov,p1=new THREE.Vector3(...c.p),t1=new THREE.Vector3(...c.t);
+function go(k,anim=true){cur=k;vis(k);const c=cams[k],p0=cam.position.clone(),t0=ctr.target.clone(),f0=cam.fov,t1=new THREE.Vector3(...c.t),p1=new THREE.Vector3(...c.p).sub(t1).multiplyScalar(Math.max(1,1.6/(W/H))).add(t1);
  if(!anim){cam.position.copy(p1);ctr.target.copy(t1);cam.fov=c.f;cam.updateProjectionMatrix();ctr.update();return}
  const t=performance.now();(function step(){const u=Math.min(1,(performance.now()-t)/900),e=u<.5?2*u*u:1-(-2*u+2)**2/2;cam.position.lerpVectors(p0,p1,e);ctr.target.lerpVectors(t0,t1,e);cam.fov=f0+(c.f-f0)*e;cam.updateProjectionMatrix();if(u<1)requestAnimationFrame(step);else setTimeout(declutter,50)})()}
 const nav=document.getElementById('nav');NAMES.forEach((n,i)=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>go(i);nav.appendChild(b)});
 // click a district plate, the lab or the paper mound to zoom in
 const ray=new THREE.Raycaster(),mp=new THREE.Vector2();
-lr.domElement.addEventListener('dblclick',ev=>{mp.set(ev.clientX/W*2-1,-ev.clientY/H*2+1);ray.setFromCamera(mp,cam);const h=ray.intersectObjects(S.children,true).find(i=>i.object.userData.view);if(h)go(h.object.userData.view)});
+lr.domElement.addEventListener('dblclick',ev=>{const B=ST.getBoundingClientRect();mp.set((ev.clientX-B.left)/W*2-1,-(ev.clientY-B.top)/H*2+1);ray.setFromCamera(mp,cam);const h=ray.intersectObjects(S.children,true).find(i=>i.object.userData.view);if(h)go(h.object.userData.view)});
 S.traverse(o=>{if(o.isInstancedMesh)o.userData.view=7});
 const still=q.has('view');if(still)nav.style.display='none';
 go(view,false);
+addEventListener('resize',()=>{W=ST.clientWidth;H=ST.clientHeight;r.setSize(W,H);lr.setSize(W,H);cam.aspect=W/H;go(cur,false)});
 if(still){r.render(S,cam);lr.render(S,cam);declutter();window.done=true}
 else {let f=0;(function loop(){ctr.update();r.render(S,cam);lr.render(S,cam);if(!dragging&&++f%15===0)declutter();requestAnimationFrame(loop)})()}
 </script></body></html>
