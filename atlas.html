@@ -41,6 +41,7 @@
       <a href="#academia" data-tab="academia">Academia</a>
       <a href="#explore" data-tab="explore">Explore a term</a>
       <a href="#methodology" data-tab="methodology">Methodology</a>
+      <a href="constellation.html">Constellation</a>
       <a href="journey.html">Patient journey</a>
     </nav>
   </div>
@@ -222,6 +223,17 @@
       <p>PubMed is used only to describe papers, never to count them: an OpenAlex record carries the paper's PubMed ID where it has one, and PubMed then says what kind of paper it is (a randomised trial, a review, a case report) and which care setting and topic it is tagged with.</p>
       <p>Trial registrations from <a href="https://clinicaltrials.gov">ClinicalTrials.gov</a> are a different thing from papers, so they form their own series and are never added to paper counts.</p>
       <p>Not everything follows the rule yet. The 26 fields on the map are still counted with PubMed searches, and are being moved to OpenAlex; the change will be logged below with its date when it lands.</p>
+    </div>
+  </div>
+
+  <div class="sec" id="constellation-method">
+    <h2>The constellation</h2>
+    <div>
+      <p>The <a href="constellation.html">constellation</a> shows which ideas are studied together. OpenAlex gives each paper about nine keywords. When two keywords sit on the same paper, that is one vote for a link between them.</p>
+      <p><b>Which keywords.</b> The <span class="sky-terms">140</span> on the most AI papers in the last full year, plus the <span class="sky-risers">20</span> fastest growers. Nobody picks one by hand. Different spellings are merged, and words that say nothing about the subject ("accuracy", "risk factors", and the AI search terms themselves) are left out. That cleaning is done by hand, so every choice and its reason is in <a href="data/keyword_words.json">keyword_words.json</a>.</p>
+      <p><b>Which links.</b> Big keywords meet often by luck, so each pair is compared with chance: how many shared papers would there be if the two had nothing to do with each other? A link needs at least <span class="sky-min">20</span> shared papers and <span class="sky-lift">1.5</span> times the chance number. Each keyword then keeps its <span class="sky-each">5</span> strongest links, so some real but weaker links are not drawn.</p>
+      <p><b>Groups</b> are found by an algorithm (Louvain) that looks for keywords more linked to each other than to the rest. Only the group names are written by hand. <b>Gold</b> means a keyword grew at least <span class="sky-rising">2</span> times as fast as AI in medicine, or had fewer than <span class="sky-floor">20</span> papers at the start.</p>
+      <p><b>What it can get wrong.</b> A link means "often in the same paper", never "causes" or "works". OpenAlex assigns the keywords by machine, and gives recent papers slightly more of them, which lifts recent growth a little. Position on the screen only separates the groups; distance is not a measurement. The papers come from OpenAlex's quarterly snapshot, matched on the words in their title and abstract, so the totals differ slightly from the yearly counts elsewhere on this site.</p>
     </div>
   </div>
 

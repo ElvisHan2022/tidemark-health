@@ -1,0 +1,161 @@
+id,label,group,group_label,papers,papers_start,growth,excess,rising,why,by_year
+convolutional-neural-networks,Convolutional neural networks,1,Medical imaging,7317,3765,1.94,0.63,,#1 by papers,24 103 306 743 1543 2563 3765 4410 4895 5904 7317
+clinical-decision-support,Clinical decision support,3,Digital care,6634,1223,5.42,1.75,,#2 by papers,117 182 231 394 685 927 1223 1483 2257 3633 6634
+random-forest,Random forest,2,"Heart, metabolism and risk",6007,2033,2.95,0.95,,#3 by papers,147 219 283 499 811 1397 2033 2594 3221 4456 6007
+explainable-ai,Explainable AI,3,Digital care,5580,635,8.79,2.83,yes,#4 by papers,9 16 24 68 140 359 635 985 1468 2501 5580
+large-language-models,Large language models,6,Language models,5188,3,,,new,#5 by papers,0 0 0 0 0 0 3 10 1163 2877 5188
+gradient-boosting,Gradient boosting,2,"Heart, metabolism and risk",4942,976,5.06,1.63,,#6 by papers,20 22 25 121 258 498 976 1476 1915 2965 4942
+precision-medicine,Precision medicine,5,Ethics and adoption,4531,555,8.16,2.63,yes,#7 by papers,26 59 98 179 310 416 555 698 1256 2716 4531
+biomarkers,Biomarkers,4,"Genes, drugs and cancer",3510,572,6.14,1.98,,#8 by papers,42 80 73 134 242 403 572 922 1243 1943 3510
+chatgpt,ChatGPT,6,Language models,3376,1,,,new,#9 by papers,0 0 0 0 0 0 1 7 1253 2437 3376
+shap,SHAP,2,"Heart, metabolism and risk",3314,138,24.01,7.74,yes,#10 by papers,0 0 0 0 2 28 138 325 587 1164 3314
+computer-aided-diagnosis,Computer-aided diagnosis,1,Medical imaging,3067,1497,2.05,0.66,,#11 by papers,109 124 194 361 643 1046 1497 1782 2026 2403 3067
+support-vector-machine,Support vector machine,2,"Heart, metabolism and risk",3023,1566,1.93,0.62,,#12 by papers,266 347 348 532 835 1160 1566 1794 2061 2508 3023
+data-privacy,Data privacy,5,Ethics and adoption,2896,156,18.56,5.99,yes,#13 by papers,1 15 13 34 80 111 156 220 595 1688 2896
+ai-ethics,AI ethics,5,Ethics and adoption,2625,198,13.26,4.27,yes,#14 by papers,2 5 11 33 101 149 198 221 682 1570 2625
+magnetic-resonance-imaging,MRI,1,Medical imaging,2625,961,2.73,0.88,,#15 by papers,58 75 94 209 394 622 961 1164 1505 2055 2625
+diabetes,Diabetes,2,"Heart, metabolism and risk",2595,718,3.61,1.17,,#16 by papers,59 76 103 200 343 551 718 908 1220 1716 2595
+heart-disease,Heart disease,2,"Heart, metabolism and risk",2577,829,3.11,1.0,,#17 by papers,59 90 111 180 353 600 829 1066 1390 1957 2577
+alzheimer-s-disease,Alzheimer's disease,7,Brain and mind,2551,789,3.23,1.04,,#18 by papers,87 162 149 261 406 534 789 1031 1313 1747 2551
+medical-imaging,Medical imaging,1,Medical imaging,2548,1083,2.35,0.76,,#19 by papers,39 71 90 218 401 708 1083 1230 1480 2132 2548
+gene-expression,Gene expression,4,"Genes, drugs and cancer",2347,401,5.85,1.89,,#20 by papers,78 73 84 113 206 348 401 715 1023 1499 2347
+algorithmic-bias,Algorithmic bias,5,Ethics and adoption,2292,127,18.05,5.82,yes,#21 by papers,0 5 7 18 63 82 127 218 447 1106 2292
+radiomics,Radiomics,1,Medical imaging,2285,723,3.16,1.02,,#22 by papers,11 14 32 110 278 428 723 893 1158 1467 2285
+tumor-microenvironment,Tumor microenvironment,4,"Genes, drugs and cancer",2266,160,14.16,4.57,yes,#23 by papers,4 3 8 24 36 82 160 420 761 1218 2266
+transformer-models,Transformer models,4,"Genes, drugs and cancer",2205,211,10.45,3.37,yes,#24 by papers,0 0 4 16 53 101 211 460 750 1226 2205
+ai-adoption,AI adoption,5,Ethics and adoption,2131,309,6.9,2.22,yes,#25 by papers,4 9 13 74 143 240 309 387 656 1159 2131
+medical-education,Medical education,6,Language models,1872,152,12.32,3.97,yes,#26 by papers,13 27 25 63 85 131 152 188 621 1167 1872
+brain-tumor,Brain tumor,1,Medical imaging,1798,644,2.79,0.9,,#27 by papers,66 74 75 159 292 468 644 838 1116 1396 1798
+ai-governance,AI governance,5,Ethics and adoption,1736,134,12.96,4.18,yes,#28 by papers,2 5 10 25 53 89 134 177 334 849 1736
+electronic-health-records,Electronic health records,3,Digital care,1736,421,4.12,1.33,,#29 by papers,28 41 78 130 270 346 421 507 710 1105 1736
+medical-image-segmentation,Medical image segmentation,1,Medical imaging,1694,802,2.11,0.68,,#30 by papers,39 42 62 137 313 495 802 1053 1120 1372 1694
+multimodal-ai,Multimodal AI,3,Digital care,1588,125,12.7,4.1,yes,#31 by papers,5 10 10 26 39 66 125 192 278 628 1588
+low-resource-settings,Low-resource settings,3,Digital care,1516,152,9.97,3.22,yes,#32 by papers,2 5 10 34 56 106 152 165 248 474 1516
+recurrent-neural-networks,Recurrent neural networks,7,Brain and mind,1482,597,2.48,0.8,,#33 by papers,34 45 78 166 333 460 597 752 835 1109 1482
+eeg,EEG,7,Brain and mind,1437,675,2.13,0.69,,#34 by papers,116 144 147 245 367 507 675 761 927 1123 1437
+wearable-devices,Wearable devices,3,Digital care,1437,271,5.3,1.71,,#35 by papers,13 29 37 71 107 177 271 343 444 765 1437
+telemedicine,Telemedicine,3,Digital care,1381,319,4.33,1.4,,#36 by papers,13 19 19 46 93 239 319 312 496 862 1381
+generative-ai,Generative AI,6,Language models,1345,5,,,new,#37 by papers,0 0 0 0 2 1 5 7 265 692 1345
+multi-omics,Multi-omics,4,"Genes, drugs and cancer",1345,179,7.51,2.42,yes,#38 by papers,3 6 13 35 74 117 179 249 280 559 1345
+breast-cancer,Breast cancer,1,Medical imaging,1317,396,3.33,1.07,,#39 by papers,48 87 70 138 278 350 396 530 739 903 1317
+patient-education,Patient education,6,Language models,1292,46,28.09,9.06,yes,#40 by papers,1 5 6 12 24 44 46 62 284 781 1292
+neuroimaging,Neuroimaging,7,Brain and mind,1256,512,2.45,0.79,,#41 by papers,125 176 157 226 345 402 512 609 659 900 1256
+older-adults,Older adults,2,"Heart, metabolism and risk",1247,248,5.03,1.62,,#42 by papers,50 41 54 75 120 218 248 418 508 677 1247
+skin-cancer,Skin cancer,1,Medical imaging,1244,388,3.21,1.03,,#43 by papers,13 25 41 103 185 301 388 507 651 967 1244
+covid-19,COVID-19,1,Medical imaging,1238,2306,0.54,0.17,,#44 by papers,1 1 2 2 2 1056 2306 2277 1877 1490 1238
+lung-cancer,Lung cancer,1,Medical imaging,1216,343,3.55,1.14,,#45 by papers,31 29 45 73 169 230 343 475 594 805 1216
+survival-prediction,Survival prediction,4,"Genes, drugs and cancer",1207,366,3.3,1.06,,#46 by papers,20 32 50 86 158 249 366 577 699 946 1207
+immunotherapy,Immunotherapy,4,"Genes, drugs and cancer",1192,168,7.1,2.29,yes,#47 by papers,2 4 10 33 62 92 168 287 415 690 1192
+ai-chatbots,AI chatbots,6,Language models,1144,78,14.67,4.73,yes,#48 by papers,1 2 5 14 29 51 78 86 429 757 1144
+electrocardiogram,ECG,2,"Heart, metabolism and risk",1134,516,2.2,0.71,,#49 by papers,74 63 66 136 221 370 516 592 699 877 1134
+natural-language-processing,Natural language processing,6,Language models,1119,208,5.38,1.73,,#50 by papers,23 25 31 64 121 140 208 241 439 711 1119
+parkinson-s-disease,Parkinson's disease,7,Brain and mind,1080,306,3.53,1.14,,#51 by papers,56 57 70 117 194 251 306 409 521 729 1080
+computed-tomography,CT,1,Medical imaging,1020,469,2.17,0.7,,#52 by papers,11 12 18 47 106 248 469 505 649 747 1020
+diabetic-retinopathy,Diabetic retinopathy,1,Medical imaging,1018,407,2.5,0.81,,#53 by papers,28 35 52 106 239 357 407 473 586 809 1018
+chest-radiography,Chest X-ray,1,Medical imaging,996,973,1.02,0.33,,#54 by papers,2 5 7 42 95 457 973 1003 966 926 996
+mobile-health,Mobile health,3,Digital care,976,285,3.42,1.1,,#55 by papers,18 28 38 73 103 178 285 289 392 596 976
+stroke,Stroke,2,"Heart, metabolism and risk",970,296,3.28,1.06,,#56 by papers,20 34 54 56 125 201 296 379 533 675 970
+health-equity,Health equity,3,Digital care,966,92,10.5,3.39,yes,#57 by papers,0 2 8 7 29 51 92 150 287 500 966
+mortality-prediction,Mortality prediction,2,"Heart, metabolism and risk",945,365,2.59,0.83,,#58 by papers,16 23 37 63 113 223 365 484 528 715 945
+retinal-imaging,Retinal imaging,1,Medical imaging,941,405,2.32,0.75,,#59 by papers,33 30 69 123 235 339 405 476 591 706 941
+kidney-disease,Kidney disease,2,"Heart, metabolism and risk",919,220,4.18,1.35,,#60 by papers,7 10 15 47 99 160 220 320 434 599 919
+single-cell-sequencing,Single-cell sequencing,4,"Genes, drugs and cancer",900,147,6.12,1.97,,#61 by papers,2 2 9 16 59 80 147 188 311 558 900
+adverse-drug-reactions,Adverse drug reactions,4,"Genes, drugs and cancer",866,91,9.52,3.07,yes,#62 by papers,19 14 32 53 76 82 91 148 173 420 866
+depression,Depression,7,Brain and mind,830,222,3.74,1.21,,#63 by papers,31 47 49 56 114 156 222 283 331 468 830
+image-reconstruction,Image reconstruction,1,Medical imaging,809,339,2.39,0.77,,#64 by papers,12 10 20 66 108 240 339 434 517 633 809
+colorectal-cancer,Colorectal cancer,1,Medical imaging,748,196,3.82,1.23,,#65 by papers,16 13 27 48 97 147 196 293 379 466 748
+google-gemini,Gemini,6,Language models,745,0,,,new,#66 by papers,0 0 0 0 0 0 0 0 73 403 745
+autism-spectrum-disorder,Autism spectrum disorder,7,Brain and mind,738,249,2.96,0.96,,#67 by papers,37 53 61 92 148 190 249 269 339 494 738
+graph-neural-networks,Graph neural networks,4,"Genes, drugs and cancer",731,119,6.14,1.98,,#68 by papers,0 0 2 4 12 53 119 237 311 522 731
+brain-computer-interface,Brain-computer interface,7,Brain and mind,730,354,2.06,0.66,,#69 by papers,68 105 82 141 198 269 354 381 444 590 730
+nursing,Nursing,5,Ethics and adoption,702,53,13.25,4.27,yes,#70 by papers,5 9 11 8 28 31 53 70 162 369 702
+liver-cancer,Liver cancer,4,"Genes, drugs and cancer",690,154,4.48,1.44,,#71 by papers,12 11 17 23 38 111 154 247 314 468 690
+ai-in-radiology,AI in radiology,5,Ethics and adoption,682,236,2.89,0.93,,#72 by papers,1 10 31 82 154 178 236 205 323 523 682
+dental-imaging,Dental imaging,5,Ethics and adoption,662,129,5.13,1.65,,#73 by papers,3 5 2 14 37 79 129 213 257 428 662
+intensive-care,Intensive care,2,"Heart, metabolism and risk",659,129,5.11,1.65,,#74 by papers,4 12 13 33 60 83 129 171 255 343 659
+drug-discovery,Drug discovery,4,"Genes, drugs and cancer",650,120,5.42,1.75,,#75 by papers,7 9 18 22 39 91 120 135 264 432 650
+radiotherapy,Radiotherapy,5,Ethics and adoption,636,117,5.44,1.75,,#76 by papers,6 11 10 37 46 99 117 147 262 470 636
+human-ai-collaboration,Human–AI collaboration,5,Ethics and adoption,626,53,11.81,3.81,yes,#77 by papers,1 0 12 11 31 32 53 64 171 310 626
+hypertension,Hypertension,2,"Heart, metabolism and risk",617,153,4.03,1.3,,#78 by papers,13 16 12 44 62 107 153 212 248 395 617
+virtual-reality,Virtual reality,8,Surgery,615,84,7.32,2.36,yes,#79 by papers,4 10 12 16 36 56 84 98 158 378 615
+gut-microbiome,Gut microbiome,2,"Heart, metabolism and risk",611,134,4.56,1.47,,#80 by papers,9 13 12 29 54 94 134 176 223 285 611
+remote-patient-monitoring,Remote patient monitoring,3,Digital care,611,135,4.53,1.46,,#81 by papers,8 16 8 35 54 97 135 172 270 406 611
+federated-learning,Federated learning,3,Digital care,606,24,25.25,8.14,yes,#82 by papers,0 0 0 0 7 7 24 50 98 190 606
+triage,Triage,2,"Heart, metabolism and risk",600,209,2.87,0.93,,#83 by papers,10 8 15 50 65 129 209 223 263 404 600
+precision-oncology,Precision oncology,3,Digital care,594,63,9.43,3.04,yes,#84 by papers,3 6 16 24 23 41 63 78 136 231 594
+arrhythmia,Arrhythmia,2,"Heart, metabolism and risk",585,309,1.89,0.61,,#85 by papers,57 45 48 99 152 207 309 308 351 486 585
+pneumonia,Pneumonia,1,Medical imaging,584,342,1.71,0.55,,#86 by papers,3 1 5 17 44 170 342 365 369 389 584
+epilepsy,Epilepsy,7,Brain and mind,575,276,2.08,0.67,,#87 by papers,41 62 63 100 150 198 276 293 384 414 575
+sepsis,Sepsis,2,"Heart, metabolism and risk",568,110,5.16,1.66,,#88 by papers,1 8 15 33 64 81 110 166 201 289 568
+heart-failure,Heart failure,2,"Heart, metabolism and risk",555,169,3.28,1.06,,#89 by papers,4 11 15 32 57 114 169 202 282 364 555
+ai-in-dentistry,AI in dentistry,5,Ethics and adoption,553,66,8.38,2.7,yes,#90 by papers,0 1 1 2 15 31 66 83 170 338 553
+internet-of-things,Internet of things,3,Digital care,552,214,2.58,0.83,,#91 by papers,1 5 10 29 67 133 214 246 329 384 552
+trust-in-ai,Trust in AI,5,Ethics and adoption,552,58,9.52,3.07,yes,#92 by papers,1 1 3 4 17 37 58 81 134 253 552
+surgical-training,Surgical training,8,Surgery,541,72,7.51,2.42,yes,#93 by papers,5 11 14 22 30 53 72 89 168 321 541
+atrial-fibrillation,Atrial fibrillation,2,"Heart, metabolism and risk",528,228,2.32,0.75,,#94 by papers,11 13 14 42 83 132 228 260 270 353 528
+robotic-surgery,Robotic surgery,8,Surgery,528,81,6.52,2.1,yes,#95 by papers,2 6 9 24 41 69 81 104 158 305 528
+antimicrobial-resistance,Antimicrobial resistance,3,Digital care,527,83,6.35,2.05,yes,#96 by papers,6 10 13 23 46 68 83 127 171 304 527
+prostate-cancer,Prostate cancer,1,Medical imaging,513,200,2.56,0.83,,#97 by papers,19 28 29 49 65 134 200 172 278 365 513
+mass-spectrometry,Mass spectrometry,4,"Genes, drugs and cancer",505,120,4.21,1.36,,#98 by papers,11 23 18 32 44 92 120 165 199 299 505
+surveillance-of-disease,Disease surveillance,3,Digital care,492,125,3.94,1.27,,#99 by papers,16 22 14 35 40 118 125 127 181 328 492
+ai-literacy,AI literacy,5,Ethics and adoption,489,20,24.45,7.88,yes,#100 by papers,0 0 1 1 6 17 20 50 73 192 489
+optical-coherence-tomography,Optical coherence tomography,1,Medical imaging,489,209,2.34,0.75,,#101 by papers,3 6 30 58 111 146 209 228 261 338 489
+sleep,Sleep,7,Brain and mind,467,194,2.41,0.78,,#102 by papers,17 19 37 62 99 127 194 243 264 339 467
+obesity,Obesity,2,"Heart, metabolism and risk",452,128,3.53,1.14,,#103 by papers,13 11 14 38 44 86 128 140 216 285 452
+generative-adversarial-networks,Generative adversarial networks,1,Medical imaging,449,183,2.45,0.79,,#104 by papers,0 0 3 16 40 98 183 232 241 355 449
+liquid-biopsy,Liquid biopsy,4,"Genes, drugs and cancer",448,54,8.3,2.67,yes,#105 by papers,1 1 12 17 28 43 54 103 143 207 448
+glaucoma,Glaucoma,1,Medical imaging,417,158,2.64,0.85,,#106 by papers,8 12 15 59 101 140 158 189 188 306 417
+retrieval-augmented-generation,Retrieval-augmented generation,6,Language models,417,0,,,new,#107 by papers,0 0 0 0 0 0 0 0 20 120 417
+protein-structure-prediction,Protein structure prediction,4,"Genes, drugs and cancer",413,162,2.55,0.82,,#108 by papers,34 43 57 40 69 96 162 256 296 353 413
+digital-pathology,Digital pathology,3,Digital care,412,78,5.28,1.7,,#109 by papers,1 8 10 14 31 59 78 103 176 242 412
+neurodegenerative-diseases,Neurodegenerative diseases,7,Brain and mind,410,97,4.23,1.36,,#110 by papers,12 21 14 37 44 87 97 113 189 278 410
+chronic-obstructive-pulmonary-disease,Chronic obstructive pulmonary disease,1,Medical imaging,384,102,3.76,1.21,,#111 by papers,6 6 14 22 40 74 102 105 154 212 384
+prompt-engineering,Prompt engineering,6,Language models,379,0,,,new,#112 by papers,0 0 0 0 0 0 0 0 50 203 379
+molecular-docking,Molecular docking,4,"Genes, drugs and cancer",373,49,7.61,2.45,yes,#113 by papers,2 2 4 13 12 34 49 79 107 179 373
+digital-twins,Digital twins,3,Digital care,359,22,16.32,5.26,yes,#114 by papers,0 0 0 0 0 9 22 40 62 124 359
+drug-repurposing,Drug repurposing,4,"Genes, drugs and cancer",356,86,4.14,1.33,,#115 by papers,4 10 13 20 13 48 86 95 116 219 356
+tuberculosis,Tuberculosis,1,Medical imaging,354,103,3.44,1.11,,#116 by papers,3 4 10 24 36 58 103 110 160 215 354
+algorithmic-transparency,Algorithmic transparency,5,Ethics and adoption,330,17,,,new,#117 by papers,0 1 2 9 16 13 17 32 56 127 330
+ultrasound,Ultrasound,1,Medical imaging,309,67,4.61,1.49,,#118 by papers,6 6 10 11 27 50 67 74 127 190 309
+echocardiography,Echocardiography,2,"Heart, metabolism and risk",306,91,3.36,1.08,,#119 by papers,0 2 6 10 32 72 91 88 122 192 306
+dna-methylation,DNA methylation,4,"Genes, drugs and cancer",305,126,2.42,0.78,,#120 by papers,11 20 18 42 73 126 126 174 175 214 305
+spatial-transcriptomics,Spatial transcriptomics,4,"Genes, drugs and cancer",293,31,9.45,3.05,yes,#121 by papers,0 0 2 2 2 6 31 36 63 155 293
+inflammatory-bowel-disease,Inflammatory bowel disease,1,Medical imaging,288,82,3.51,1.13,,#122 by papers,5 1 12 16 17 42 82 106 131 151 288
+neuroinflammation,Neuroinflammation,7,Brain and mind,284,55,5.16,1.66,,#123 by papers,6 10 8 9 20 29 55 69 94 99 284
+schizophrenia,Schizophrenia,7,Brain and mind,281,114,2.46,0.79,,#124 by papers,28 58 46 62 84 109 114 115 156 203 281
+colonoscopy,Colonoscopy,1,Medical imaging,276,162,1.7,0.55,,#125 by papers,1 8 11 29 62 122 162 206 238 271 276
+fatty-liver-disease,Fatty liver disease,2,"Heart, metabolism and risk",276,59,4.68,1.51,,#126 by papers,2 3 5 6 22 24 59 73 109 165 276
+protein-protein-interaction-network,Protein-protein interaction network,4,"Genes, drugs and cancer",275,78,3.53,1.14,,#127 by papers,10 20 18 26 35 49 78 106 124 158 275
+mental-health,Mental health,7,Brain and mind,272,34,8.0,2.58,yes,#128 by papers,1 2 5 12 17 24 34 62 96 175 272
+assistive-technology,Assistive technology,7,Brain and mind,269,84,3.2,1.03,,#129 by papers,3 9 13 25 56 71 84 100 122 180 269
+myocardial-infarction,Myocardial infarction,2,"Heart, metabolism and risk",269,55,4.89,1.58,,#130 by papers,8 13 16 22 51 61 55 118 156 190 269
+anxiety,Anxiety,7,Brain and mind,268,42,6.38,2.06,yes,#131 by papers,6 8 12 21 12 33 42 66 90 124 268
+hallucinations,Hallucinations,6,Language models,264,4,,,new,#132 by papers,1 4 1 2 1 1 4 5 43 125 264
+ai-in-surgery,AI in surgery,8,Surgery,263,38,6.92,2.23,yes,#133 by papers,1 2 2 10 12 21 38 56 81 143 263
+hba1c,HbA1c,2,"Heart, metabolism and risk",263,69,3.81,1.23,,#134 by papers,3 5 7 15 36 51 69 87 105 156 263
+gastric-cancer,Gastric cancer,4,"Genes, drugs and cancer",257,54,4.76,1.53,,#135 by papers,2 1 10 12 21 31 54 97 136 180 257
+personalized-nutrition,Personalized nutrition,2,"Heart, metabolism and risk",255,26,9.81,3.16,yes,#136 by papers,0 0 2 4 9 23 26 50 49 86 255
+traditional-chinese-medicine,Traditional Chinese medicine,4,"Genes, drugs and cancer",255,40,6.38,2.06,yes,#137 by papers,7 8 2 17 22 33 40 48 48 135 255
+multiple-sclerosis,Multiple sclerosis,7,Brain and mind,249,104,2.39,0.77,,#138 by papers,13 11 20 23 53 82 104 132 119 159 249
+cardiovascular-disease-diagnosis,Cardiovascular disease diagnosis,2,"Heart, metabolism and risk",247,80,3.09,1.0,,#139 by papers,5 4 9 16 22 48 80 91 127 202 247
+microrna,MicroRNA,4,"Genes, drugs and cancer",242,45,5.38,1.73,,#140 by papers,8 8 17 22 31 51 45 86 111 147 242
+digital-literacy,Digital literacy,3,Digital care,239,4,,,new,#1 riser,1 0 0 0 1 5 4 12 15 67 239
+clinical-documentation,Clinical documentation,6,Language models,237,8,,,new,#2 riser,1 0 0 2 2 11 8 16 55 106 237
+nhanes,NHANES,2,"Heart, metabolism and risk",229,18,,,new,#3 riser,2 3 0 5 9 14 18 33 49 86 229
+apoptosis,Apoptosis,4,"Genes, drugs and cancer",223,17,,,new,#4 riser,3 8 4 6 9 15 17 42 64 101 223
+deepseek,DeepSeek,6,Language models,223,0,,,new,#5 riser,0 0 0 0 0 0 0 0 1 0 223
+blockchain,Blockchain,3,Digital care,206,20,10.3,3.32,yes,#6 riser,0 1 1 4 9 13 20 35 53 110 206
+drug-sensitivity,Drug sensitivity,4,"Genes, drugs and cancer",203,10,,,new,#7 riser,1 1 0 2 3 3 10 22 60 114 203
+data-governance,Data governance,5,Ethics and adoption,197,10,,,new,#8 riser,0 1 0 1 8 10 10 18 25 70 197
+protein-language-models,Protein language models,4,"Genes, drugs and cancer",194,13,,,new,#9 riser,0 0 0 0 1 0 13 27 64 124 194
+agentic-ai,AI agents,3,Digital care,186,8,,,new,#10 riser,5 5 3 5 4 4 8 7 19 52 186
+disproportionality-analysis,Disproportionality analysis,4,"Genes, drugs and cancer",183,3,,,new,#11 riser,2 0 1 1 0 1 3 14 23 88 183
+medical-question-answering,Medical question answering,6,Language models,179,0,,,new,#12 riser,2 1 1 1 1 1 0 6 41 121 179
+mitochondrial-dysfunction,Mitochondrial dysfunction,4,"Genes, drugs and cancer",171,7,,,new,#13 riser,2 2 1 4 1 9 7 18 32 55 171
+ferroptosis,Ferroptosis,4,"Genes, drugs and cancer",170,4,,,new,#14 riser,0 0 0 1 1 0 4 24 60 101 170
+macrophages,Macrophages,4,"Genes, drugs and cancer",170,18,,,new,#15 riser,1 1 0 1 6 9 18 45 67 114 170
+gene-therapy,Gene therapy,5,Ethics and adoption,166,11,,,new,#16 riser,0 3 5 8 6 10 11 16 40 72 166
+minimally-invasive-surgery,Minimally invasive surgery,8,Surgery,165,17,,,new,#17 riser,0 3 6 13 17 20 17 25 37 87 165
+foundation-models,Foundation models,3,Digital care,162,0,,,new,#18 riser,0 0 0 0 0 0 0 0 21 72 162
+patient-autonomy,Patient autonomy,5,Ethics and adoption,176,22,8.0,2.58,yes,#19 riser,0 0 1 1 12 8 22 18 60 104 176
+intercellular-communication,Intercellular communication,4,"Genes, drugs and cancer",159,10,,,new,#20 riser,0 0 0 2 4 2 10 17 39 79 159

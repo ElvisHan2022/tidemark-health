@@ -64,6 +64,7 @@ async function fillNumbers() {
     const ok = backtest.filter(r => r.shape_ok === "True").length;
     $("#l-backtest").textContent = `${ok} of ${backtest.length} right, misses published`;
   }
+  if (meta.constellation) $("#l-sky-papers").textContent = meta.constellation.papers.toLocaleString();
   $("#l-stamp").textContent = `Data exported ${meta.exported}, counting papers through ${meta.last_full_year}.`;
 }
 
@@ -155,7 +156,8 @@ function main() {
   }).catch(err => {
     console.error(err);
     $("#l-ai-growth").textContent = "AI research in medicine is growing several times faster than medicine itself.";
-    $("#l-stamp").textContent = `The numbers could not load here. The map and method are one click away.${location.protocol === "file:" ? " Serve the folder instead (python -m http.server)." : ""}`;
+    if (meta.constellation) $("#l-sky-papers").textContent = meta.constellation.papers.toLocaleString();
+  $("#l-stamp").textContent = `The numbers could not load here. The map and method are one click away.${location.protocol === "file:" ? " Serve the folder instead (python -m http.server)." : ""}`;
   });
 }
 

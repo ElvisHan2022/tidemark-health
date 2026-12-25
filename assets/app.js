@@ -703,7 +703,11 @@ function drawMethod(D) {
   for (const n of document.querySelectorAll(".t-start")) n.textContent = tm.window[0];
   for (const n of document.querySelectorAll(".t-end")) n.textContent = tm.window[1];
 
+  const sky = m.constellation;
+  if (sky) for (const [c, v] of [["terms", sky.terms], ["risers", sky.risers], ["min", sky.link_min], ["lift", sky.link_lift], ["each", sky.links_per_term], ["rising", sky.rising], ["floor", m.growth.min_count]]) for (const n of document.querySelectorAll(`.sky-${c}`)) n.textContent = v;
+
   const log = [
+    ...(sky ? [{ date: sky.exported, what: `Added the constellation: which keywords share papers, from ${sky.papers.toLocaleString("en-US")} AI papers in OpenAlex's snapshot of ${sky.snapshot}. A new view; no earlier number changed.` }] : []),
     { date: "2026-12-07", what: "Added a ranking of every OpenAlex health topic, so the list of fast-growing areas no longer depends on which fields were chosen by hand. The 26 hand-chosen fields are now labelled as a watchlist, every addition is logged with its reason, and anyone can count their own term on Explore a term." },
     { date: m.exported, what: "First public export of the counts, growth, shapes and backtest." },
     { date: D.terms.frozen, what: `Backtest expectations frozen for ${D.terms.terms.length} terms, before any count was fetched.` },

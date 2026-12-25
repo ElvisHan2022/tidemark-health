@@ -72,6 +72,53 @@ Growth of each count over fixed windows, divided by the growth of its baseline. 
 | `share_end` | n_end as a fraction of the baseline's papers in the end year |
 | `note` | new = too few papers at the start to make a ratio but enough at the end; too few = too few at both ends |
 
+## keyword_links.csv
+
+Pairs of keywords that share papers far more often than chance would give. A link means 'studied together', never 'causes'.
+
+| Column | Meaning |
+|---|---|
+| `a` | id of one keyword |
+| `b` | id of the other |
+| `shared` | papers with both, over the link window in meta.json |
+| `lift` | shared / the number expected if the two keywords were unrelated |
+| `strength` | normalised pointwise mutual information, 0 to 1; ranks the links |
+| `by_year` | papers with both per year, space-separated |
+
+## keyword_papers.csv
+
+The two most cited papers behind each link, so it can be checked.
+
+| Column | Meaning |
+|---|---|
+| `a` | as in keyword_links.csv |
+| `b` | as in keyword_links.csv |
+| `paper` | OpenAlex id (https://openalex.org/W...) |
+| `title` | title of the paper |
+| `year` | publication year |
+
+## keyword_terms.csv
+
+The keyword constellation: OpenAlex keywords on the most AI-in-health papers in the last full year, plus the fastest growers. Spellings are merged and words that say nothing about the subject are left out; every such choice is in keyword_words.json.
+
+| Column | Meaning |
+|---|---|
+| `id` | stable identifier, used in the page's links |
+| `label` | the keyword as shown |
+| `group` | group found by community detection on the links; 1 has the most papers |
+| `group_label` | a hand-written name for the group |
+| `papers` | AI papers with this keyword, last year of the growth window |
+| `papers_start` | the same, first year of the growth window |
+| `growth` | papers / papers_start; empty when papers_start is below the minimum count |
+| `excess` | growth / growth of all AI papers over the same years |
+| `rising` | yes = grew at least twice as fast as AI in medicine; new = too few papers at the start to compare |
+| `why` | why it is on the map: its rank by papers, or among the fastest growers |
+| `by_year` | papers per year, space-separated, for the years in meta.json |
+
+## keyword_words.json
+
+The hand choices behind the constellation, copied as is from paper-atlas's landscape/keyword_words.json: merged spellings, words left out and why, group names.
+
 ## meta.json
 
 When and from what this export was made, and every setting the numbers depend on.

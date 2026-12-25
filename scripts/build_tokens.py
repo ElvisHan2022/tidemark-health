@@ -30,6 +30,9 @@ def css(t):
         fb = ", ".join(p["fallback"])
         sel = ":root" if name == "shallows" else f':root[data-palette="{name}"]'
         out.append(block(sel, vals, prefix="l-", extra=f" --l-fallback: linear-gradient(160deg, {fb});"))
+    sky = t["constellation"]
+    out.append(block(":root", sky["day"], prefix="c-"))
+    out.append(block(':root[data-theme="dark"]', sky["night"], prefix="c-"))
     return "".join(out)
 
 

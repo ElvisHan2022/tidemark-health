@@ -122,3 +122,24 @@ fields explained against a cash-cow matrix, show only the first few topics, watc
   section; topics show their matrix role. Nav gains Patient journey; "Media, soon" dropped.
 - journey.html: shorter title and subtitle, legend and sources behind "Key" and "Sources and
   notes" toggles, district buttons moved under the title so they no longer cover labels.
+
+## Constellation (2026-12-25)
+Elvis shared an interactive "idea map" of podcast episodes (glowing emblems on a night sky, hover,
+search, "explore a connection") and asked what Tidemark could do in that spirit.
+- **What it is here.** The reference draws concepts a model picked. Tidemark draws keywords counted
+  from papers, so every line opens to the papers behind it. Its own twist is time: play the years
+  and the language-model corner appears from nothing.
+- **Look.** `constellation.html` opens at night, whatever the system setting, because stars read best
+  on dark; a saved choice wins, and Day turns it into a printed star chart. The rest of the site is
+  unchanged. Text on screen: one line, three controls, and a key behind a toggle.
+- **Emblems.** Each group is a cloud of points hinting at its subject (scan slices, a helix, a
+  spiral). They are decoration: no data is encoded in them.
+- **Colour.** `design/tokens.json` > `constellation`. Seven group hues in fixed order, checked for
+  colour-blind separation; an eighth group is neutral. Groups are also named and set apart in space,
+  so colour never carries identity alone. Gold means one thing: growing fast.
+- **Size of the job.** three.js 0.187.0 and its MapControls, already used on the site; no new
+  dependency. Layout is computed in the browser and is the same every time for the same data.
+- **Fallbacks.** List shows every keyword as text and opens the same panel; it is what remains
+  without WebGL. Reduced motion stops the drift, twinkle and flights. Drawing stops in a hidden tab.
+- **How it was built.** One agent, no orchestrator: the parts share one design and one data shape,
+  which is the case where splitting work across agents costs more than it saves.
