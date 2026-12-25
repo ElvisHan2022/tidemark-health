@@ -1,0 +1,1045 @@
+a,b,paper,title,year
+adverse-drug-reactions,disproportionality-analysis,W4391880004,Adverse drug events associated with linezolid administration: a real-world pharmacovigilance study from 2004 to 2023 using the FAERS database,2024
+adverse-drug-reactions,disproportionality-analysis,W4388205022,"A pharmacovigilance study of etoposide in the FDA adverse event reporting system (FAERS) database, what does the real world say?",2023
+adverse-drug-reactions,drug-discovery,W4386457661,"The Coming of Age of AI/ML in Drug Discovery, Development, Clinical Testing, and Manufacturing: The FDA Perspectives",2023
+adverse-drug-reactions,drug-discovery,W4382314961,The future of pharmacy: How AI is revolutionizing the industry,2023
+adverse-drug-reactions,drug-repurposing,W4392952218,Digital Technology Applications in the Management of Adverse Drug Reactions: Bibliometric Analysis,2024
+adverse-drug-reactions,drug-repurposing,W4401827649,AI in personalized medicine: Enhancing drug efficacy and reducing adverse effects,2024
+adverse-drug-reactions,electronic-health-records,W4406213853,Leveraging Natural Language Processing and Machine Learning Methods for Adverse Drug Event Detection in Electronic Health/Medical Records: A Scoping Review,2025
+adverse-drug-reactions,electronic-health-records,W4318618910,Artificial Intelligence and Data Mining for the Pharmacovigilance of Drug–Drug Interactions,2023
+adverse-drug-reactions,natural-language-processing,W4406213853,Leveraging Natural Language Processing and Machine Learning Methods for Adverse Drug Event Detection in Electronic Health/Medical Records: A Scoping Review,2025
+adverse-drug-reactions,natural-language-processing,W4402838154,Artificial intelligence and big data for pharmacovigilance and patient safety,2024
+agentic-ai,clinical-decision-support,W4409269467,Next-generation agentic AI for transforming healthcare,2025
+agentic-ai,clinical-decision-support,W4393867901,Evaluating large language models as agents in the clinic,2024
+agentic-ai,digital-pathology,W4411991822,Deep learning-based multimodal data fusion in bone tumor management: Advances in clinical decision support,2025
+agentic-ai,digital-pathology,W4416780703,327P ClinicalTrialsMatch: An AI-assisted process for molecularly-driven patient-trial matching in oncology,2025
+agentic-ai,digital-twins,W7117366157,From automation to agentic artificial intelligence in laboratory medicine: an opinion of the IFCC Division on Emerging Technologies,2025
+agentic-ai,digital-twins,W7117716247,2nd Artificial Intelligence & Medical Education,2025
+agentic-ai,federated-learning,W4417019100,"Navigating the AI Frontier in Toxicology: Trends, Trust, and Transformation",2025
+agentic-ai,federated-learning,W4415280829,"Large Language Model Agents for Biomedicine: A Comprehensive Review of Methods, Evaluations, Challenges, and Future Directions",2025
+agentic-ai,multimodal-ai,W4409269467,Next-generation agentic AI for transforming healthcare,2025
+agentic-ai,multimodal-ai,W4406706905,A platform for the biomedical application of large language models,2025
+agentic-ai,precision-oncology,W4411991822,Deep learning-based multimodal data fusion in bone tumor management: Advances in clinical decision support,2025
+agentic-ai,precision-oncology,W4414056075,A multimodal LLM-agent framework for personalized clinical decision-making in hepatocellular carcinoma,2025
+agentic-ai,retrieval-augmented-generation,W4406421570,"Improving large language model applications in biomedicine with retrieval-augmented generation: a systematic review, meta-analysis, and clinical development guidelines",2025
+agentic-ai,retrieval-augmented-generation,W4404136861,Custom Large Language Models Improve Accuracy: Comparing Retrieval Augmented Generation and Artificial Intelligence Agents to Noncustom Models for Evidence‐Based Medicine,2024
+ai-adoption,ai-ethics,W4405439405,Ethical and Bias Considerations in Artificial Intelligence/Machine Learning,2024
+ai-adoption,ai-ethics,W4392452991,AI in diagnostic imaging: Revolutionising accuracy and efficiency,2024
+ai-adoption,ai-governance,W4399592113,Barriers to and Facilitators of Artificial Intelligence Adoption in Health Care: Scoping Review,2024
+ai-adoption,ai-governance,W4409249263,Ethical challenges and evolving strategies in the integration of artificial intelligence into clinical practice,2025
+ai-adoption,ai-in-radiology,W4399125735,Checklist for Artificial Intelligence in Medical Imaging (CLAIM): 2024 Update,2024
+ai-adoption,ai-in-radiology,W4395067202,Randomised controlled trials evaluating artificial intelligence in clinical practice: a scoping review,2024
+ai-adoption,ai-literacy,W4393336357,Challenges and strategies for wide-scale artificial intelligence (AI) deployment in healthcare practices: A perspective for healthcare organizations,2024
+ai-adoption,ai-literacy,W4408361589,The Role of AI in Nursing Education and Practice: Umbrella Review,2025
+ai-adoption,triage,W4387357807,Generative Artificial Intelligence for Chest Radiograph Interpretation in the Emergency Department,2023
+ai-adoption,triage,W4409877917,The role of AI in emergency department triage: An integrative systematic review,2025
+ai-adoption,trust-in-ai,W4393336357,Challenges and strategies for wide-scale artificial intelligence (AI) deployment in healthcare practices: A perspective for healthcare organizations,2024
+ai-adoption,trust-in-ai,W4399592113,Barriers to and Facilitators of Artificial Intelligence Adoption in Health Care: Scoping Review,2024
+ai-chatbots,chatgpt,W4384561707,Large language models in medicine,2023
+ai-chatbots,chatgpt,W4367310920,Comparing Physician and Artificial Intelligence Chatbot Responses to Patient Questions Posted to a Public Social Media Forum,2023
+ai-chatbots,deepseek,W4413422755,"Performance of Advanced Artificial Intelligence Models in Pulp Therapy for Immature Permanent Teeth: A Comparison of ChatGPT-4 Omni, DeepSeek, and Gemini Advanced in Accuracy, Completeness, Response Time, and Readability",2025
+ai-chatbots,deepseek,W4412201666,"Performance of Advanced Artificial Intelligence Models in Traumatic Dental Injuries in Primary Dentition: A Comparative Evaluation of ChatGPT-4 Omni, DeepSeek, Gemini Advanced, and Claude 3.7 in Terms of Accuracy, Completeness, Response Time, and Readability",2025
+ai-chatbots,google-gemini,W4389993479,Validity and reliability of artificial intelligence chatbots as public sources of information on endodontics,2023
+ai-chatbots,google-gemini,W4400041715,"Comparative accuracy of ChatGPT-4, Microsoft Copilot and Google Gemini in the Italian entrance test for healthcare sciences degrees: a cross-sectional study",2024
+ai-chatbots,large-language-models,W4384561707,Large language models in medicine,2023
+ai-chatbots,large-language-models,W4367310920,Comparing Physician and Artificial Intelligence Chatbot Responses to Patient Questions Posted to a Public Social Media Forum,2023
+ai-chatbots,medical-question-answering,W4321436564,Artificial intelligence chatbots will revolutionize how cancer patients access information: ChatGPT represents a paradigm-shift,2023
+ai-chatbots,medical-question-answering,W4321459182,Applicability of ChatGPT in Assisting to Solve Higher Order Problems in Pathology,2023
+ai-chatbots,mental-health,W4394746513,"Roles, Users, Benefits, and Limitations of Chatbots in Health Care: Rapid Review",2024
+ai-chatbots,mental-health,W4384699745,Nursing education in the age of artificial intelligence powered Chatbots (AI-Chatbots): Are we ready yet?,2023
+ai-chatbots,natural-language-processing,W4390919701,Chatbots and Large Language Models in Radiology: A Practical Primer for Clinical and Research Applications,2024
+ai-chatbots,natural-language-processing,W4392641652,A systematic review of artificial intelligence-powered (AI-powered) chatbot intervention for managing chronic illness,2024
+ai-chatbots,patient-education,W4327681325,Using ChatGPT to evaluate cancer myths and misconceptions: artificial intelligence and cancer information,2023
+ai-chatbots,patient-education,W4386117408,Assessment of Artificial Intelligence Chatbot Responses to Top Searched Queries About Cancer,2023
+ai-ethics,ai-governance,W4379470483,A Review of the Role of Artificial Intelligence in Healthcare,2023
+ai-ethics,ai-governance,W4407173730,FUTURE-AI: international consensus guideline for trustworthy and deployable artificial intelligence in healthcare,2025
+ai-ethics,ai-in-surgery,W4394855484,AI and Ethics: A Systematic Review of the Ethical Considerations of Large Language Model Use in Surgery Research,2024
+ai-ethics,ai-in-surgery,W4387307799,The impact and opportunities of large language models like ChatGPT in oral and maxillofacial surgery: a narrative review,2023
+ai-ethics,ai-literacy,W4386347795,ChatGPT and Generative Artificial Intelligence for Medical Education: Potential Impact and Opportunity,2023
+ai-ethics,ai-literacy,W4407932918,"The Transformative Role of Artificial Intelligence in Dentistry: A Comprehensive Overview Part 2: The Promise and Perils, and the International Dental Federation Communique",2025
+ai-ethics,algorithmic-bias,W4393353064,The Role of AI in Hospitals and Clinics: Transforming Healthcare in the 21st Century,2024
+ai-ethics,algorithmic-bias,W4407173730,FUTURE-AI: international consensus guideline for trustworthy and deployable artificial intelligence in healthcare,2025
+ai-ethics,algorithmic-transparency,W4315880904,Ethics and governance of trustworthy medical artificial intelligence,2023
+ai-ethics,algorithmic-transparency,W4404467874,Benefits and Risks of AI in Health Care: Narrative Review,2024
+ai-ethics,data-governance,W4408031361,"Artificial intelligence in public health: promises, challenges, and an agenda for policy makers and public health institutions",2025
+ai-ethics,data-governance,W4402369854,Clinician voices on ethics of LLM integration in healthcare: a thematic analysis of ethical concerns and implications,2024
+ai-ethics,data-privacy,W4383346782,The imperative for regulatory oversight of large language models (or generative AI) in healthcare,2023
+ai-ethics,data-privacy,W4393353064,The Role of AI in Hospitals and Clinics: Transforming Healthcare in the 21st Century,2024
+ai-ethics,human-ai-collaboration,W4324373918,Attention is not all you need: the complicated case of ethically using large language models in healthcare and medicine,2023
+ai-ethics,human-ai-collaboration,W4316669402,Artificial intelligence technologies and compassion in healthcare: A systematic scoping review,2023
+ai-ethics,nursing,W4390056019,Advancing nursing practice with artificial intelligence: Enhancing preparedness for the future,2023
+ai-ethics,nursing,W4407382566,"The integration of AI in nursing: addressing current applications, challenges, and future directions",2025
+ai-ethics,patient-autonomy,W4315880904,Ethics and governance of trustworthy medical artificial intelligence,2023
+ai-ethics,patient-autonomy,W4386143464,Medical artificial intelligence and the black box problem: a view based on the ethical principle of “do no harm”,2023
+ai-ethics,precision-medicine,W4327946446,"ChatGPT Utility in Healthcare Education, Research, and Practice: Systematic Review on the Promising Perspectives and Valid Concerns",2023
+ai-ethics,precision-medicine,W4386222752,Redefining Radiology: A Review of Artificial Intelligence Integration in Medical Imaging,2023
+ai-ethics,radiotherapy,W4318612697,Impact of Artificial Intelligence on Dental Education: A Review and Guide for Curriculum Update,2023
+ai-ethics,radiotherapy,W4409269467,Next-generation agentic AI for transforming healthcare,2025
+ai-ethics,trust-in-ai,W4385242971,Ethical Considerations of Using ChatGPT in Health Care,2023
+ai-ethics,trust-in-ai,W4313484972,Challenges of Deep Learning in Medical Image Analysis—Improving Explainability and Trust,2023
+ai-governance,ai-in-radiology,W4391221083,FDA-Approved Artificial Intelligence and Machine Learning (AI/ML)-Enabled Medical Devices: An Updated Landscape,2024
+ai-governance,ai-in-radiology,W4392560365,Artificial Intelligence for Clinical Prediction: Exploring Key Domains and Essential Functions,2024
+ai-governance,algorithmic-bias,W4407173730,FUTURE-AI: international consensus guideline for trustworthy and deployable artificial intelligence in healthcare,2025
+ai-governance,algorithmic-bias,W4390829176,"Balancing Privacy and Progress: A Review of Privacy Challenges, Systemic Oversight, and Patient Perceptions in AI-Driven Healthcare",2024
+ai-governance,algorithmic-transparency,W4315880904,Ethics and governance of trustworthy medical artificial intelligence,2023
+ai-governance,algorithmic-transparency,W4404467874,Benefits and Risks of AI in Health Care: Narrative Review,2024
+ai-governance,data-governance,W4408031361,"Artificial intelligence in public health: promises, challenges, and an agenda for policy makers and public health institutions",2025
+ai-governance,data-governance,W4402369854,Clinician voices on ethics of LLM integration in healthcare: a thematic analysis of ethical concerns and implications,2024
+ai-governance,data-privacy,W4379470483,A Review of the Role of Artificial Intelligence in Healthcare,2023
+ai-governance,data-privacy,W4390829176,"Balancing Privacy and Progress: A Review of Privacy Challenges, Systemic Oversight, and Patient Perceptions in AI-Driven Healthcare",2024
+ai-governance,human-ai-collaboration,W4394859632,Artificial intelligence in healthcare delivery: Prospects and pitfalls,2024
+ai-governance,human-ai-collaboration,W4400858405,Exploring the risks of automation bias in healthcare artificial intelligence applications: A Bowtie analysis,2024
+ai-governance,trust-in-ai,W4390829176,"Balancing Privacy and Progress: A Review of Privacy Challenges, Systemic Oversight, and Patient Perceptions in AI-Driven Healthcare",2024
+ai-governance,trust-in-ai,W4386141641,"Generative AI in Medicine and Healthcare: Promises, Opportunities and Challenges",2023
+ai-in-dentistry,ai-literacy,W4407932918,"The Transformative Role of Artificial Intelligence in Dentistry: A Comprehensive Overview Part 2: The Promise and Perils, and the International Dental Federation Communique",2025
+ai-in-dentistry,ai-literacy,W4378348460,Evaluation of Attitudes and Perceptions in Students about the Use of Artificial Intelligence in Dentistry,2023
+ai-in-dentistry,chatgpt,W4318612697,Impact of Artificial Intelligence on Dental Education: A Review and Guide for Curriculum Update,2023
+ai-in-dentistry,chatgpt,W4362601804,Implications of large language models such as ChatGPT for dental medicine,2023
+ai-in-dentistry,dental-imaging,W4385367211,A review of deep learning in dentistry,2023
+ai-in-dentistry,dental-imaging,W4379660234,An overview of image processing for dental diagnosis,2023
+ai-in-dentistry,google-gemini,W4401091889,Can artificial intelligence models serve as patient information consultants in orthodontics?,2024
+ai-in-dentistry,google-gemini,W4409461870,Artificial intelligence performance in answering multiple-choice oral pathology questions: a comparative analysis,2025
+ai-in-dentistry,radiotherapy,W4318612697,Impact of Artificial Intelligence on Dental Education: A Review and Guide for Curriculum Update,2023
+ai-in-dentistry,radiotherapy,W4386889801,Contemporary Role and Applications of Artificial Intelligence in Dentistry,2023
+ai-in-radiology,human-ai-collaboration,W4404876948,Impact of human and artificial intelligence collaboration on workload reduction in medical image interpretation,2024
+ai-in-radiology,human-ai-collaboration,W4317935575,Non-task expert physicians benefit from correct explainable AI advice when reviewing X-rays,2023
+ai-in-radiology,medical-imaging,W4386222752,Redefining Radiology: A Review of Artificial Intelligence Integration in Medical Imaging,2023
+ai-in-radiology,medical-imaging,W4389885061,How Artificial Intelligence Is Shaping Medical Imaging Technology: A Survey of Innovations and Applications,2023
+ai-in-radiology,ultrasound,W4402037259,Assessing GPT-4 multimodal performance in radiological image analysis,2024
+ai-in-radiology,ultrasound,W4395013725,All you need is data preparation: A systematic review of image harmonization techniques in Multi-center/device studies for medical support systems,2024
+ai-in-surgery,minimally-invasive-surgery,W4390790823,Robotic Revolution in Surgery: Diverse Applications Across Specialties and Future Prospects Review Article,2024
+ai-in-surgery,minimally-invasive-surgery,W4404936888,Robotic-assisted surgery for the treatment of urologic cancers: recent advances,2024
+ai-in-surgery,robotic-surgery,W4377087187,Current and Future Advances in Surgical Therapy for Pituitary Adenoma,2023
+ai-in-surgery,robotic-surgery,W4390790823,Robotic Revolution in Surgery: Diverse Applications Across Specialties and Future Prospects Review Article,2024
+ai-in-surgery,surgical-training,W4396862413,Artificial intelligence in surgery,2024
+ai-in-surgery,surgical-training,W4384296590,The Brescia Internationally Validated European Guidelines on Minimally Invasive Pancreatic Surgery (EGUMIPS),2023
+ai-in-surgery,virtual-reality,W4377087187,Current and Future Advances in Surgical Therapy for Pituitary Adenoma,2023
+ai-in-surgery,virtual-reality,W4402773745,"Challenges in Contemporary Spine Surgery: A Comprehensive Review of Surgical, Technological, and Patient-Specific Issues",2024
+ai-literacy,medical-education,W4386347795,ChatGPT and Generative Artificial Intelligence for Medical Education: Potential Impact and Opportunity,2023
+ai-literacy,medical-education,W4387144847,"Opportunities, Challenges, and Future Directions of Generative Artificial Intelligence in Medical Education: Scoping Review",2023
+ai-literacy,nursing,W4387783846,"Student nurses' attitudes, perceived utilization, and intention to adopt artificial intelligence (AI) technology in nursing practice: A cross-sectional study",2023
+ai-literacy,nursing,W4408361589,The Role of AI in Nursing Education and Practice: Umbrella Review,2025
+ai-literacy,trust-in-ai,W4393336357,Challenges and strategies for wide-scale artificial intelligence (AI) deployment in healthcare practices: A perspective for healthcare organizations,2024
+ai-literacy,trust-in-ai,W4388535251,Understanding the factors influencing acceptability of AI in medical imaging domains among healthcare professionals: A scoping review,2023
+algorithmic-bias,algorithmic-transparency,W4315880904,Ethics and governance of trustworthy medical artificial intelligence,2023
+algorithmic-bias,algorithmic-transparency,W4404467874,Benefits and Risks of AI in Health Care: Narrative Review,2024
+algorithmic-bias,clinical-decision-support,W4386958277,Revolutionizing healthcare: the role of artificial intelligence in clinical practice,2023
+algorithmic-bias,clinical-decision-support,W4393353064,The Role of AI in Hospitals and Clinics: Transforming Healthcare in the 21st Century,2024
+algorithmic-bias,data-governance,W4402369854,Clinician voices on ethics of LLM integration in healthcare: a thematic analysis of ethical concerns and implications,2024
+algorithmic-bias,data-governance,W4385379973,"SAGES consensus recommendations on surgical video data use, structure, and exploration (for research in artificial intelligence, clinical quality improvement, and surgical education)",2023
+algorithmic-bias,data-privacy,W4386958277,Revolutionizing healthcare: the role of artificial intelligence in clinical practice,2023
+algorithmic-bias,data-privacy,W4393353064,The Role of AI in Hospitals and Clinics: Transforming Healthcare in the 21st Century,2024
+algorithmic-bias,explainable-ai,W4407173730,FUTURE-AI: international consensus guideline for trustworthy and deployable artificial intelligence in healthcare,2025
+algorithmic-bias,explainable-ai,W4385564466,Fairness of artificial intelligence in healthcare: review and recommendations,2023
+algorithmic-bias,health-equity,W4404134492,Bias in medical AI: Implications for clinical decision-making,2024
+algorithmic-bias,health-equity,W4315880904,Ethics and governance of trustworthy medical artificial intelligence,2023
+algorithmic-bias,human-ai-collaboration,W4393119065,The ethics of ChatGPT in medicine and healthcare: a systematic review on Large Language Models (LLMs),2024
+algorithmic-bias,human-ai-collaboration,W4394859632,Artificial intelligence in healthcare delivery: Prospects and pitfalls,2024
+algorithmic-bias,natural-language-processing,W4394009485,AI-Driven Clinical Decision Support Systems: An Ongoing Pursuit of Potential,2024
+algorithmic-bias,natural-language-processing,W4399367209,Transformers and large language models in healthcare: A review,2024
+algorithmic-bias,patient-autonomy,W4315880904,Ethics and governance of trustworthy medical artificial intelligence,2023
+algorithmic-bias,patient-autonomy,W4392871613,Shaping the future of AI in healthcare through ethics and governance,2024
+algorithmic-bias,precision-medicine,W4386958277,Revolutionizing healthcare: the role of artificial intelligence in clinical practice,2023
+algorithmic-bias,precision-medicine,W4394875731,Enhancing mental health with Artificial Intelligence: Current trends and future prospects,2024
+algorithmic-transparency,data-privacy,W4404467874,Benefits and Risks of AI in Health Care: Narrative Review,2024
+algorithmic-transparency,data-privacy,W4412583868,"Artificial intelligence in personalized nutrition and food manufacturing: a comprehensive review of methods, applications, and future directions",2025
+algorithmic-transparency,health-equity,W4315880904,Ethics and governance of trustworthy medical artificial intelligence,2023
+algorithmic-transparency,health-equity,W4408934813,Trust in AI-assisted health systems and AI’s trust in humans,2025
+algorithmic-transparency,patient-autonomy,W4315880904,Ethics and governance of trustworthy medical artificial intelligence,2023
+algorithmic-transparency,patient-autonomy,W4410711461,From black box to clarity: Strategies for effective AI informed consent in healthcare,2025
+alzheimer-s-disease,mitochondrial-dysfunction,W4383876676,Identification of mitochondrial related signature associated with immune microenvironment in Alzheimer’s disease,2023
+alzheimer-s-disease,mitochondrial-dysfunction,W4413027931,"The Redox Revolution in Brain Medicine: Targeting Oxidative Stress with AI, Multi-Omics and Mitochondrial Therapies for the Precision Eradication of Neurodegeneration",2025
+alzheimer-s-disease,multiple-sclerosis,W4392351678,Virtual brain twins: from basic neuroscience to clinical use,2024
+alzheimer-s-disease,multiple-sclerosis,W4372334418,Single-cell analysis reveals inflammatory interactions driving macular degeneration,2023
+alzheimer-s-disease,neurodegenerative-diseases,W4378528024,"A Dataset of Scalp EEG Recordings of Alzheimer’s Disease, Frontotemporal Dementia and Healthy Subjects from Routine EEG",2023
+alzheimer-s-disease,neurodegenerative-diseases,W4392285688,Machine Learning and Digital Biomarkers Can Detect Early Stages of Neurodegenerative Diseases,2024
+alzheimer-s-disease,neuroimaging,W4391750907,A novel CNN architecture for accurate early detection and classification of Alzheimer’s disease using MRI data,2024
+alzheimer-s-disease,neuroimaging,W4319321475,Conventional machine learning and deep learning in Alzheimer's disease diagnosis using neuroimaging: A review,2023
+alzheimer-s-disease,neuroinflammation,W4409087059,A cerebrospinal fluid synaptic protein biomarker for prediction of cognitive resilience versus decline in Alzheimer’s disease,2025
+alzheimer-s-disease,neuroinflammation,W4411413523,"Multi‐Target Drug Design in Alzheimer's Disease Treatment: Emerging Technologies, Advantages, Challenges, and Limitations",2025
+alzheimer-s-disease,older-adults,W4386624431,Sedentary Behavior and Incident Dementia Among Older Adults,2023
+alzheimer-s-disease,older-adults,W4392162026,Leveraging generative AI to prioritize drug repurposing candidates for Alzheimer’s disease with real-world clinical validation,2024
+alzheimer-s-disease,parkinson-s-disease,W4392285688,Machine Learning and Digital Biomarkers Can Detect Early Stages of Neurodegenerative Diseases,2024
+alzheimer-s-disease,parkinson-s-disease,W4402377819,Enhancing early Parkinson’s disease detection through multimodal deep learning and explainable AI: insights from the PPMI database,2024
+antimicrobial-resistance,drug-discovery,W4392162030,Machine learning for antimicrobial peptide identification and design,2024
+antimicrobial-resistance,drug-discovery,W4410995616,AI-Driven Antimicrobial Peptide Discovery: Mining and Generation,2025
+antimicrobial-resistance,low-resource-settings,W4392926377,Generalizability of machine learning in predicting antimicrobial resistance in E. coli: a multi-country case study in Africa,2024
+antimicrobial-resistance,low-resource-settings,W4410343222,Severe community-acquired pneumonia (sCAP): advances in management and future directions,2025
+antimicrobial-resistance,surveillance-of-disease,W4391400075,The potential application of artificial intelligence in veterinary clinical practice and biomedical research,2024
+antimicrobial-resistance,surveillance-of-disease,W4399255036,"Exploring the synergy of artificial intelligence in microbiology: Advancements, challenges, and future prospects",2024
+anxiety,depression,W4317042343,A Review of Machine Learning and Deep Learning Approaches on Mental Health Diagnosis,2023
+anxiety,depression,W4396735759,"A Multicenter Randomized Controlled Trial of Microbiome-Based Artificial Intelligence-Assisted Personalized Diet vs Low-Fermentable Oligosaccharides, Disaccharides, Monosaccharides, and Polyols Diet: A Novel Approach for the Management of Irritable Bowel Syndrome",2024
+anxiety,mental-health,W4395006720,"Predicting anxiety, depression, and insomnia among Bangladeshi university students using tree‐based machine learning models",2024
+anxiety,mental-health,W4409165421,Photoplethysmography-based HRV analysis and machine learning for real-time stress quantification in mental health applications,2025
+anxiety,neuroimaging,W4389611052,Prediction of anxious depression using multimodal neuroimaging and machine learning,2023
+anxiety,neuroimaging,W4399466595,Diagnosis of mental disorders using machine learning: Literature review and bibliometric mapping from 2012 to 2023,2024
+anxiety,schizophrenia,W4317042343,A Review of Machine Learning and Deep Learning Approaches on Mental Health Diagnosis,2023
+anxiety,schizophrenia,W4315620456,Contribution of ceramides metabolism in psychiatric disorders,2023
+anxiety,sleep,W4392110482,"Sleep Quality, Nutrient Intake, and Social Development Index Predict Metabolic Syndrome in the Tlalpan 2020 Cohort: A Machine Learning and Synthetic Data Study",2024
+anxiety,sleep,W4319031653,Six-month follow-up after recovery of COVID-19 Delta variant survivors via CT-based deep learning,2023
+apoptosis,biomarkers,W4408446707,Multi-cohort cerebrospinal fluid proteomics identifies robust molecular signatures across the Alzheimer disease continuum,2025
+apoptosis,biomarkers,W4405019521,Integrative analysis of PANoptosis-related genes in diabetic retinopathy: machine learning identification and experimental validation,2024
+apoptosis,ferroptosis,W4382344425,Molecular subtypes of lung adenocarcinoma patients for prognosis and therapeutic response prediction with machine learning on 13 programmed cell death patterns,2023
+apoptosis,ferroptosis,W4385410057,CellDeathPred: a deep learning framework for ferroptosis and apoptosis prediction based on cell painting,2023
+apoptosis,gene-expression,W4382344425,Molecular subtypes of lung adenocarcinoma patients for prognosis and therapeutic response prediction with machine learning on 13 programmed cell death patterns,2023
+apoptosis,gene-expression,W4401559365,Predicting lymphoma prognosis using machine learning-based genes associated with lactylation,2024
+apoptosis,molecular-docking,W4407990491,Air pollution and prostate cancer: Unraveling the connection through network toxicology and machine learning,2025
+apoptosis,molecular-docking,W4406605367,Single‐Cell Analysis Integrated With Machine Learning Elucidates the Mechanisms of Nucleus Pulposus Cells Apoptosis in Intervertebral Disc Degeneration and Therapeutic Interventions,2025
+apoptosis,tumor-microenvironment,W4382344425,Molecular subtypes of lung adenocarcinoma patients for prognosis and therapeutic response prediction with machine learning on 13 programmed cell death patterns,2023
+apoptosis,tumor-microenvironment,W4401277898,Machine learning-based biomarker screening for acute myeloid leukemia prognosis and therapy from diverse cell-death patterns,2024
+arrhythmia,atrial-fibrillation,W4385220646,A Deep Learning Approach for Atrial Fibrillation Classification Using Multi-Feature Time Series Data from ECG and PPG,2023
+arrhythmia,atrial-fibrillation,W4321453163,Autonomic nervous system assessment using heart rate variability,2023
+arrhythmia,cardiovascular-disease-diagnosis,W4391289725,Artificial intelligence-enhanced electrocardiography for accurate diagnosis and management of cardiovascular diseases,2024
+arrhythmia,cardiovascular-disease-diagnosis,W4372204067,Automated diagnosis of cardiovascular diseases from cardiac magnetic resonance imaging using deep learning models: A review,2023
+arrhythmia,electrocardiogram,W4317743454,Classifying Cardiac Arrhythmia from ECG Signal Using 1D CNN Deep Learning Model,2023
+arrhythmia,electrocardiogram,W4390334962,An enhanced ResNet-50 deep learning model for arrhythmia detection using electrocardiogram biomedical indicators,2023
+arrhythmia,myocardial-infarction,W4321453163,Autonomic nervous system assessment using heart rate variability,2023
+arrhythmia,myocardial-infarction,W4386602364,A Review of Methods and Applications for a Heart Rate Variability Analysis,2023
+arrhythmia,recurrent-neural-networks,W4386836424,Deep learning for ECG Arrhythmia detection and classification: an overview of progress for period 2017–2023,2023
+arrhythmia,recurrent-neural-networks,W4365520047,DeepArr: An investigative tool for arrhythmia detection using a contextual deep neural network from electrocardiograms (ECG) signals,2023
+arrhythmia,remote-patient-monitoring,W4367856375,Artificial intelligence and remote patient monitoring in US healthcare market: a literature review,2023
+arrhythmia,remote-patient-monitoring,W4319455854,IoT Based System for Heart Monitoring and Arrhythmia Detection Using Machine Learning,2023
+assistive-technology,autism-spectrum-disorder,W4390339324,Breaking Barriers—The Intersection of AI and Assistive Technology in Autism Care: A Narrative Review,2023
+assistive-technology,autism-spectrum-disorder,W4408145708,Integrating AI and Assistive Technologies in Healthcare: Insights from a Narrative Review of Reviews,2025
+assistive-technology,brain-computer-interface,W4317930160,Trends in EEG signal feature extraction applications,2023
+assistive-technology,brain-computer-interface,W4389747613,Intellectual Disability and Technology: An Artificial Intelligence Perspective and Framework,2023
+assistive-technology,internet-of-things,W4323357092,Evaluation of Autism Spectrum Disorder Based on the Healthcare by Using Artificial Intelligence Strategies,2023
+assistive-technology,internet-of-things,W4387540534,Learning at Your Fingertips: An Innovative IoT-Based AI-Powered Braille Learning System,2023
+assistive-technology,mobile-health,W4406618186,Real–Time Assistance Prototype – A New Navigation Aid for Blind people,2025
+assistive-technology,mobile-health,W4410901801,Artificial intelligence-powered smart vision glasses for the visually impaired,2025
+assistive-technology,virtual-reality,W4389300776,Meta smart glasses—large language models and the future for assistive glasses for individuals with vision impairments,2023
+assistive-technology,virtual-reality,W4389747613,Intellectual Disability and Technology: An Artificial Intelligence Perspective and Framework,2023
+atrial-fibrillation,echocardiography,W4388407558,Deep Learning–Enabled Assessment of Left Heart Structure and Function Predicts Cardiovascular Outcomes,2023
+atrial-fibrillation,echocardiography,W4386054412,Mortality Prediction in Patients With or Without Heart Failure Using a Machine Learning Model,2023
+atrial-fibrillation,electrocardiogram,W4386688954,A deep learning-based electrocardiogram risk score for long term cardiovascular death and disease,2023
+atrial-fibrillation,electrocardiogram,W4385220646,A Deep Learning Approach for Atrial Fibrillation Classification Using Multi-Feature Time Series Data from ECG and PPG,2023
+atrial-fibrillation,heart-failure,W4384924330,Artificial intelligence in cardiovascular diseases: diagnostic and therapeutic perspectives,2023
+atrial-fibrillation,heart-failure,W4366816003,"What if your patient switches from Dr. Google to Dr. ChatGPT? A vignette-based survey of the trustworthiness, value, and danger of ChatGPT-generated responses to health questions",2023
+atrial-fibrillation,myocardial-infarction,W4319460018,Deep-Learning for Epicardial Adipose Tissue Assessment With Computed Tomography,2023
+atrial-fibrillation,myocardial-infarction,W4388407558,Deep Learning–Enabled Assessment of Left Heart Structure and Function Predicts Cardiovascular Outcomes,2023
+atrial-fibrillation,stroke,W4319460018,Deep-Learning for Epicardial Adipose Tissue Assessment With Computed Tomography,2023
+atrial-fibrillation,stroke,W4394595781,Longer and better lives for patients with atrial fibrillation: the 9th AFNET/EHRA consensus conference,2024
+autism-spectrum-disorder,graph-neural-networks,W4386265859,Multi-Scale Dynamic Graph Learning for Brain Disorder Detection With Functional MRI,2023
+autism-spectrum-disorder,graph-neural-networks,W4386634607,Multimodal Autism Spectrum Disorder Diagnosis Method Based on DeepGCN,2023
+autism-spectrum-disorder,neuroimaging,W4388019035,Analysis of Brain Imaging Data for the Detection of Early Age Autism Spectrum Disorder Using Transfer Learning Approaches for Internet of Things,2023
+autism-spectrum-disorder,neuroimaging,W4387757612,Autism Detection of MRI Brain Images Using Hybrid Deep CNN With DM-Resnet Classifier,2023
+autism-spectrum-disorder,schizophrenia,W4392922283,Artificial intelligence in positive mental health: a narrative review,2024
+autism-spectrum-disorder,schizophrenia,W4385076760,"Artificial intelligence in psychiatry research, diagnosis, and therapy",2023
+autism-spectrum-disorder,virtual-reality,W4406222743,"Integrating Artificial Intelligence, Internet of Things, and Sensor-Based Technologies: A Systematic Review of Methodologies in Autism Spectrum Disorder Detection",2025
+autism-spectrum-disorder,virtual-reality,W4405574097,AI technology to support adaptive functioning in neurodevelopmental conditions in everyday environments: a systematic review,2024
+biomarkers,fatty-liver-disease,W4411788278,Therapeutic horizons in metabolic dysfunction–associated steatohepatitis,2025
+biomarkers,fatty-liver-disease,W4404894794,"From adiposity to steatosis: metabolic dysfunction-associated steatotic liver disease, a hepatic expression of metabolic syndrome – current insights and future directions",2024
+biomarkers,ferroptosis,W4316038981,Identification of Lipocalin 2 as a Ferroptosis-Related Key Gene Associated with Hypoxic-Ischemic Brain Damage via STAT3/NF-κB Signaling Pathway,2023
+biomarkers,ferroptosis,W4391843328,Analysis and identification of oxidative stress-ferroptosis related biomarkers in ischemic stroke,2024
+biomarkers,gene-expression,W4387881611,Artificial intelligence for predictive biomarker discovery in immuno-oncology: a systematic review,2023
+biomarkers,gene-expression,W4313495080,Artificial intelligence assists precision medicine in cancer treatment,2023
+biomarkers,gene-therapy,W4387331091,Advancements in Heart Failure Management: A Comprehensive Narrative Review of Emerging Therapies,2023
+biomarkers,gene-therapy,W4410894065,Traumatic Brain Injury: Novel Experimental Approaches and Treatment Possibilities,2025
+biomarkers,inflammatory-bowel-disease,W4401659564,Model-informed precision dosing: State of the art and future perspectives,2024
+biomarkers,inflammatory-bowel-disease,W4387375700,"Omics and Multi-Omics in IBD: No Integration, No Breakthroughs",2023
+biomarkers,macrophages,W4405643008,Integrating single-cell RNA-Seq and machine learning to dissect tryptophan metabolism in ulcerative colitis,2024
+biomarkers,macrophages,W4318594443,Revealing EXPH5 as a potential diagnostic gene biomarker of the late stage of COPD based on machine learning analysis,2023
+biomarkers,mass-spectrometry,W4313495080,Artificial intelligence assists precision medicine in cancer treatment,2023
+biomarkers,mass-spectrometry,W4402318685,Transforming Clinical Research: The Power of High-Throughput Omics Integration,2024
+biomarkers,microrna,W4395954533,DeepKEGG: a multi-omics data integration framework with biological insights for cancer recurrence prediction and biomarker discovery,2024
+biomarkers,microrna,W4396933741,Hallmarks of cancer resistance,2024
+biomarkers,mitochondrial-dysfunction,W4316038981,Identification of Lipocalin 2 as a Ferroptosis-Related Key Gene Associated with Hypoxic-Ischemic Brain Damage via STAT3/NF-κB Signaling Pathway,2023
+biomarkers,mitochondrial-dysfunction,W4402198203,Integrating Machine Learning with Multi-Omics Technologies in Geroscience: Towards Personalized Medicine,2024
+biomarkers,protein-protein-interaction-network,W4383217134,Uncovering the potential role of oxidative stress in the development of periodontitis and establishing a stable diagnostic model via combining single-cell and machine learning analysis,2023
+biomarkers,protein-protein-interaction-network,W4403597992,Integrating machine learning and bioinformatics approaches for identifying novel diagnostic gene biomarkers in colorectal cancer,2024
+biomarkers,tumor-microenvironment,W4399863227,Challenges and opportunities in cancer immunotherapy: a Society for Immunotherapy of Cancer (SITC) strategic vision,2024
+biomarkers,tumor-microenvironment,W4395050352,"Comparative investigation of neoadjuvant immunotherapy versus adjuvant immunotherapy in perioperative patients with cancer: a global-scale, cross-sectional, and large-sample informatics study",2024
+blockchain,data-privacy,W4404349806,The role and impact of new technologies on healthcare systems,2024
+blockchain,data-privacy,W4413133443,Digital twin for personalized medicine development,2025
+blockchain,digital-twins,W4403519015,Digital Twins Generated by Artificial Intelligence in Personalized Healthcare,2024
+blockchain,digital-twins,W4413133443,Digital twin for personalized medicine development,2025
+blockchain,federated-learning,W4404516651,"Machine learning approaches for predicting and diagnosing chronic kidney disease: current trends, challenges, solutions, and future directions",2024
+blockchain,federated-learning,W4414929483,Interoperability as a Catalyst for Digital Health and Therapeutics: A Scoping Review of Emerging Technologies and Standards (2015–2025),2025
+blockchain,internet-of-things,W4404349806,The role and impact of new technologies on healthcare systems,2024
+blockchain,internet-of-things,W4388949113,Secure and privacy-preserving automated machine learning operations into end-to-end integrated IoT-edge-artificial intelligence-blockchain monitoring system for diabetes mellitus prediction,2023
+blockchain,mobile-health,W4380050126,Digital Transformation in Toxicology: Improving Communication and Efficiency in Risk Assessment,2023
+blockchain,mobile-health,W4392201347,Digital Anti-Aging Healthcare: An Overview of the Applications of Digital Technologies in Diet Management,2024
+blockchain,telemedicine,W4396733914,The digital transformation in pharmacy: embracing online platforms and the cosmeceutical paradigm shift,2024
+blockchain,telemedicine,W4406269086,"The impact of artificial intelligence on remote healthcare: Enhancing patient engagement, connectivity, and overcoming challenges",2025
+blockchain,virtual-reality,W4405234201,"Encouraging Safety 4.0 to enhance industrial culture: An extensive study of its technologies, roles, and challenges",2024
+blockchain,virtual-reality,W4365152193,"MEDICAL METAVERSE: TECHNOLOGIES, APPLICATIONS, CHALLENGES AND FUTURE",2023
+brain-tumor,convolutional-neural-networks,W4317802907,MRI-based brain tumor detection using convolutional deep learning methods and chosen machine learning techniques,2023
+brain-tumor,convolutional-neural-networks,W4360864690,A Deep Analysis of Brain Tumor Detection from MR Images Using Deep Learning Networks,2023
+brain-tumor,magnetic-resonance-imaging,W4385987583,Brain Tumor Detection Based on Deep Learning Approaches and Magnetic Resonance Imaging,2023
+brain-tumor,magnetic-resonance-imaging,W4360864690,A Deep Analysis of Brain Tumor Detection from MR Images Using Deep Learning Networks,2023
+brain-tumor,medical-image-segmentation,W4388190812,Robust clinical applicable CNN and U-Net based algorithm for MRI classification and segmentation for brain tumor,2023
+brain-tumor,medical-image-segmentation,W4319303005,Brain Tumor Detection and Classification Using Intelligence Techniques: An Overview,2023
+brain-tumor,medical-imaging,W4317802907,MRI-based brain tumor detection using convolutional deep learning methods and chosen machine learning techniques,2023
+brain-tumor,medical-imaging,W4360864690,A Deep Analysis of Brain Tumor Detection from MR Images Using Deep Learning Networks,2023
+brain-tumor,transformer-models,W4365135358,"Vision Transformers, Ensemble Model, and Transfer Learning Leveraging Explainable AI for Brain Tumor Detection and Classification",2023
+brain-tumor,transformer-models,W4392465065,A novel Swin transformer approach utilizing residual multi-layer perceptron for diagnosing brain tumors in MRI images,2024
+brain-computer-interface,eeg,W4319934143,LGGNet: Learning From Local-Global-Graph Representations for Brain–Computer Interface,2023
+brain-computer-interface,eeg,W4379055511,LMDA-Net:A lightweight multi-dimensional attention network for general EEG-based brain-computer interfaces and interpretability,2023
+brain-computer-interface,recurrent-neural-networks,W4395666645,Online speech synthesis using a chronically implanted brain–computer interface in an individual with ALS,2024
+brain-computer-interface,recurrent-neural-networks,W4389262654,An in-depth survey on Deep Learning-based Motor Imagery Electroencephalogram (EEG) classification,2023
+brain-computer-interface,transformer-models,W4388240351,"Deep Learning in EEG-Based BCIs: A Comprehensive Review of Transformer Models, Advantages, Challenges, and Applications",2023
+brain-computer-interface,transformer-models,W4368341067,A transformer-based deep neural network model for SSVEP classification,2023
+brain-computer-interface,virtual-reality,W4389747613,Intellectual Disability and Technology: An Artificial Intelligence Perspective and Framework,2023
+brain-computer-interface,virtual-reality,W4408268169,Artificial intelligence in stroke rehabilitation: From acute care to long-term recovery,2025
+breast-cancer,colorectal-cancer,W4360826436,Single test-based diagnosis of multiple cancer types using Exosome-SERS-AI for early stage cancers,2023
+breast-cancer,colorectal-cancer,W4386117408,Assessment of Artificial Intelligence Chatbot Responses to Top Searched Queries About Cancer,2023
+breast-cancer,liquid-biopsy,W4387539654,Multimodal analysis of methylomics and fragmentomics in plasma cell-free DNA for multi-cancer early detection and localization,2023
+breast-cancer,liquid-biopsy,W4386806208,A spectroscopic liquid biopsy for the earlier detection of multiple cancer types,2023
+breast-cancer,lung-cancer,W4360826436,Single test-based diagnosis of multiple cancer types using Exosome-SERS-AI for early stage cancers,2023
+breast-cancer,lung-cancer,W4386117408,Assessment of Artificial Intelligence Chatbot Responses to Top Searched Queries About Cancer,2023
+breast-cancer,prostate-cancer,W4386117408,Assessment of Artificial Intelligence Chatbot Responses to Top Searched Queries About Cancer,2023
+breast-cancer,prostate-cancer,W4396919221,Enhancing Readability of Online Patient-Facing Content: The Role of AI Chatbots in Improving Cancer Information Accessibility,2024
+breast-cancer,radiomics,W4402564227,Radiomics in breast cancer: Current advances and future directions,2024
+breast-cancer,radiomics,W4360796946,"Longitudinal MRI-based fusion novel model predicts pathological complete response in breast cancer treated with neoadjuvant chemotherapy: a multicenter, retrospective study",2023
+breast-cancer,support-vector-machine,W4372193958,A comparative assessment of machine learning algorithms with the Least Absolute Shrinkage and Selection Operator for breast cancer detection and prediction,2023
+breast-cancer,support-vector-machine,W4376255256,Development and validation of a radiopathomic model for predicting pathologic complete response to neoadjuvant chemotherapy in breast cancer patients,2023
+breast-cancer,ultrasound,W4402564227,Radiomics in breast cancer: Current advances and future directions,2024
+breast-cancer,ultrasound,W4319334001,Beyond Breast Density: Risk Measures for Breast Cancer in Multiple Imaging Modalities,2023
+cardiovascular-disease-diagnosis,echocardiography,W4321372215,The Role of Artificial Intelligence in Echocardiography,2023
+cardiovascular-disease-diagnosis,echocardiography,W4388046439,Adopting artificial intelligence in cardiovascular medicine: a scoping review,2023
+cardiovascular-disease-diagnosis,electrocardiogram,W4317496162,A Multi-View Multi-Scale Neural Network for Multi-Label ECG Classification,2023
+cardiovascular-disease-diagnosis,electrocardiogram,W4327714824,Heart disease classification based on ECG using machine learning models,2023
+cardiovascular-disease-diagnosis,heart-disease,W4409126604,Machine learning and multi-omics integration: advancing cardiovascular translational research and clinical practice,2025
+cardiovascular-disease-diagnosis,heart-disease,W4372204067,Automated diagnosis of cardiovascular diseases from cardiac magnetic resonance imaging using deep learning models: A review,2023
+cardiovascular-disease-diagnosis,heart-failure,W4397032058,Development and validation of machine learning algorithms based on electrocardiograms for cardiovascular diagnoses at the population level,2024
+cardiovascular-disease-diagnosis,heart-failure,W4388046439,Adopting artificial intelligence in cardiovascular medicine: a scoping review,2023
+chatgpt,deepseek,W4409695426,Benchmark evaluation of DeepSeek large language models in clinical decision-making,2025
+chatgpt,deepseek,W4407413809,DeepSeek versus ChatGPT: Multimodal artificial intelligence revolutionizing scientific discovery. From language editing to autonomous content generation—Redefining innovation in research and practice,2025
+chatgpt,generative-ai,W4384561707,Large language models in medicine,2023
+chatgpt,generative-ai,W4383346782,The imperative for regulatory oversight of large language models (or generative AI) in healthcare,2023
+chatgpt,google-gemini,W4398203672,Hallucination Rates and Reference Accuracy of ChatGPT and Bard for Systematic Reviews: Comparative Analysis,2024
+chatgpt,google-gemini,W4380291159,"Performance of ChatGPT, GPT-4, and Google Bard on a Neurosurgery Oral Boards Preparation Question Bank",2023
+chatgpt,hallucinations,W4327946446,"ChatGPT Utility in Healthcare Education, Research, and Practice: Systematic Review on the Promising Perspectives and Valid Concerns",2023
+chatgpt,hallucinations,W4398203672,Hallucination Rates and Reference Accuracy of ChatGPT and Bard for Systematic Reviews: Comparative Analysis,2024
+chatgpt,large-language-models,W4319662928,Performance of ChatGPT on USMLE: Potential for AI-assisted medical education using large language models,2023
+chatgpt,large-language-models,W4384561707,Large language models in medicine,2023
+chatgpt,medical-education,W4319460874,How Does ChatGPT Perform on the United States Medical Licensing Examination (USMLE)? The Implications of Large Language Models for Medical Education and Knowledge Assessment,2023
+chatgpt,medical-education,W4368367885,"ChatGPT in medicine: an overview of its applications, advantages, limitations, future prospects, and ethical considerations",2023
+chatgpt,medical-question-answering,W4380995257,Utility of ChatGPT in Clinical Practice,2023
+chatgpt,medical-question-answering,W4387242094,Accuracy and Reliability of Chatbot Responses to Physician Questions,2023
+chatgpt,patient-education,W4327946446,"ChatGPT Utility in Healthcare Education, Research, and Practice: Systematic Review on the Promising Perspectives and Valid Concerns",2023
+chatgpt,patient-education,W4377010595,"Translating radiology reports into plain language using ChatGPT and GPT-4 with prompt learning: results, limitations, and potential",2023
+chatgpt,prompt-engineering,W4386867830,Prompt Engineering as an Important Emerging Skill for Medical Professionals: Tutorial,2023
+chatgpt,prompt-engineering,W4391971084,Prompt engineering in consistency and reliability with the evidence-based guideline for LLMs,2024
+chest-radiography,computer-aided-diagnosis,W4389947931,Measuring the Impact of AI in the Diagnosis of Hospitalized Patients,2023
+chest-radiography,computer-aided-diagnosis,W4319333852,AI Improves Nodule Detection on Chest Radiographs in a Health Screening Population: A Randomized Controlled Trial,2023
+chest-radiography,convolutional-neural-networks,W4378528007,Detection of Pneumonia from Chest X-ray Images Utilizing MobileNet Model,2023
+chest-radiography,convolutional-neural-networks,W4319940243,High-precision multiclass classification of lung disease through customized MobileNetV2 from chest X-ray images,2023
+chest-radiography,covid-19,W4400903160,Deep Learning for Pneumonia Detection in Chest X-ray Images: A Comprehensive Survey,2024
+chest-radiography,covid-19,W4315498026,Utilisation of deep learning for COVID-19 diagnosis,2023
+chest-radiography,medical-imaging,W4394683903,Generative models improve fairness of medical classifiers under distribution shifts,2024
+chest-radiography,medical-imaging,W4391361574,Efficient pneumonia detection using Vision Transformers on chest X-rays,2024
+chest-radiography,pneumonia,W4389947931,Measuring the Impact of AI in the Diagnosis of Hospitalized Patients,2023
+chest-radiography,pneumonia,W4378528007,Detection of Pneumonia from Chest X-ray Images Utilizing MobileNet Model,2023
+chest-radiography,tuberculosis,W4384831205,Deep learning models for tuberculosis detection and infected region visualization in chest X-ray images,2023
+chest-radiography,tuberculosis,W4319067116,Lung Diseases Detection Using Various Deep Learning Algorithms,2023
+chronic-obstructive-pulmonary-disease,heart-failure,W4389947931,Measuring the Impact of AI in the Diagnosis of Hospitalized Patients,2023
+chronic-obstructive-pulmonary-disease,heart-failure,W4392372590,Using machine learning techniques to predict the risk of osteoporosis based on nationwide chronic disease data,2024
+chronic-obstructive-pulmonary-disease,lung-cancer,W4387472768,Effects of Hormone Replacement Therapy on Women's Lung Health and Disease,2023
+chronic-obstructive-pulmonary-disease,lung-cancer,W4383501128,A survey on artificial intelligence in pulmonary imaging,2023
+chronic-obstructive-pulmonary-disease,pneumonia,W4389947931,Measuring the Impact of AI in the Diagnosis of Hospitalized Patients,2023
+chronic-obstructive-pulmonary-disease,pneumonia,W4388293246,Pulmonary disease detection and classification in patient respiratory audio files using long short-term memory neural networks,2023
+chronic-obstructive-pulmonary-disease,remote-patient-monitoring,W4391616844,A machine learning model for predicting acute exacerbation of in-home chronic obstructive pulmonary disease patients,2024
+chronic-obstructive-pulmonary-disease,remote-patient-monitoring,W4392039119,An Accelerometer-Based Wearable Patch for Robust Respiratory Rate and Wheeze Detection Using Deep Learning,2024
+chronic-obstructive-pulmonary-disease,tuberculosis,W4392000329,Leveraging AI and Machine Learning to Develop and Evaluate a Contextualized User-Friendly Cough Audio Classifier for Detecting Respiratory Diseases: Protocol for a Diagnostic Study in Rural Tanzania,2024
+chronic-obstructive-pulmonary-disease,tuberculosis,W4403599612,Chronic Lower Respiratory Diseases detection based on Deep Recursive Convolutional Neural Network,2024
+clinical-decision-support,electronic-health-records,W4392452991,AI in diagnostic imaging: Revolutionising accuracy and efficiency,2024
+clinical-decision-support,electronic-health-records,W4402155831,"Multimodal Large Language Models in Health Care: Applications, Challenges, and Future Outlook",2024
+clinical-decision-support,explainable-ai,W4404134492,Bias in medical AI: Implications for clinical decision-making,2024
+clinical-decision-support,explainable-ai,W4394009485,AI-Driven Clinical Decision Support Systems: An Ongoing Pursuit of Potential,2024
+clinical-decision-support,large-language-models,W4319662928,Performance of ChatGPT on USMLE: Potential for AI-assisted medical education using large language models,2023
+clinical-decision-support,large-language-models,W4400324908,Evaluation and mitigation of the limitations of large language models in clinical decision-making,2024
+clinical-decision-support,triage,W4403813762,Large Language Model Influence on Diagnostic Reasoning,2024
+clinical-decision-support,triage,W4392782765,The Breakthrough of Large Language Models Release for Medical Applications: 1-Year Timeline and Perspectives,2024
+clinical-documentation,electronic-health-records,W4391995913,Ambient Artificial Intelligence Scribes to Alleviate the Burden of Clinical Documentation,2024
+clinical-documentation,electronic-health-records,W4410019803,Evaluation of an Ambient Artificial Intelligence Documentation Platform for Clinicians,2025
+clinical-documentation,generative-ai,W4383346782,The imperative for regulatory oversight of large language models (or generative AI) in healthcare,2023
+clinical-documentation,generative-ai,W4399083018,Intelligent Clinical Documentation: Harnessing Generative AI for Patient-Centric Clinical Note Generation,2024
+clinical-documentation,hallucinations,W4410343193,A framework to assess clinical safety and hallucination rates of LLMs for medical text summarisation,2025
+clinical-documentation,hallucinations,W4392643126,Generative Artificial Intelligence to Transform Inpatient Discharge Summaries to Patient-Friendly Language and Format,2024
+clinical-documentation,large-language-models,W4383346782,The imperative for regulatory oversight of large language models (or generative AI) in healthcare,2023
+clinical-documentation,large-language-models,W4399083018,Intelligent Clinical Documentation: Harnessing Generative AI for Patient-Centric Clinical Note Generation,2024
+clinical-documentation,natural-language-processing,W4399083018,Intelligent Clinical Documentation: Harnessing Generative AI for Patient-Centric Clinical Note Generation,2024
+clinical-documentation,natural-language-processing,W4391995913,Ambient Artificial Intelligence Scribes to Alleviate the Burden of Clinical Documentation,2024
+colonoscopy,colorectal-cancer,W4413186556,"Endoscopist deskilling risk after exposure to artificial intelligence in colonoscopy: a multicentre, observational study",2025
+colonoscopy,colorectal-cancer,W4386213466,Real-Time Computer-Aided Detection of Colorectal Neoplasia During Colonoscopy,2023
+colonoscopy,computer-aided-diagnosis,W4386213466,Real-Time Computer-Aided Detection of Colorectal Neoplasia During Colonoscopy,2023
+colonoscopy,computer-aided-diagnosis,W4402075868,Use of artificial intelligence improves colonoscopy performance in adenoma detection: a systematic review and meta-analysis,2024
+colonoscopy,inflammatory-bowel-disease,W4409983468,British Society of Gastroenterology guidelines on colorectal surveillance in inflammatory bowel disease,2025
+colonoscopy,inflammatory-bowel-disease,W4392243792,Artificial intelligence in endoscopy related to inflammatory bowel disease: A systematic review,2024
+colonoscopy,medical-image-segmentation,W4380992399,Using DUCK-Net for polyp image segmentation,2023
+colonoscopy,medical-image-segmentation,W4384080300,META-Unet: Multi-Scale Efficient Transformer Attention Unet for Fast and High-Accuracy Polyp Segmentation,2023
+colonoscopy,transformer-models,W4384080300,META-Unet: Multi-Scale Efficient Transformer Attention Unet for Fast and High-Accuracy Polyp Segmentation,2023
+colonoscopy,transformer-models,W4386320369,DeepPoly: Deep Learning-Based Polyps Segmentation and Classification for Autonomous Colonoscopy Examination,2023
+colorectal-cancer,gastric-cancer,W4360826436,Single test-based diagnosis of multiple cancer types using Exosome-SERS-AI for early stage cancers,2023
+colorectal-cancer,gastric-cancer,W4387539654,Multimodal analysis of methylomics and fragmentomics in plasma cell-free DNA for multi-cancer early detection and localization,2023
+colorectal-cancer,gut-microbiome,W4391841701,Explainable artificial intelligence for microbiome data analysis in colorectal cancer biomarker identification,2024
+colorectal-cancer,gut-microbiome,W4401094038,"Comparison between 16S rRNA and shotgun sequencing in colorectal cancer, advanced colorectal lesions, and healthy human gut microbiota",2024
+colorectal-cancer,inflammatory-bowel-disease,W4399861514,Non-stem cell lineages as an alternative origin of intestinal tumorigenesis in the context of inflammation,2024
+colorectal-cancer,inflammatory-bowel-disease,W4362470195,Automatic disease prediction from human gut metagenomic data using boosting GraphSAGE,2023
+colorectal-cancer,liquid-biopsy,W4392950648,Advances in Precision Medicine Approaches for Colorectal Cancer: From Molecular Profiling to Targeted Therapies,2024
+colorectal-cancer,liquid-biopsy,W4387539654,Multimodal analysis of methylomics and fragmentomics in plasma cell-free DNA for multi-cancer early detection and localization,2023
+colorectal-cancer,prostate-cancer,W4386117408,Assessment of Artificial Intelligence Chatbot Responses to Top Searched Queries About Cancer,2023
+colorectal-cancer,prostate-cancer,W4396919221,Enhancing Readability of Online Patient-Facing Content: The Role of AI Chatbots in Improving Cancer Information Accessibility,2024
+computed-tomography,covid-19,W4315498026,Utilisation of deep learning for COVID-19 diagnosis,2023
+computed-tomography,covid-19,W4391264656,Automated detection and forecasting of COVID-19 using deep learning techniques: A review,2024
+computed-tomography,echocardiography,W4382918014,Multi-modality imaging in aortic stenosis: an EACVI clinical consensus document,2023
+computed-tomography,echocardiography,W4390789949,Applications of AI in multi-modal imaging for cardiovascular disease,2024
+computed-tomography,image-reconstruction,W4318620303,Deep Learning Image Reconstruction for CT: Technical Principles and Clinical Prospects,2023
+computed-tomography,image-reconstruction,W4394857089,Role of Artificial Intelligence in Medical Image Analysis: A Review of Current Trends and Future Directions,2024
+computed-tomography,lung-cancer,W4319067116,Lung Diseases Detection Using Various Deep Learning Algorithms,2023
+computed-tomography,lung-cancer,W4391437034,A methodical exploration of imaging modalities from dataset to detection through machine learning paradigms in prominent lung disease diagnosis: a review,2024
+computed-tomography,magnetic-resonance-imaging,W4366494274,Image harmonization: A review of statistical and deep learning methods for removing batch effects and evaluation metrics for effective harmonization,2023
+computed-tomography,magnetic-resonance-imaging,W4386884927,A Review of Recent Advances in Brain Tumor Diagnosis Based on AI-Based Classification,2023
+computed-tomography,medical-image-segmentation,W4391264656,Automated detection and forecasting of COVID-19 using deep learning techniques: A review,2024
+computed-tomography,medical-image-segmentation,W4394857089,Role of Artificial Intelligence in Medical Image Analysis: A Review of Current Trends and Future Directions,2024
+computed-tomography,medical-imaging,W4386884927,A Review of Recent Advances in Brain Tumor Diagnosis Based on AI-Based Classification,2023
+computed-tomography,medical-imaging,W4319067116,Lung Diseases Detection Using Various Deep Learning Algorithms,2023
+computed-tomography,radiomics,W4390519917,"Comparing three-dimensional and two-dimensional deep-learning, radiomics, and fusion models for predicting occult lymph node metastasis in laryngeal squamous cell carcinoma based on CT imaging: a multicentre, retrospective, diagnostic study",2024
+computed-tomography,radiomics,W4399572703,Application of radiomics for preoperative prediction of lymph node metastasis in colorectal cancer: a systematic review and meta-analysis,2024
+computed-tomography,ultrasound,W4402037259,Assessing GPT-4 multimodal performance in radiological image analysis,2024
+computed-tomography,ultrasound,W4391264656,Automated detection and forecasting of COVID-19 using deep learning techniques: A review,2024
+computer-aided-diagnosis,convolutional-neural-networks,W4389885061,How Artificial Intelligence Is Shaping Medical Imaging Technology: A Survey of Innovations and Applications,2023
+computer-aided-diagnosis,convolutional-neural-networks,W4396662789,Diagnosis and Evaluation of Stomach Surgery with CNN Neural Network,2024
+computer-aided-diagnosis,dental-imaging,W4392139441,Artificial intelligence for radiographic imaging detection of caries lesions: a systematic review,2024
+computer-aided-diagnosis,dental-imaging,W4379660234,An overview of image processing for dental diagnosis,2023
+computer-aided-diagnosis,glaucoma,W4366281042,Retinal Disease Detection Using Deep Learning Techniques: A Comprehensive Review,2023
+computer-aided-diagnosis,glaucoma,W4378516865,Automatic Diagnosis of Glaucoma from Retinal Images Using Deep Learning Approach,2023
+computer-aided-diagnosis,retinal-imaging,W4378516865,Automatic Diagnosis of Glaucoma from Retinal Images Using Deep Learning Approach,2023
+computer-aided-diagnosis,retinal-imaging,W4361006024,Detection and classification of red lesions from retinal images for diabetic retinopathy detection using deep learning models,2023
+computer-aided-diagnosis,skin-cancer,W4385755820,A comprehensive study on skin cancer detection using artificial neural network (ANN) and convolutional neural network (CNN),2023
+computer-aided-diagnosis,skin-cancer,W4380148842,A survey on deep learning for skin lesion segmentation,2023
+convolutional-neural-networks,dental-imaging,W4313825652,An Explainable Deep Learning Model to Prediction Dental Caries Using Panoramic Radiograph Images,2023
+convolutional-neural-networks,dental-imaging,W4392139441,Artificial intelligence for radiographic imaging detection of caries lesions: a systematic review,2024
+convolutional-neural-networks,diabetic-retinopathy,W4381433571,Using Deep Learning Architectures for Detection and Classification of Diabetic Retinopathy,2023
+convolutional-neural-networks,diabetic-retinopathy,W4366419977,Development of revised ResNet-50 for diabetic retinopathy detection,2023
+convolutional-neural-networks,glaucoma,W4366281042,Retinal Disease Detection Using Deep Learning Techniques: A Comprehensive Review,2023
+convolutional-neural-networks,glaucoma,W4378516865,Automatic Diagnosis of Glaucoma from Retinal Images Using Deep Learning Approach,2023
+convolutional-neural-networks,medical-imaging,W4389885061,How Artificial Intelligence Is Shaping Medical Imaging Technology: A Survey of Innovations and Applications,2023
+convolutional-neural-networks,medical-imaging,W4317802907,MRI-based brain tumor detection using convolutional deep learning methods and chosen machine learning techniques,2023
+convolutional-neural-networks,pneumonia,W4378528007,Detection of Pneumonia from Chest X-ray Images Utilizing MobileNet Model,2023
+convolutional-neural-networks,pneumonia,W4319940243,High-precision multiclass classification of lung disease through customized MobileNetV2 from chest X-ray images,2023
+convolutional-neural-networks,recurrent-neural-networks,W4388459526,Medical image analysis using deep learning algorithms,2023
+convolutional-neural-networks,recurrent-neural-networks,W4386836424,Deep learning for ECG Arrhythmia detection and classification: an overview of progress for period 2017–2023,2023
+convolutional-neural-networks,retinal-imaging,W4379056057,A Hybrid Convolutional Neural Network Model for Automatic Diabetic Retinopathy Classification From Fundus Images,2023
+convolutional-neural-networks,retinal-imaging,W4378516865,Automatic Diagnosis of Glaucoma from Retinal Images Using Deep Learning Approach,2023
+convolutional-neural-networks,skin-cancer,W4362665647,DSCC_Net: Multi-Classification Deep Learning Models for Diagnosing of Skin Cancer Using Dermoscopic Images,2023
+convolutional-neural-networks,skin-cancer,W4382292469,DeepSkin: A Deep Learning Approach for Skin Cancer Classification,2023
+convolutional-neural-networks,transformer-models,W4386836424,Deep learning for ECG Arrhythmia detection and classification: an overview of progress for period 2017–2023,2023
+convolutional-neural-networks,transformer-models,W4318476344,Machine Learning Methods for Cancer Classification Using Gene Expression Data: A Review,2023
+covid-19,pneumonia,W4400903160,Deep Learning for Pneumonia Detection in Chest X-ray Images: A Comprehensive Survey,2024
+covid-19,pneumonia,W4313889858,DMFL_Net: A Federated Learning-Based Framework for the Classification of COVID-19 from Multiple Chest Diseases Using X-rays,2023
+covid-19,surveillance-of-disease,W4387956898,Using artificial intelligence to improve public health: a narrative review,2023
+covid-19,surveillance-of-disease,W4315648146,Artificial Intelligence in Pharmaceutical and Healthcare Research,2023
+covid-19,tuberculosis,W4313889858,DMFL_Net: A Federated Learning-Based Framework for the Classification of COVID-19 from Multiple Chest Diseases Using X-rays,2023
+covid-19,tuberculosis,W4400257484,An explainable artificial intelligence model for multiple lung diseases classification from chest X-ray images using fine-tuned transfer learning,2024
+data-governance,data-privacy,W4408031361,"Artificial intelligence in public health: promises, challenges, and an agenda for policy makers and public health institutions",2025
+data-governance,data-privacy,W4402369854,Clinician voices on ethics of LLM integration in healthcare: a thematic analysis of ethical concerns and implications,2024
+data-governance,federated-learning,W4414929483,Interoperability as a Catalyst for Digital Health and Therapeutics: A Scoping Review of Emerging Technologies and Standards (2015–2025),2025
+data-governance,federated-learning,W4412751205,AI and Machine Learning in Transplantation,2025
+data-privacy,digital-literacy,W4313560381,Artificial intelligence and digital medicine for integrated home care services in Italy: Opportunities and limits,2023
+data-privacy,digital-literacy,W4415150582,"Artificial intelligence in nursing practice: a qualitative study of nurses’ perspectives on opportunities, challenges, and ethical implications",2025
+data-privacy,drug-discovery,W4379470483,A Review of the Role of Artificial Intelligence in Healthcare,2023
+data-privacy,drug-discovery,W4392599656,Generative AI in Medical Practice: In-Depth Exploration of Privacy and Security Challenges,2024
+data-privacy,electronic-health-records,W4379470483,A Review of the Role of Artificial Intelligence in Healthcare,2023
+data-privacy,electronic-health-records,W4392452991,AI in diagnostic imaging: Revolutionising accuracy and efficiency,2024
+data-privacy,federated-learning,W4405893938,Towards secure and trusted AI in healthcare: A systematic review of emerging innovations and ethical challenges,2024
+data-privacy,federated-learning,W4388980030,A review on brain tumor segmentation based on deep learning methods with federated learning techniques,2023
+data-privacy,human-ai-collaboration,W4393119065,The ethics of ChatGPT in medicine and healthcare: a systematic review on Large Language Models (LLMs),2024
+data-privacy,human-ai-collaboration,W4392691776,Assessing the research landscape and clinical utility of large language models: a scoping review,2024
+data-privacy,natural-language-processing,W4406081553,"The Impact of Artificial Intelligence on Healthcare: A Comprehensive Review of Advancements in Diagnostics, Treatment, and Operational Efficiency",2025
+data-privacy,natural-language-processing,W4389083111,Security Implications of AI Chatbots in Health Care,2023
+data-privacy,patient-autonomy,W4390590422,Challenges of artificial intelligence in medicine and dermatology,2024
+data-privacy,patient-autonomy,W4396973423,Ethical considerations and concerns in the implementation of AI in pharmacy practice: a cross-sectional study,2024
+data-privacy,precision-medicine,W4386958277,Revolutionizing healthcare: the role of artificial intelligence in clinical practice,2023
+data-privacy,precision-medicine,W4394875731,Enhancing mental health with Artificial Intelligence: Current trends and future prospects,2024
+data-privacy,radiotherapy,W4409269467,Next-generation agentic AI for transforming healthcare,2025
+data-privacy,radiotherapy,W4382651942,Smart Smile: Revolutionizing Dentistry With Artificial Intelligence,2023
+data-privacy,surveillance-of-disease,W4408031361,"Artificial intelligence in public health: promises, challenges, and an agenda for policy makers and public health institutions",2025
+data-privacy,surveillance-of-disease,W4411572536,Artificial intelligence in early warning systems for infectious disease surveillance: a systematic review,2025
+data-privacy,wearable-devices,W4393353064,The Role of AI in Hospitals and Clinics: Transforming Healthcare in the 21st Century,2024
+data-privacy,wearable-devices,W4390584313,A Conceptual Model for Inclusive Technology: Advancing Disability Inclusion through Artificial Intelligence,2024
+deepseek,google-gemini,W4409695426,Benchmark evaluation of DeepSeek large language models in clinical decision-making,2025
+deepseek,google-gemini,W4409461870,Artificial intelligence performance in answering multiple-choice oral pathology questions: a comparative analysis,2025
+deepseek,large-language-models,W4407413809,DeepSeek versus ChatGPT: Multimodal artificial intelligence revolutionizing scientific discovery. From language editing to autonomous content generation—Redefining innovation in research and practice,2025
+deepseek,large-language-models,W4409461870,Artificial intelligence performance in answering multiple-choice oral pathology questions: a comparative analysis,2025
+deepseek,patient-education,W4410331119,DeepSeek vs ChatGPT: a comparison study of their performance in answering prostate cancer radiotherapy questions in multiple languages,2025
+deepseek,patient-education,W4413422755,"Performance of Advanced Artificial Intelligence Models in Pulp Therapy for Immature Permanent Teeth: A Comparison of ChatGPT-4 Omni, DeepSeek, and Gemini Advanced in Accuracy, Completeness, Response Time, and Readability",2025
+dental-imaging,medical-image-segmentation,W4385367211,A review of deep learning in dentistry,2023
+dental-imaging,medical-image-segmentation,W4379259886,Artificial intelligence in the diagnosis of dental diseases on panoramic radiographs: a preliminary study,2023
+dental-imaging,radiotherapy,W4386882144,Digital Dentistry: Transformation of Oral Health and Dental Education with Technology,2023
+dental-imaging,radiotherapy,W4405372099,Artificial Intelligence in Dentistry: A Descriptive Review,2024
+depression,eeg,W4377021644,Electroencephalography-Based Depression Detection Using Multiple Machine Learning Techniques,2023
+depression,eeg,W4382769645,DepCap: A Smart Healthcare Framework for EEG Based Depression Detection Using Time-Frequency Response and Deep Neural Network,2023
+depression,mental-health,W4410867674,The Application and Ethical Implication of Generative AI in Mental Health: Systematic Review,2025
+depression,mental-health,W4324149073,Automated major depressive disorder diagnosis using a dual-input deep learning model and image generation from EEG signals,2023
+depression,neuroimaging,W4390694374,A Systematic Evaluation of Machine Learning–Based Biomarkers for Major Depressive Disorder,2024
+depression,neuroimaging,W4321002370,Functional connectivity signatures of major depressive disorder: machine learning analysis of two multicenter neuroimaging studies,2023
+depression,older-adults,W4407820891,A machine-learning-derived online prediction model for depression risk in COPD patients: A retrospective cohort study from CHARLS,2025
+depression,older-adults,W4366496880,Interpretable Machine Learning for Fall Prediction Among Older Adults in China,2023
+depression,schizophrenia,W4317042343,A Review of Machine Learning and Deep Learning Approaches on Mental Health Diagnosis,2023
+depression,schizophrenia,W4387568435,A comparative atlas of single-cell chromatin accessibility in the human brain,2023
+depression,sleep,W4388642380,Automatic Sleep Staging Based on Contextual Scalograms and Attention Convolution Neural Network Using Single-Channel EEG,2023
+depression,sleep,W4389537615,The Clinical Profile of Patients with COPD Is Conditioned by Age,2023
+diabetes,hba1c,W4321606324,An Integrated Digital Health Care Platform for Diabetes Management With AI-Based Dietary Management: 48-Week Results From a Randomized Controlled Trial,2023
+diabetes,hba1c,W4315928539,Advances in Continuous Glucose Monitoring and Integrated Devices for Management of Diabetes with Insulin-Based Therapy: Improvement in Glycemic Control,2023
+diabetes,heart-disease,W4381662000,Ensemble Learning for Disease Prediction: A Review,2023
+diabetes,heart-disease,W4387012889,Machine learning in precision diabetes care and cardiovascular risk prediction,2023
+diabetes,hypertension,W4402079905,Optical coherence tomography angiography of the retina and choroid in systemic diseases,2024
+diabetes,hypertension,W4409493818,The Use of an Artificial Intelligence Platform OpenEvidence to Augment Clinical Decision-Making for Primary Care Physicians,2025
+diabetes,nhanes,W4362610473,Machine Learning as a Support for the Diagnosis of Type 2 Diabetes,2023
+diabetes,nhanes,W4396518028,"Diabetes mellitus, systemic inflammation and overactive bladder",2024
+diabetes,obesity,W4322720015,Myocardial Metabolomics of Human Heart Failure With Preserved Ejection Fraction,2023
+diabetes,obesity,W4376640752,AI-based CT Body Composition Identifies Myosteatosis as Key Mortality Predictor in Asymptomatic Adults,2023
+diabetes,personalized-nutrition,W4411823731,"Functional Foods in Modern Nutrition Science: Mechanisms, Evidence, and Public Health Implications",2025
+diabetes,personalized-nutrition,W4406102289,Investigation and Assessment of AI’s Role in Nutrition—An Updated Narrative Review of the Evidence,2025
+diabetes,random-forest,W4384557662,Application of Machine Learning Models for Early Detection and Accurate Classification of Type 2 Diabetes,2023
+diabetes,random-forest,W4315706275,Prediction of type 2 diabetes mellitus using hematological factors based on machine learning approaches: a cohort study analysis,2023
+diabetes,support-vector-machine,W4384557662,Application of Machine Learning Models for Early Detection and Accurate Classification of Type 2 Diabetes,2023
+diabetes,support-vector-machine,W4313543912,A hybrid super ensemble learning model for the early-stage prediction of diabetes risk,2023
+diabetic-retinopathy,glaucoma,W4366281042,Retinal Disease Detection Using Deep Learning Techniques: A Comprehensive Review,2023
+diabetic-retinopathy,glaucoma,W4390905608,DeepDiabetic: An Identification System of Diabetic Eye Diseases Using Deep Neural Networks,2024
+diabetic-retinopathy,hba1c,W4386725636,Prediction of diabetic kidney disease risk using machine learning models: A population-based cohort study of Asian adults,2023
+diabetic-retinopathy,hba1c,W4386387048,Deep learning algorithms to detect diabetic kidney disease from retinal photographs in multiethnic populations with diabetes,2023
+diabetic-retinopathy,optical-coherence-tomography,W4399066991,Artificial intelligence in retinal screening using OCT images: A review of the last decade (2013–2023),2024
+diabetic-retinopathy,optical-coherence-tomography,W4401933482,Artificial intelligence for retinal diseases,2024
+diabetic-retinopathy,retinal-imaging,W4390588537,A deep learning system for predicting time to progression of diabetic retinopathy,2024
+diabetic-retinopathy,retinal-imaging,W4385520129,Overcoming Nonlinear Dynamics in Diabetic Retinopathy Classification: A Robust AI-Based Model with Chaotic Swarm Intelligence Optimization and Recurrent Long Short-Term Memory,2023
+digital-literacy,health-equity,W4407151133,Investigation into Application of AI and Telemedicine in Rural Communities: A Systematic Literature Review,2025
+digital-literacy,health-equity,W4390921272,"Artificial intelligence, ChatGPT, and other large language models for social determinants of health: Current state and future directions",2024
+digital-literacy,low-resource-settings,W4407151133,Investigation into Application of AI and Telemedicine in Rural Communities: A Systematic Literature Review,2025
+digital-literacy,low-resource-settings,W4404708374,25 Years of Digital Health Toward Universal Health Coverage in Low- and Middle-Income Countries: Rapid Systematic Review,2024
+digital-literacy,mobile-health,W4404708374,25 Years of Digital Health Toward Universal Health Coverage in Low- and Middle-Income Countries: Rapid Systematic Review,2024
+digital-literacy,mobile-health,W4394865433,Comprehensive and personalized approach is a critical area for developing remote cardiac rehabilitation programs,2024
+digital-literacy,nursing,W4414520430,"Artificial intelligence in nursing: a systematic review of attitudes, literacy, readiness, and adoption intentions among nursing students and practicing nurses",2025
+digital-literacy,nursing,W4404631436,Nursing students' attitudes and literacy toward artificial intelligence: a cross-sectional study,2024
+digital-literacy,remote-patient-monitoring,W4313560381,Artificial intelligence and digital medicine for integrated home care services in Italy: Opportunities and limits,2023
+digital-literacy,remote-patient-monitoring,W4411780005,A Digital Health Framework for Expanding Access to Preventive Services in Marginalized Communities,2024
+digital-literacy,telemedicine,W4407151133,Investigation into Application of AI and Telemedicine in Rural Communities: A Systematic Literature Review,2025
+digital-literacy,telemedicine,W4404708374,25 Years of Digital Health Toward Universal Health Coverage in Low- and Middle-Income Countries: Rapid Systematic Review,2024
+digital-pathology,federated-learning,W4391598337,Federated Learning for Decentralized Artificial Intelligence in Melanoma Diagnostics,2024
+digital-pathology,federated-learning,W4411991822,Deep learning-based multimodal data fusion in bone tumor management: Advances in clinical decision support,2025
+digital-pathology,multimodal-ai,W4362673398,Multimodal data fusion for cancer biomarker discovery with deep learning,2023
+digital-pathology,multimodal-ai,W4387881611,Artificial intelligence for predictive biomarker discovery in immuno-oncology: a systematic review,2023
+digital-pathology,precision-oncology,W4387881611,Artificial intelligence for predictive biomarker discovery in immuno-oncology: a systematic review,2023
+digital-pathology,precision-oncology,W4411100445,Development and validation of an autonomous artificial intelligence agent for clinical decision-making in oncology,2025
+digital-pathology,skin-cancer,W4387881611,Artificial intelligence for predictive biomarker discovery in immuno-oncology: a systematic review,2023
+digital-pathology,skin-cancer,W4387099612,"Comparison of humans versus mobile phone-powered artificial intelligence for the diagnosis and management of pigmented skin cancer in secondary care: a multicentre, prospective, diagnostic, clinical trial",2023
+digital-pathology,spatial-transcriptomics,W4410866390,A visual–omics foundation model to bridge histopathology with spatial transcriptomics,2025
+digital-pathology,spatial-transcriptomics,W4323830245,"Emerging role of artificial intelligence in diagnosis, classification and clinical management of glioma",2023
+digital-twins,federated-learning,W4409510315,Artificial Intelligence in Thoracic Surgery: A Review Bridging Innovation and Clinical Practice for the Next Generation of Surgical Care,2025
+digital-twins,federated-learning,W4412738707,Artificial Intelligence-Driven Strategies for Targeted Delivery and Enhanced Stability of RNA-Based Lipid Nanoparticle Cancer Vaccines,2025
+digital-twins,internet-of-things,W4403519015,Digital Twins Generated by Artificial Intelligence in Personalized Healthcare,2024
+digital-twins,internet-of-things,W4413133443,Digital twin for personalized medicine development,2025
+digital-twins,precision-oncology,W4407028552,Convergence of evolving artificial intelligence and machine learning techniques in precision oncology,2025
+digital-twins,precision-oncology,W4404328068,Advancing Precision Oncology with Digital and Virtual Twins: A Scoping Review,2024
+digital-twins,retrieval-augmented-generation,W4414609213,Pharmacometrics in the Age of Large Language Models: A Vision of the Future,2025
+digital-twins,retrieval-augmented-generation,W4416199653,Generative AI-driven Cognitive Digital Health Expert Twin: A Survey and System Blueprint,2025
+dna-methylation,gene-expression,W4367051143,moBRCA-net: a breast cancer subtype classification framework based on multi-omics attention neural networks,2023
+dna-methylation,gene-expression,W4402657102,Methods for multi-omic data integration in cancer research,2024
+dna-methylation,liquid-biopsy,W4320483037,Bridging biological cfDNA features and machine learning approaches,2023
+dna-methylation,liquid-biopsy,W4391219445,Tumor- and circulating-free DNA methylation identifies clinically relevant small cell lung cancer subtypes,2024
+dna-methylation,liver-cancer,W4387539654,Multimodal analysis of methylomics and fragmentomics in plasma cell-free DNA for multi-cancer early detection and localization,2023
+dna-methylation,liver-cancer,W4385255576,Multimodal analysis of methylomics and fragmentomics in plasma cell-free DNA for multi-cancer early detection and localization,2023
+dna-methylation,microrna,W4402657102,Methods for multi-omic data integration in cancer research,2024
+dna-methylation,microrna,W4395661563,Enhancing Lung Cancer Classification and Prediction With Deep Learning and Multi-Omics Data,2024
+dna-methylation,multi-omics,W4367051143,moBRCA-net: a breast cancer subtype classification framework based on multi-omics attention neural networks,2023
+dna-methylation,multi-omics,W4402657102,Methods for multi-omic data integration in cancer research,2024
+drug-discovery,drug-repurposing,W4408957790,Network-based multi-omics integrative analysis methods in drug discovery: a systematic review,2025
+drug-discovery,drug-repurposing,W4387523221,The Impact of Artificial Intelligence on Optimizing Diagnosis and Treatment Plans for Rare Genetic Disorders,2023
+drug-discovery,molecular-docking,W4318203753,Design and Prediction of Aptamers Assisted by In Silico Methods,2023
+drug-discovery,molecular-docking,W4396544653,"Combination of virtual screening, machine learning, molecular dynamics simulations and sensory evaluation to discover novel umami peptides from fermented Atlantic cod",2024
+drug-discovery,precision-medicine,W4327946446,"ChatGPT Utility in Healthcare Education, Research, and Practice: Systematic Review on the Promising Perspectives and Valid Concerns",2023
+drug-discovery,precision-medicine,W4414413410,"Artificial intelligence in healthcare and medicine: clinical applications, therapeutic advances, and future perspectives",2025
+drug-discovery,protein-structure-prediction,W4324143928,AlphaFold2 and its applications in the fields of biology and medicine,2023
+drug-discovery,protein-structure-prediction,W4388302761,Critical assessment of methods of protein structure prediction ( CASP )—Round XV,2023
+drug-discovery,robotic-surgery,W4409269467,Next-generation agentic AI for transforming healthcare,2025
+drug-discovery,robotic-surgery,W4401761449,AI in Healthcare: Revolutionizing Diagnosis and Therapy,2024
+drug-repurposing,gene-expression,W4391350382,New insights into the role of mitochondrial metabolic dysregulation and immune infiltration in septic cardiomyopathy by integrated bioinformatics analysis and experimental validation,2024
+drug-repurposing,gene-expression,W4378803887,Multi-omics identification of an immunogenic cell death-related signature for clear cell renal cell carcinoma in the context of 3P medicine and based on a 101-combination machine learning computational framework,2023
+drug-repurposing,molecular-docking,W4389237266,Quercetin is a Potential Therapy for Rheumatoid Arthritis via Targeting Caspase-8 Through Ferroptosis and Pyroptosis,2023
+drug-repurposing,molecular-docking,W4394575205,Identification of hub genes and potential molecular mechanisms related to drug sensitivity in acute myeloid leukemia based on machine learning,2024
+drug-repurposing,protein-protein-interaction-network,W4317702939,Network models in bioinformatics: modeling and analysis for complex diseases,2023
+drug-repurposing,protein-protein-interaction-network,W4324085806,Machine learning-based predictive models and drug prediction for schizophrenia in multiple programmed cell death patterns,2023
+drug-repurposing,tumor-microenvironment,W4391350382,New insights into the role of mitochondrial metabolic dysregulation and immune infiltration in septic cardiomyopathy by integrated bioinformatics analysis and experimental validation,2024
+drug-repurposing,tumor-microenvironment,W4378803887,Multi-omics identification of an immunogenic cell death-related signature for clear cell renal cell carcinoma in the context of 3P medicine and based on a 101-combination machine learning computational framework,2023
+drug-sensitivity,gene-expression,W4392561071,Precision unveiled: Synergistic genomic landscapes in breast cancer—Integrating single‐cell analysis and decoding drug toxicity for elite prognostication and tailored therapeutics,2024
+drug-sensitivity,gene-expression,W4382775056,A novel disulfidptosis-associated expression pattern in breast cancer based on machine learning,2023
+drug-sensitivity,immunotherapy,W4315651928,A machine learning framework develops a DNA replication stress model for predicting clinical outcomes and therapeutic vulnerability in primary prostate cancer,2023
+drug-sensitivity,immunotherapy,W4387909149,Development and experimental validation of a machine learning-based disulfidptosis-related ferroptosis score for hepatocellular carcinoma,2023
+drug-sensitivity,liver-cancer,W4387909149,Development and experimental validation of a machine learning-based disulfidptosis-related ferroptosis score for hepatocellular carcinoma,2023
+drug-sensitivity,liver-cancer,W4378083030,Combining WGCNA and machine learning to construct basement membrane-related gene index helps to predict the prognosis and tumor microenvironment of HCC patients and verifies the carcinogenesis of key gene CTSA,2023
+drug-sensitivity,single-cell-sequencing,W4391261423,Molecular mechanisms of pancreatic cancer liver metastasis: the role of PAK2,2024
+drug-sensitivity,single-cell-sequencing,W4402000573,DrugFormer: Graph‐Enhanced Language Model to Predict Drug Sensitivity,2024
+drug-sensitivity,survival-prediction,W4385430087,A bioinformatics approach to identify a disulfidptosis-related gene signature for prognostic implication in colon adenocarcinoma,2023
+drug-sensitivity,survival-prediction,W4382775056,A novel disulfidptosis-associated expression pattern in breast cancer based on machine learning,2023
+drug-sensitivity,tumor-microenvironment,W4385430087,A bioinformatics approach to identify a disulfidptosis-related gene signature for prognostic implication in colon adenocarcinoma,2023
+drug-sensitivity,tumor-microenvironment,W4389628230,"SPOCK1, as a potential prognostic and therapeutic biomarker for lung adenocarcinoma, is associated with epithelial-mesenchymal transition and immune evasion",2023
+echocardiography,electrocardiogram,W4394061301,Artificial Intelligence for Cardiovascular Care—Part 1: Advances,2024
+echocardiography,electrocardiogram,W4317936535,Electrocardiogram Detection of Pulmonary Hypertension Using Deep Learning,2023
+echocardiography,heart-failure,W4388407558,Deep Learning–Enabled Assessment of Left Heart Structure and Function Predicts Cardiovascular Outcomes,2023
+echocardiography,heart-failure,W4394720604,Applying the UTAUT2 framework to patients’ attitudes toward healthcare task shifting with artificial intelligence,2024
+eeg,epilepsy,W4396720918,Epilepsy Identification using Hybrid CoPrO-DCNN Classifier,2024
+eeg,epilepsy,W4316468747,Status of deep learning for EEG-based brain–computer interface applications,2023
+eeg,recurrent-neural-networks,W4388976757,Optimizing epileptic seizure recognition performance with feature scaling and dropout layers,2023
+eeg,recurrent-neural-networks,W4386325454,Neural Correlate-Based E-Learning Validation and Classification Using Convolutional and Long Short-Term Memory Networks,2023
+eeg,schizophrenia,W4391819022,A systematic review of EEG based automated schizophrenia classification through machine learning and deep learning,2024
+eeg,schizophrenia,W4319988528,Automatic and Efficient Framework for Identifying Multiple Neurological Disorders From EEG Signals,2023
+eeg,sleep,W4385656632,L-SeqSleepNet: Whole-cycle Long Sequence Modeling for Automatic Sleep Staging,2023
+eeg,sleep,W4387431468,A review of Graph Neural Networks for Electroencephalography data analysis,2023
+electrocardiogram,myocardial-infarction,W4405497423,Foundation model of ECG diagnosis: Diagnostics and explanations of any form and rhythm on ECG,2024
+electrocardiogram,myocardial-infarction,W4381885229,An enhanced approach for analyzing the performance of heart stroke prediction with machine learning techniques,2023
+electronic-health-records,natural-language-processing,W4391995913,Ambient Artificial Intelligence Scribes to Alleviate the Burden of Clinical Documentation,2024
+electronic-health-records,natural-language-processing,W4399367209,Transformers and large language models in healthcare: A review,2024
+electronic-health-records,telemedicine,W4387305060,Current challenges and potential solutions to the use of digital health technologies in evidence generation: a narrative review,2023
+electronic-health-records,telemedicine,W4414413410,"Artificial intelligence in healthcare and medicine: clinical applications, therapeutic advances, and future perspectives",2025
+electronic-health-records,wearable-devices,W4392201174,"Advancing Precision Medicine: A Review of Innovative In Silico Approaches for Drug Development, Clinical Pharmacology and Personalized Healthcare",2024
+electronic-health-records,wearable-devices,W4411182927,"Multimodal AI in Biomedicine: Pioneering the Future of Biomaterials, Diagnostics, and Personalized Healthcare",2025
+epilepsy,neuroinflammation,W4388704127,Biomolecular mechanisms of epileptic seizures and epilepsy: a review,2023
+epilepsy,neuroinflammation,W4319021446,Neuroinflammation microenvironment sharpens seizure circuit,2023
+epilepsy,parkinson-s-disease,W4392351678,Virtual brain twins: from basic neuroscience to clinical use,2024
+epilepsy,parkinson-s-disease,W4319988528,Automatic and Efficient Framework for Identifying Multiple Neurological Disorders From EEG Signals,2023
+epilepsy,recurrent-neural-networks,W4391035240,Detection of epileptic seizure in EEG signals using machine learning and deep learning techniques,2024
+epilepsy,recurrent-neural-networks,W4364302091,A Hybrid Deep Learning Approach for Epileptic Seizure Detection in EEG signals,2023
+epilepsy,schizophrenia,W4319988528,Automatic and Efficient Framework for Identifying Multiple Neurological Disorders From EEG Signals,2023
+epilepsy,schizophrenia,W4367180909,Landscape and future directions of machine learning applications in closed-loop brain stimulation,2023
+explainable-ai,federated-learning,W4405893938,Towards secure and trusted AI in healthcare: A systematic review of emerging innovations and ethical challenges,2024
+explainable-ai,federated-learning,W4416442660,AI-driven multi-omics integration in precision oncology: bridging the data deluge to clinical decisions,2025
+explainable-ai,multimodal-ai,W4362673398,Multimodal data fusion for cancer biomarker discovery with deep learning,2023
+explainable-ai,multimodal-ai,W4411254634,"Large Language Models in Medicine: Applications, Challenges, and Future Directions",2025
+explainable-ai,shap,W4390599059,Identification and validation of an explainable prediction model of acute kidney injury with prognostic implications in critically ill children: a prospective multicenter cohort study,2024
+explainable-ai,shap,W4385252239,XGBoost-SHAP-based interpretable diagnostic framework for alzheimer’s disease,2023
+fatty-liver-disease,gene-expression,W4323257254,Identification of potential feature genes in non-alcoholic fatty liver disease using bioinformatics analysis and machine learning strategies,2023
+fatty-liver-disease,gene-expression,W4392195280,Integrative analysis identifies oxidative stress biomarkers in non-alcoholic fatty liver disease via machine learning and weighted gene co-expression network analysis,2024
+fatty-liver-disease,gut-microbiome,W4380681050,Faecal Microbiota transplantation affects liver DNA methylation in Non-alcoholic fatty liver disease: a multi-omics approach,2023
+fatty-liver-disease,gut-microbiome,W4389935779,Potential therapeutic implications of histidine catabolism by the gut microbiota in NAFLD patients with morbid obesity,2023
+fatty-liver-disease,liver-cancer,W4400587689,Gut microbiota-based machine-learning signature for the diagnosis of alcohol-associated and metabolic dysfunction-associated steatotic liver disease,2024
+fatty-liver-disease,liver-cancer,W4403220644,CDT1 is a Potential Therapeutic Target for the Progression of NAFLD to HCC and the Exacerbation of Cancer,2024
+fatty-liver-disease,obesity,W4411788278,Therapeutic horizons in metabolic dysfunction–associated steatohepatitis,2025
+fatty-liver-disease,obesity,W4404894794,"From adiposity to steatosis: metabolic dysfunction-associated steatotic liver disease, a hepatic expression of metabolic syndrome – current insights and future directions",2024
+federated-learning,foundation-models,W4415593788,From CNNs to Transformers: A Review of Evolving Deep Learning Architectures for Brain Tumor Classification,2025
+federated-learning,foundation-models,W4415584437,"Transformative advances in single-cell omics: a comprehensive review of foundation models, multimodal integration and computational ecosystems",2025
+federated-learning,generative-adversarial-networks,W4394857089,Role of Artificial Intelligence in Medical Image Analysis: A Review of Current Trends and Future Directions,2024
+federated-learning,generative-adversarial-networks,W4412738707,Artificial Intelligence-Driven Strategies for Targeted Delivery and Enhanced Stability of RNA-Based Lipid Nanoparticle Cancer Vaccines,2025
+federated-learning,multimodal-ai,W4394857089,Role of Artificial Intelligence in Medical Image Analysis: A Review of Current Trends and Future Directions,2024
+federated-learning,multimodal-ai,W4386230270,Overcoming the Challenges in the Development and Implementation of Artificial Intelligence in Radiology: A Comprehensive Review of Solutions Beyond Supervised Learning,2023
+ferroptosis,gene-expression,W4316038981,Identification of Lipocalin 2 as a Ferroptosis-Related Key Gene Associated with Hypoxic-Ischemic Brain Damage via STAT3/NF-κB Signaling Pathway,2023
+ferroptosis,gene-expression,W4382344425,Molecular subtypes of lung adenocarcinoma patients for prognosis and therapeutic response prediction with machine learning on 13 programmed cell death patterns,2023
+ferroptosis,liver-cancer,W4387909149,Development and experimental validation of a machine learning-based disulfidptosis-related ferroptosis score for hepatocellular carcinoma,2023
+ferroptosis,liver-cancer,W4400475055,Developing an advanced diagnostic model for hepatocellular carcinoma through multi-omics integration leveraging diverse cell-death patterns,2024
+ferroptosis,tumor-microenvironment,W4382344425,Molecular subtypes of lung adenocarcinoma patients for prognosis and therapeutic response prediction with machine learning on 13 programmed cell death patterns,2023
+ferroptosis,tumor-microenvironment,W4413932372,Synergistic Ferroptosis–Immunotherapy Nanoplatforms: Multidimensional Engineering for Tumor Microenvironment Remodeling and Therapeutic Optimization,2025
+foundation-models,generative-ai,W4390919221,Three Epochs of Artificial Intelligence in Health Care,2024
+foundation-models,generative-ai,W4399120295,Medical Artificial Intelligence and Human Values,2024
+foundation-models,large-language-models,W4368340908,Evaluating the Performance of ChatGPT in Ophthalmology,2023
+foundation-models,large-language-models,W4399120295,Medical Artificial Intelligence and Human Values,2024
+foundation-models,multimodal-ai,W4412825760,A technical review of multi-omics data integration methods: from classical statistical to deep generative approaches,2025
+foundation-models,multimodal-ai,W4413312755,Multimodal Large Language Models in Medical Imaging: Current State and Future Directions,2025
+foundation-models,precision-oncology,W4391360382,New regulatory thinking is needed for AI-based personalised drug and cell therapies in precision oncology,2024
+foundation-models,precision-oncology,W4412931509,A multimodal dataset for precision oncology in head and neck cancer,2025
+gastric-cancer,immunotherapy,W4385666904,Non-invasive tumor microenvironment evaluation and treatment response prediction in gastric cancer using deep learning radiomics,2023
+gastric-cancer,immunotherapy,W4386086592,Biology-guided deep learning predicts prognosis and cancer immunotherapy response,2023
+gastric-cancer,liquid-biopsy,W4384521699,"Efficient plasma metabolic fingerprinting as a novel tool for diagnosis and prognosis of gastric cancer: a large-scale, multicentre study",2023
+gastric-cancer,liquid-biopsy,W4387539654,Multimodal analysis of methylomics and fragmentomics in plasma cell-free DNA for multi-cancer early detection and localization,2023
+gastric-cancer,survival-prediction,W4384521699,"Efficient plasma metabolic fingerprinting as a novel tool for diagnosis and prognosis of gastric cancer: a large-scale, multicentre study",2023
+gastric-cancer,survival-prediction,W4391562474,Predicting malnutrition in gastric cancer patients using computed tomography(CT) deep learning features and clinical data,2024
+gastric-cancer,tumor-microenvironment,W4385666904,Non-invasive tumor microenvironment evaluation and treatment response prediction in gastric cancer using deep learning radiomics,2023
+gastric-cancer,tumor-microenvironment,W4386086592,Biology-guided deep learning predicts prognosis and cancer immunotherapy response,2023
+gene-expression,inflammatory-bowel-disease,W4402079398,"Inflammatory bowel disease genomics, transcriptomics, proteomics and metagenomics meet artificial intelligence",2024
+gene-expression,inflammatory-bowel-disease,W4389274526,An accurate aging clock developed from large-scale gut microbiome and human gene expression data,2023
+gene-expression,intercellular-communication,W4391261423,Molecular mechanisms of pancreatic cancer liver metastasis: the role of PAK2,2024
+gene-expression,intercellular-communication,W4396222099,"Comprehensive analysis of bulk and single-cell transcriptomic data reveals a novel signature associated with endoplasmic reticulum stress, lipid metabolism, and liver metastasis in pancreatic cancer",2024
+gene-expression,macrophages,W4390056530,An integrative analysis of single-cell and bulk transcriptome and bidirectional mendelian randomization analysis identified C1Q as a novel stimulated risk gene for Atherosclerosis,2023
+gene-expression,macrophages,W4319925997,Identification of an Autophagy-Related Signature for Prognosis and Immunotherapy Response Prediction in Ovarian Cancer,2023
+gene-expression,mass-spectrometry,W4403052529,Deep learning-based approaches for multi-omics data integration and analysis,2024
+gene-expression,mass-spectrometry,W4313495080,Artificial intelligence assists precision medicine in cancer treatment,2023
+gene-expression,microrna,W4402657102,Methods for multi-omic data integration in cancer research,2024
+gene-expression,microrna,W4395661563,Enhancing Lung Cancer Classification and Prediction With Deep Learning and Multi-Omics Data,2024
+gene-expression,mitochondrial-dysfunction,W4383876676,Identification of mitochondrial related signature associated with immune microenvironment in Alzheimer’s disease,2023
+gene-expression,mitochondrial-dysfunction,W4316038981,Identification of Lipocalin 2 as a Ferroptosis-Related Key Gene Associated with Hypoxic-Ischemic Brain Damage via STAT3/NF-κB Signaling Pathway,2023
+gene-expression,protein-protein-interaction-network,W4401709175,Identification of the novel exhausted T cell CD8 + markers in breast cancer,2024
+gene-expression,protein-protein-interaction-network,W4392784933,"Bioinformatics Applications in Chronic Diseases: A Comprehensive Review of Genomic, Transcriptomics, Proteomic, Metabolomics, and Machine Learning Approaches",2024
+gene-expression,sepsis,W4391350382,New insights into the role of mitochondrial metabolic dysregulation and immune infiltration in septic cardiomyopathy by integrated bioinformatics analysis and experimental validation,2024
+gene-expression,sepsis,W4367323065,Integrative single-cell RNA sequencing and metabolomics decipher the imbalanced lipid-metabolism in maladaptive immune responses during sepsis,2023
+gene-expression,single-cell-sequencing,W4391884153,Toward universal cell embeddings: integrating single-cell RNA-seq datasets across species with SATURN,2024
+gene-expression,single-cell-sequencing,W4406817136,Foundation models in bioinformatics,2025
+gene-expression,traditional-chinese-medicine,W4409986810,Integrating multi-omics technologies with traditional Chinese medicine to enhance cancer research and treatment,2025
+gene-expression,traditional-chinese-medicine,W4402786381,Screening COPD-Related Biomarkers and Traditional Chinese Medicine Prediction Based on Bioinformatics and Machine Learning,2024
+gene-expression,tumor-microenvironment,W4391350382,New insights into the role of mitochondrial metabolic dysregulation and immune infiltration in septic cardiomyopathy by integrated bioinformatics analysis and experimental validation,2024
+gene-expression,tumor-microenvironment,W4401709175,Identification of the novel exhausted T cell CD8 + markers in breast cancer,2024
+gene-therapy,immunotherapy,W4404247418,Prion-like Spreading of Disease in TDP-43 Proteinopathies,2024
+gene-therapy,immunotherapy,W4415219883,Precision theranostics in cervical Cancer: Harnessing stimuli-responsive hydrogels for tumor microenvironment-targeted therapy and diagnosis,2025
+gene-therapy,precision-medicine,W4386933774,Artificial Intelligence in Regenerative Medicine: Applications and Implications,2023
+gene-therapy,precision-medicine,W4387331091,Advancements in Heart Failure Management: A Comprehensive Narrative Review of Emerging Therapies,2023
+generative-adversarial-networks,generative-ai,W4395462076,Revolutionizing personalized medicine with generative AI: a systematic review,2024
+generative-adversarial-networks,generative-ai,W4383911020,Recent Advances in Generative Adversarial Networks for Gene Expression Data: A Comprehensive Review,2023
+generative-adversarial-networks,image-reconstruction,W4385210361,Fine_Denseiganet: Automatic Medical Image Classification in Chest CT Scan Using Hybrid Deep Learning Framework,2023
+generative-adversarial-networks,image-reconstruction,W4394857089,Role of Artificial Intelligence in Medical Image Analysis: A Review of Current Trends and Future Directions,2024
+generative-adversarial-networks,medical-image-segmentation,W4388200034,Machine Learning Empowering Personalized Medicine: A Comprehensive Review of Medical Image Analysis Methods,2023
+generative-adversarial-networks,medical-image-segmentation,W4394857089,Role of Artificial Intelligence in Medical Image Analysis: A Review of Current Trends and Future Directions,2024
+generative-adversarial-networks,transformer-models,W4320040108,Direct generation of protein conformational ensembles via machine learning,2023
+generative-adversarial-networks,transformer-models,W4385979309,Analysis of Deep Learning Techniques for Prediction of Eye Diseases: A Systematic Review,2023
+generative-ai,hallucinations,W4392643126,Generative Artificial Intelligence to Transform Inpatient Discharge Summaries to Patient-Friendly Language and Format,2024
+generative-ai,hallucinations,W4390919221,Three Epochs of Artificial Intelligence in Health Care,2024
+generative-ai,medical-education,W4386347795,ChatGPT and Generative Artificial Intelligence for Medical Education: Potential Impact and Opportunity,2023
+generative-ai,medical-education,W4387144847,"Opportunities, Challenges, and Future Directions of Generative Artificial Intelligence in Medical Education: Scoping Review",2023
+generative-ai,nursing,W4405338106,Generative artificial intelligence (AI) literacy in nursing education: A crucial call to action,2024
+generative-ai,nursing,W4392784978,The ChatGPT Effect: Nursing Education and Generative Artificial Intelligence,2024
+generative-ai,prompt-engineering,W4386867830,Prompt Engineering as an Important Emerging Skill for Medical Professionals: Tutorial,2023
+generative-ai,prompt-engineering,W4407135263,Large Language Models for Chatbot Health Advice Studies,2025
+glaucoma,optical-coherence-tomography,W4391252931,"Advancing Glaucoma Care: Integrating Artificial Intelligence in Diagnosis, Management, and Progression Detection",2024
+glaucoma,optical-coherence-tomography,W4399066991,Artificial intelligence in retinal screening using OCT images: A review of the last decade (2013–2023),2024
+glaucoma,retinal-imaging,W4378516865,Automatic Diagnosis of Glaucoma from Retinal Images Using Deep Learning Approach,2023
+glaucoma,retinal-imaging,W4317938178,A deep neural network and machine learning approach for retinal fundus image classification,2023
+google-gemini,large-language-models,W4398203672,Hallucination Rates and Reference Accuracy of ChatGPT and Bard for Systematic Reviews: Comparative Analysis,2024
+google-gemini,large-language-models,W4380291159,"Performance of ChatGPT, GPT-4, and Google Bard on a Neurosurgery Oral Boards Preparation Question Bank",2023
+google-gemini,medical-question-answering,W4388823522,"Evaluation of the Performance of Generative AI Large Language Models ChatGPT, Google Bard, and Microsoft Bing Chat in Supporting Evidence-Based Dentistry: Comparative Mixed Methods Study",2023
+google-gemini,medical-question-answering,W4394785902,"Evidence-based potential of generative artificial intelligence large language models in orthodontics: a comparative study of ChatGPT, Google Bard, and Microsoft Bing",2024
+google-gemini,patient-education,W4403880728,Large language models in patient education: a scoping review of applications in medicine,2024
+google-gemini,patient-education,W4390771646,Can Artificial Intelligence Improve the Readability of Patient Education Materials on Aortic Stenosis? A Pilot Study,2024
+gradient-boosting,mortality-prediction,W4381615672,Construction and validation of prognostic models in critically Ill patients with sepsis-associated acute kidney injury: interpretable machine learning approach,2023
+gradient-boosting,mortality-prediction,W4362632572,Development and validation of an insulin resistance model for a population without diabetes mellitus and its clinical implication: a prospective cohort study,2023
+gradient-boosting,nhanes,W4362632572,Development and validation of an insulin resistance model for a population without diabetes mellitus and its clinical implication: a prospective cohort study,2023
+gradient-boosting,nhanes,W4394784534,An explainable machine learning model for prediction of high-risk nonalcoholic steatohepatitis,2024
+gradient-boosting,random-forest,W4319440851,Effective Heart Disease Prediction Using Machine Learning Techniques,2023
+gradient-boosting,random-forest,W4365517060,Enhancing Heart Disease Prediction Accuracy through Machine Learning Techniques and Optimization,2023
+gradient-boosting,shap,W4405439214,Machine learning and SHAP value interpretation for predicting comorbidity of cardiovascular disease and cancer with dietary antioxidants,2024
+gradient-boosting,shap,W4385252239,XGBoost-SHAP-based interpretable diagnostic framework for alzheimer’s disease,2023
+gradient-boosting,support-vector-machine,W4360604552,Explainable machine learning models based on multimodal time-series data for the early detection of Parkinson’s disease,2023
+gradient-boosting,support-vector-machine,W4313488044,Single classifier vs. ensemble machine learning approaches for mental health prediction,2023
+graph-neural-networks,neuroimaging,W4321002370,Functional connectivity signatures of major depressive disorder: machine learning analysis of two multicenter neuroimaging studies,2023
+graph-neural-networks,neuroimaging,W4313530656,The topology of fMRI-based networks defines the performance of a graph neural network for the classification of patients with major depressive disorder,2023
+graph-neural-networks,protein-language-models,W4365444089,Structure-aware protein self-supervised learning,2023
+graph-neural-networks,protein-language-models,W4390521376,ProSTAGE: Predicting Effects of Mutations on Protein Stability by Using Protein Embeddings and Graph Convolutional Networks,2024
+graph-neural-networks,protein-structure-prediction,W4364353366,Identifying B-cell epitopes using AlphaFold2 predicted structures and pretrained language model,2023
+graph-neural-networks,protein-structure-prediction,W4414938342,Enzyme specificity prediction using cross-attention graph neural networks,2025
+graph-neural-networks,protein-protein-interaction-network,W4407390690,Comparative Analysis of Multi-Omics Integration Using Graph Neural Networks for Cancer Classification,2025
+graph-neural-networks,protein-protein-interaction-network,W4323438792,CFAGO: cross-fusion of network and attributes based on attention mechanism for protein function prediction,2023
+graph-neural-networks,spatial-transcriptomics,W4322738920,"Spatially informed clustering, integration, and deconvolution of spatial transcriptomics with GraphST",2023
+graph-neural-networks,spatial-transcriptomics,W4388899046,SPACEL: deep learning-based characterization of spatial transcriptome architectures,2023
+graph-neural-networks,transformer-models,W4318476344,Machine Learning Methods for Cancer Classification Using Gene Expression Data: A Review,2023
+graph-neural-networks,transformer-models,W4416442660,AI-driven multi-omics integration in precision oncology: bridging the data deluge to clinical decisions,2025
+gut-microbiome,inflammatory-bowel-disease,W4324129637,Evaluating the use of large language model in identifying top research questions in gastroenterology,2023
+gut-microbiome,inflammatory-bowel-disease,W4399458355,Opening the doors of precision medicine: novel tools to assess intestinal barrier in inflammatory bowel disease and colitis-associated neoplasia,2024
+gut-microbiome,mass-spectrometry,W4319593363,Deficient butyrate-producing capacity in the gut microbiome is associated with bacterial network disturbances and fatigue symptoms in ME/CFS,2023
+gut-microbiome,mass-spectrometry,W4328048668,Multiomic signatures of body mass index identify heterogeneous health phenotypes and responses to a lifestyle intervention,2023
+gut-microbiome,multi-omics,W4328048668,Multiomic signatures of body mass index identify heterogeneous health phenotypes and responses to a lifestyle intervention,2023
+gut-microbiome,multi-omics,W4313455000,Discovery of drug–omics associations in type 2 diabetes with generative deep-learning models,2023
+gut-microbiome,obesity,W4328048668,Multiomic signatures of body mass index identify heterogeneous health phenotypes and responses to a lifestyle intervention,2023
+gut-microbiome,obesity,W4391167907,Meta-analysis reveals obesity associated gut microbial alteration patterns and reproducible contributors of functional shift,2024
+gut-microbiome,personalized-nutrition,W4384497991,Bioactive compounds for human and planetary health,2023
+gut-microbiome,personalized-nutrition,W4411823731,"Functional Foods in Modern Nutrition Science: Mechanisms, Evidence, and Public Health Implications",2025
+hallucinations,large-language-models,W4327946446,"ChatGPT Utility in Healthcare Education, Research, and Practice: Systematic Review on the Promising Perspectives and Valid Concerns",2023
+hallucinations,large-language-models,W4398203672,Hallucination Rates and Reference Accuracy of ChatGPT and Bard for Systematic Reviews: Comparative Analysis,2024
+hallucinations,prompt-engineering,W4391145008,Assessing ChatGPT’s Mastery of Bloom’s Taxonomy Using Psychosomatic Medicine Exam Questions: Mixed-Methods Study,2024
+hallucinations,prompt-engineering,W4386157637,Chat GPT as a Neuro-Score Calculator: Analysis of a Large Language Model’s Performance on Various Neurological Exam Grading Scales,2023
+hallucinations,retrieval-augmented-generation,W4411203672,Retrieval augmented generation for large language models in healthcare: A systematic review,2025
+hallucinations,retrieval-augmented-generation,W4409157497,Retrieval augmented generation for 10 large language models and its generalizability in assessing medical fitness,2025
+hba1c,hypertension,W4386725636,Prediction of diabetic kidney disease risk using machine learning models: A population-based cohort study of Asian adults,2023
+hba1c,hypertension,W4316362304,Nailfold capillaroscopy and deep learning in diabetes,2023
+hba1c,obesity,W4321606324,An Integrated Digital Health Care Platform for Diabetes Management With AI-Based Dietary Management: 48-Week Results From a Randomized Controlled Trial,2023
+hba1c,obesity,W4415599755,An AI-Powered Lifestyle Intervention vs Human Coaching in the Diabetes Prevention Program,2025
+hba1c,shap,W4391820319,Investigation on explainable machine learning models to predict chronic kidney diseases,2024
+hba1c,shap,W4391166814,Identifying top ten predictors of type 2 diabetes through machine learning analysis of UK Biobank data,2024
+health-equity,low-resource-settings,W4407151133,Investigation into Application of AI and Telemedicine in Rural Communities: A Systematic Literature Review,2025
+health-equity,low-resource-settings,W4410099401,Integrating Digital Health Innovations to Achieve Universal Health Coverage: Promoting Health Outcomes and Quality Through Global Public Health Equity,2025
+health-equity,mental-health,W4385741044,Factors associated with healthy aging in Latin American populations,2023
+health-equity,mental-health,W4388565177,ChatGPT and mental healthcare: balancing benefits with risks of harms,2023
+health-equity,surveillance-of-disease,W4390921272,"Artificial intelligence, ChatGPT, and other large language models for social determinants of health: Current state and future directions",2024
+health-equity,surveillance-of-disease,W4410099401,Integrating Digital Health Innovations to Achieve Universal Health Coverage: Promoting Health Outcomes and Quality Through Global Public Health Equity,2025
+health-equity,telemedicine,W4395676198,"Artificial Intelligence and Healthcare: A Journey through History, Present Innovations, and Future Possibilities",2024
+health-equity,telemedicine,W4390589412,An introduction to digital determinants of health,2024
+heart-disease,heart-failure,W4386019925,Perivascular adipose tissue as a source of therapeutic targets and clinical biomarkers,2023
+heart-disease,heart-failure,W4384924330,Artificial intelligence in cardiovascular diseases: diagnostic and therapeutic perspectives,2023
+heart-disease,hypertension,W4386019925,Perivascular adipose tissue as a source of therapeutic targets and clinical biomarkers,2023
+heart-disease,hypertension,W4317434425,Efficient Data-Driven Machine Learning Models for Cardiovascular Diseases Risk Prediction,2023
+heart-disease,myocardial-infarction,W4390670395,Machine Learning-Based Predictive Models for Detection of Cardiovascular Diseases,2024
+heart-disease,myocardial-infarction,W4384818126,AI-Guided Quantitative Plaque Staging Predicts Long-Term Cardiovascular Outcomes in Patients at Risk for Atherosclerotic CVD,2023
+heart-disease,random-forest,W4319440851,Effective Heart Disease Prediction Using Machine Learning Techniques,2023
+heart-disease,random-forest,W4365517060,Enhancing Heart Disease Prediction Accuracy through Machine Learning Techniques and Optimization,2023
+heart-disease,support-vector-machine,W4318483790,Evaluation of artificial intelligence techniques in disease diagnosis and prediction,2023
+heart-disease,support-vector-machine,W4389976294,Analyzing the impact of feature selection methods on machine learning algorithms for heart disease prediction,2023
+heart-failure,hypertension,W4386019925,Perivascular adipose tissue as a source of therapeutic targets and clinical biomarkers,2023
+heart-failure,hypertension,W4317434425,Efficient Data-Driven Machine Learning Models for Cardiovascular Diseases Risk Prediction,2023
+heart-failure,kidney-disease,W4392372590,Using machine learning techniques to predict the risk of osteoporosis based on nationwide chronic disease data,2024
+heart-failure,kidney-disease,W4400556444,Identification of risk factors of Long COVID and predictive modeling in the RECOVER EHR cohorts,2024
+heart-failure,mortality-prediction,W4403666788,Artificial intelligence-enabled electrocardiogram for mortality and cardiovascular risk estimation: a model development and validation study,2024
+heart-failure,mortality-prediction,W3194714187,Improvement of a prediction model for heart failure survival through explainable artificial intelligence,2023
+heart-failure,myocardial-infarction,W4386697749,A foundation model for generalizable disease detection from retinal images,2023
+heart-failure,myocardial-infarction,W4317434425,Efficient Data-Driven Machine Learning Models for Cardiovascular Diseases Risk Prediction,2023
+heart-failure,stroke,W4317434425,Efficient Data-Driven Machine Learning Models for Cardiovascular Diseases Risk Prediction,2023
+heart-failure,stroke,W4385483066,Enhanced cardiovascular disease prediction model using random forest algorithm,2023
+human-ai-collaboration,trust-in-ai,W4400986211,Influence of believed AI involvement on the perception of digital medical advice,2024
+human-ai-collaboration,trust-in-ai,W4388535251,Understanding the factors influencing acceptability of AI in medical imaging domains among healthcare professionals: A scoping review,2023
+hypertension,kidney-disease,W4362500811,Data-Driven Early Diagnosis of Chronic Kidney Disease: Development and Evaluation of an Explainable AI Model,2023
+hypertension,kidney-disease,W4392372590,Using machine learning techniques to predict the risk of osteoporosis based on nationwide chronic disease data,2024
+hypertension,nhanes,W4406950375,The triglyceride–glucose index and its obesity-related derivatives as predictors of all-cause and cardiovascular mortality in hypertensive patients: insights from NHANES data with machine learning analysis,2025
+hypertension,nhanes,W4403689781,Identifying cardiovascular disease risk in the U.S. population using environmental volatile organic compounds exposure: A machine learning predictive model based on the SHAP methodology,2024
+hypertension,obesity,W4406950375,The triglyceride–glucose index and its obesity-related derivatives as predictors of all-cause and cardiovascular mortality in hypertensive patients: insights from NHANES data with machine learning analysis,2025
+hypertension,obesity,W4409493818,The Use of an Artificial Intelligence Platform OpenEvidence to Augment Clinical Decision-Making for Primary Care Physicians,2025
+hypertension,older-adults,W4403689781,Identifying cardiovascular disease risk in the U.S. population using environmental volatile organic compounds exposure: A machine learning predictive model based on the SHAP methodology,2024
+hypertension,older-adults,W4404396717,Machine learning for predicting in-hospital mortality in elderly patients with heart failure combined with hypertension: a multicenter retrospective study,2024
+hypertension,stroke,W4317434425,Efficient Data-Driven Machine Learning Models for Cardiovascular Diseases Risk Prediction,2023
+hypertension,stroke,W4385483066,Enhanced cardiovascular disease prediction model using random forest algorithm,2023
+image-reconstruction,lung-cancer,W4377010595,"Translating radiology reports into plain language using ChatGPT and GPT-4 with prompt learning: results, limitations, and potential",2023
+image-reconstruction,lung-cancer,W4390698362,Radiomics analysis to predict pulmonary nodule malignancy using machine learning approaches,2024
+image-reconstruction,magnetic-resonance-imaging,W4377010595,"Translating radiology reports into plain language using ChatGPT and GPT-4 with prompt learning: results, limitations, and potential",2023
+image-reconstruction,magnetic-resonance-imaging,W4377038136,Clinical Impact of Deep Learning Reconstruction in MRI,2023
+image-reconstruction,medical-image-segmentation,W4367843698,Artificial Intelligence in CT and MR Imaging for Oncological Applications,2023
+image-reconstruction,medical-image-segmentation,W4394857089,Role of Artificial Intelligence in Medical Image Analysis: A Review of Current Trends and Future Directions,2024
+immunotherapy,intercellular-communication,W4407931466,Spatial single-cell proteomics landscape decodes the tumor microenvironmental ecosystem of intrahepatic cholangiocarcinoma,2025
+immunotherapy,intercellular-communication,W4396222099,"Comprehensive analysis of bulk and single-cell transcriptomic data reveals a novel signature associated with endoplasmic reticulum stress, lipid metabolism, and liver metastasis in pancreatic cancer",2024
+immunotherapy,liquid-biopsy,W4404858369,Advances in cervical cancer: current insights and future directions,2024
+immunotherapy,liquid-biopsy,W4327568855,A longitudinal circulating tumor DNA-based model associated with survival in metastatic non-small-cell lung cancer,2023
+immunotherapy,liver-cancer,W4395050352,"Comparative investigation of neoadjuvant immunotherapy versus adjuvant immunotherapy in perioperative patients with cancer: a global-scale, cross-sectional, and large-sample informatics study",2024
+immunotherapy,liver-cancer,W4401841913,Biomarker discovery in hepatocellular carcinoma (HCC) for personalized treatment and enhanced prognosis,2024
+immunotherapy,lung-cancer,W4387881611,Artificial intelligence for predictive biomarker discovery in immuno-oncology: a systematic review,2023
+immunotherapy,lung-cancer,W4411302254,Advances in molecular pathology and therapy of non-small cell lung cancer,2025
+immunotherapy,precision-oncology,W4387881611,Artificial intelligence for predictive biomarker discovery in immuno-oncology: a systematic review,2023
+immunotherapy,precision-oncology,W4405802350,Deep Learning Model for Predicting Immunotherapy Response in Advanced Non−Small Cell Lung Cancer,2024
+immunotherapy,skin-cancer,W4387881611,Artificial intelligence for predictive biomarker discovery in immuno-oncology: a systematic review,2023
+immunotherapy,skin-cancer,W4399679571,Ultrasensitive plasma-based monitoring of tumor burden using machine-learning-guided signal enrichment,2024
+immunotherapy,survival-prediction,W4392356761,A gut microbial signature for combination immune checkpoint blockade across cancer types,2024
+immunotherapy,survival-prediction,W4378801059,Predicting benefit from immune checkpoint inhibitors in patients with non-small-cell lung cancer by CT-based ensemble deep learning: a retrospective study,2023
+immunotherapy,tumor-microenvironment,W4399863227,Challenges and opportunities in cancer immunotherapy: a Society for Immunotherapy of Cancer (SITC) strategic vision,2024
+immunotherapy,tumor-microenvironment,W4378172829,The artificial intelligence and machine learning in lung cancer immunotherapy,2023
+intensive-care,kidney-disease,W4400724805,"The potential and pitfalls of using a large language model such as ChatGPT, GPT-4, or LLaMA as a clinical assistant",2024
+intensive-care,kidney-disease,W4382795683,Clinical benefit of AI-assisted lung ultrasound in a resource-limited intensive care unit,2023
+intensive-care,mortality-prediction,W4396769259,Association between the stress hyperglycemia ratio and 28-day all-cause mortality in critically ill patients with sepsis: a retrospective cohort study and predictive model establishment based on machine learning,2024
+intensive-care,mortality-prediction,W4381615672,Construction and validation of prognostic models in critically Ill patients with sepsis-associated acute kidney injury: interpretable machine learning approach,2023
+intensive-care,sepsis,W4396769259,Association between the stress hyperglycemia ratio and 28-day all-cause mortality in critically ill patients with sepsis: a retrospective cohort study and predictive model establishment based on machine learning,2024
+intensive-care,sepsis,W4388501300,Association between triglyceride-glucose index and in-hospital mortality in critically ill patients with sepsis: analysis of the MIMIC-IV database,2023
+intensive-care,shap,W4381615672,Construction and validation of prognostic models in critically Ill patients with sepsis-associated acute kidney injury: interpretable machine learning approach,2023
+intensive-care,shap,W4403893654,Interpretable machine learning model for new-onset atrial fibrillation prediction in critically ill patients: a multi-center study,2024
+intensive-care,triage,W4410232646,Evaluating large language model workflows in clinical decision support for triage and referral and diagnosis,2025
+intensive-care,triage,W4399098755,A scoping review of machine learning for sepsis prediction- feature engineering strategies and model performance: a step towards explainability,2024
+intercellular-communication,single-cell-sequencing,W4313561039,Graph embedding and Gaussian mixture variational autoencoder network for end-to-end analysis of single-cell RNA sequencing data,2023
+intercellular-communication,single-cell-sequencing,W4380370418,Deciphering ligand–receptor-mediated intercellular communication based on ensemble deep learning and the joint scoring strategy from single-cell transcriptomic data,2023
+intercellular-communication,spatial-transcriptomics,W4317757307,Screening cell–cell communication in spatial transcriptomics via collective optimal transport,2023
+intercellular-communication,spatial-transcriptomics,W4387583204,Decoding functional cell–cell communication events by multi-view graph learning on spatial transcriptomics,2023
+intercellular-communication,tumor-microenvironment,W4392797392,Integration Analysis of Single‐Cell Multi‐Omics Reveals Prostate Cancer Heterogeneity,2024
+intercellular-communication,tumor-microenvironment,W4390663777,Unsupervised and supervised discovery of tissue cellular neighborhoods from cell phenotypes,2024
+internet-of-things,remote-patient-monitoring,W4403300633,Revolutionizing healthcare and medicine: The impact of modern technologies for a healthier future—A comprehensive review,2024
+internet-of-things,remote-patient-monitoring,W4378882530,Deep Learning-Based IoT System for Remote Monitoring and Early Detection of Health Issues in Real-Time,2023
+internet-of-things,wearable-devices,W4380536977,Artificial Intelligence and Biosensors in Healthcare and Its Clinical Relevance: A Review,2023
+internet-of-things,wearable-devices,W4403300633,Revolutionizing healthcare and medicine: The impact of modern technologies for a healthier future—A comprehensive review,2024
+kidney-disease,mortality-prediction,W4396805572,Machine learning derived serum creatinine trajectories in acute kidney injury in critically ill patients with sepsis,2024
+kidney-disease,mortality-prediction,W4394822778,"Predicting the risks of kidney failure and death in adults with moderate to severe chronic kidney disease: multinational, longitudinal, population based, cohort study",2024
+kidney-disease,sepsis,W4382795683,Clinical benefit of AI-assisted lung ultrasound in a resource-limited intensive care unit,2023
+kidney-disease,sepsis,W4396805572,Machine learning derived serum creatinine trajectories in acute kidney injury in critically ill patients with sepsis,2024
+large-language-models,medical-education,W4319460874,How Does ChatGPT Perform on the United States Medical Licensing Examination (USMLE)? The Implications of Large Language Models for Medical Education and Knowledge Assessment,2023
+large-language-models,medical-education,W4368367885,"ChatGPT in medicine: an overview of its applications, advantages, limitations, future prospects, and ethical considerations",2023
+large-language-models,medical-question-answering,W4384071683,Large language models encode clinical knowledge,2023
+large-language-models,medical-question-answering,W4406152279,Toward expert-level medical question answering with large language models,2025
+large-language-models,patient-education,W4327946446,"ChatGPT Utility in Healthcare Education, Research, and Practice: Systematic Review on the Promising Perspectives and Valid Concerns",2023
+large-language-models,patient-education,W4377010595,"Translating radiology reports into plain language using ChatGPT and GPT-4 with prompt learning: results, limitations, and potential",2023
+large-language-models,prompt-engineering,W4386867830,Prompt Engineering as an Important Emerging Skill for Medical Professionals: Tutorial,2023
+large-language-models,prompt-engineering,W4391971084,Prompt engineering in consistency and reliability with the evidence-based guideline for LLMs,2024
+large-language-models,retrieval-augmented-generation,W4411203672,Retrieval augmented generation for large language models in healthcare: A systematic review,2025
+large-language-models,retrieval-augmented-generation,W4395050972,Optimization of hepatological clinical guidelines interpretation by large language models: a retrieval augmented generation-based framework,2024
+liquid-biopsy,lung-cancer,W4327568855,A longitudinal circulating tumor DNA-based model associated with survival in metastatic non-small-cell lung cancer,2023
+liquid-biopsy,lung-cancer,W4388774038,Extracellular vesicle-based liquid biopsy biomarkers and their application in precision immuno-oncology,2023
+liquid-biopsy,microrna,W4407239810,"Early Diagnosis of Ovarian Cancer: A Comprehensive Review of the Advances, Challenges, and Future Directions",2025
+liquid-biopsy,microrna,W4413296813,"Emerging biomarkers for early cancer detection and diagnosis: challenges, innovations, and clinical perspectives",2025
+liquid-biopsy,multi-omics,W4407239810,"Early Diagnosis of Ovarian Cancer: A Comprehensive Review of the Advances, Challenges, and Future Directions",2025
+liquid-biopsy,multi-omics,W4388774038,Extracellular vesicle-based liquid biopsy biomarkers and their application in precision immuno-oncology,2023
+liquid-biopsy,precision-oncology,W4320483037,Bridging biological cfDNA features and machine learning approaches,2023
+liquid-biopsy,precision-oncology,W4391219445,Tumor- and circulating-free DNA methylation identifies clinically relevant small cell lung cancer subtypes,2024
+liquid-biopsy,prostate-cancer,W4386806208,A spectroscopic liquid biopsy for the earlier detection of multiple cancer types,2023
+liquid-biopsy,prostate-cancer,W4383822992,Explainable artificial intelligence to predict and identify prostate cancer tissue by gene expression,2023
+liver-cancer,radiomics,W4386287276,MRI ‐Based Radiomics and Deep Learning in Biological Characteristics and Prognosis of Hepatocellular Carcinoma: Opportunities and Challenges,2023
+liver-cancer,radiomics,W4393132144,"Application of artificial intelligence radiomics in the diagnosis, treatment, and prognosis of hepatocellular carcinoma",2024
+liver-cancer,survival-prediction,W4393132144,"Application of artificial intelligence radiomics in the diagnosis, treatment, and prognosis of hepatocellular carcinoma",2024
+liver-cancer,survival-prediction,W4409544752,Machine learning based radiomic models outperform clinical biomarkers in predicting outcomes after immunotherapy for hepatocellular carcinoma,2025
+liver-cancer,tumor-microenvironment,W4395050352,"Comparative investigation of neoadjuvant immunotherapy versus adjuvant immunotherapy in perioperative patients with cancer: a global-scale, cross-sectional, and large-sample informatics study",2024
+liver-cancer,tumor-microenvironment,W4401841913,Biomarker discovery in hepatocellular carcinoma (HCC) for personalized treatment and enhanced prognosis,2024
+low-resource-settings,mobile-health,W4410099401,Integrating Digital Health Innovations to Achieve Universal Health Coverage: Promoting Health Outcomes and Quality Through Global Public Health Equity,2025
+low-resource-settings,mobile-health,W4404708374,25 Years of Digital Health Toward Universal Health Coverage in Low- and Middle-Income Countries: Rapid Systematic Review,2024
+low-resource-settings,surveillance-of-disease,W4410099401,Integrating Digital Health Innovations to Achieve Universal Health Coverage: Promoting Health Outcomes and Quality Through Global Public Health Equity,2025
+low-resource-settings,surveillance-of-disease,W4389611920,Modern technologies and solutions to enhance surveillance and response systems for emerging zoonotic diseases,2023
+low-resource-settings,telemedicine,W4414413410,"Artificial intelligence in healthcare and medicine: clinical applications, therapeutic advances, and future perspectives",2025
+low-resource-settings,telemedicine,W4407151133,Investigation into Application of AI and Telemedicine in Rural Communities: A Systematic Literature Review,2025
+low-resource-settings,tuberculosis,W4384831205,Deep learning models for tuberculosis detection and infected region visualization in chest X-ray images,2023
+low-resource-settings,tuberculosis,W4406698078,Enhanced Multi-Model Deep Learning for Rapid and Precise Diagnosis of Pulmonary Diseases Using Chest X-Ray Imaging,2025
+lung-cancer,radiomics,W4387881611,Artificial intelligence for predictive biomarker discovery in immuno-oncology: a systematic review,2023
+lung-cancer,radiomics,W4377091641,Radiomics and artificial intelligence for precision medicine in lung cancer treatment,2023
+lung-cancer,survival-prediction,W4378801059,Predicting benefit from immune checkpoint inhibitors in patients with non-small-cell lung cancer by CT-based ensemble deep learning: a retrospective study,2023
+lung-cancer,survival-prediction,W4321605018,An artificial intelligence network‐guided signature for predicting outcome and immunotherapy response in lung adenocarcinoma patients based on 26 machine learning algorithms,2023
+lung-cancer,tuberculosis,W4319067116,Lung Diseases Detection Using Various Deep Learning Algorithms,2023
+lung-cancer,tuberculosis,W4313889858,DMFL_Net: A Federated Learning-Based Framework for the Classification of COVID-19 from Multiple Chest Diseases Using X-rays,2023
+macrophages,single-cell-sequencing,W4405643008,Integrating single-cell RNA-Seq and machine learning to dissect tryptophan metabolism in ulcerative colitis,2024
+macrophages,single-cell-sequencing,W4408122146,Single-cell transcriptomic atlas of the human testis across the reproductive lifespan,2025
+macrophages,tumor-microenvironment,W4403921015,Tumour evolution and microenvironment interactions in 2D and 3D space,2024
+macrophages,tumor-microenvironment,W4391432012,A multiomics analysis-assisted deep learning model identifies a macrophage-oriented module as a potential therapeutic target in colorectal cancer,2024
+magnetic-resonance-imaging,medical-image-segmentation,W4388190812,Robust clinical applicable CNN and U-Net based algorithm for MRI classification and segmentation for brain tumor,2023
+magnetic-resonance-imaging,medical-image-segmentation,W4319303005,Brain Tumor Detection and Classification Using Intelligence Techniques: An Overview,2023
+magnetic-resonance-imaging,medical-imaging,W4360864690,A Deep Analysis of Brain Tumor Detection from MR Images Using Deep Learning Networks,2023
+magnetic-resonance-imaging,medical-imaging,W4319303005,Brain Tumor Detection and Classification Using Intelligence Techniques: An Overview,2023
+magnetic-resonance-imaging,prostate-cancer,W4398766373,PI-QUAL version 2: an update of a standardised scoring system for the assessment of image quality of prostate MRI,2024
+magnetic-resonance-imaging,prostate-cancer,W4391542772,Deep learning algorithm-based multimodal MRI radiomics and pathomics data improve prediction of bone metastases in primary prostate cancer,2024
+magnetic-resonance-imaging,radiomics,W4360796946,"Longitudinal MRI-based fusion novel model predicts pathological complete response in breast cancer treated with neoadjuvant chemotherapy: a multicenter, retrospective study",2023
+magnetic-resonance-imaging,radiomics,W4318205953,Magnetic Resonance Imaging of Primary Adult Brain Tumors: State of the Art and Future Perspectives,2023
+magnetic-resonance-imaging,ultrasound,W4394857089,Role of Artificial Intelligence in Medical Image Analysis: A Review of Current Trends and Future Directions,2024
+magnetic-resonance-imaging,ultrasound,W4386994630,"Acute pancreatitis: A review of diagnosis, severity prediction and prognosis assessment from imaging technology, scoring system and artificial intelligence",2023
+mass-spectrometry,multi-omics,W4403052529,Deep learning-based approaches for multi-omics data integration and analysis,2024
+mass-spectrometry,multi-omics,W4403651078,"Integrating Molecular Perspectives: Strategies for Comprehensive Multi-Omics Integrative Data Analysis and Machine Learning Applications in Transcriptomics, Proteomics, and Metabolomics",2024
+mass-spectrometry,precision-medicine,W4313495080,Artificial intelligence assists precision medicine in cancer treatment,2023
+mass-spectrometry,precision-medicine,W4404919807,"Revolutionizing Personalized Medicine: Synergy with Multi-Omics Data Generation, Main Hurdles, and Future Perspectives",2024
+medical-education,surgical-training,W4400348041,The impact of simulation-based training in medical education: A review,2024
+medical-education,surgical-training,W4387144847,"Opportunities, Challenges, and Future Directions of Generative Artificial Intelligence in Medical Education: Scoping Review",2023
+medical-education,virtual-reality,W4400348041,The impact of simulation-based training in medical education: A review,2024
+medical-education,virtual-reality,W4367285270,Artificial Intelligence Supporting the Training of Communication Skills in the Education of Health Care Professions: Scoping Review,2023
+medical-image-segmentation,optical-coherence-tomography,W4401558881,Disease Activity and Therapeutic Response to Pegcetacoplan for Geographic Atrophy Identified by Deep Learning-Based Analysis of OCT,2024
+medical-image-segmentation,optical-coherence-tomography,W4363675154,TranSegNet: Hybrid CNN-Vision Transformers Encoder for Retina Segmentation of Optical Coherence Tomography,2023
+medical-imaging,pneumonia,W4391361574,Efficient pneumonia detection using Vision Transformers on chest X-rays,2024
+medical-imaging,pneumonia,W4319067116,Lung Diseases Detection Using Various Deep Learning Algorithms,2023
+medical-question-answering,retrieval-augmented-generation,W4411203672,Retrieval augmented generation for large language models in healthcare: A systematic review,2025
+medical-question-answering,retrieval-augmented-generation,W4406421570,"Improving large language model applications in biomedicine with retrieval-augmented generation: a systematic review, meta-analysis, and clinical development guidelines",2025
+mental-health,telemedicine,W4386416103,Reimagining Healthcare: Unleashing the Power of Artificial Intelligence in Medicine,2023
+mental-health,telemedicine,W4408506777,Transforming healthcare with chatbots: Uses and applications—A scoping review,2025
+microrna,multi-omics,W4399375163,MicroRNAs: circulating biomarkers for the early detection of imperceptible cancers via biosensor and machine-learning advances,2024
+microrna,multi-omics,W4395954533,DeepKEGG: a multi-omics data integration framework with biological insights for cancer recurrence prediction and biomarker discovery,2024
+minimally-invasive-surgery,precision-medicine,W4404936888,Robotic-assisted surgery for the treatment of urologic cancers: recent advances,2024
+minimally-invasive-surgery,precision-medicine,W4393092110,Leveraging Artificial Intelligence and Machine Learning to Optimize Enhanced Recovery After Surgery (ERAS) Protocols,2024
+minimally-invasive-surgery,robotic-surgery,W4385211215,Robotic Surgery: A Comprehensive Review of the Literature and Current Trends,2023
+minimally-invasive-surgery,robotic-surgery,W4385850949,Technical skill assessment in minimally invasive surgery using artificial intelligence: a systematic review,2023
+minimally-invasive-surgery,surgical-training,W4385211215,Robotic Surgery: A Comprehensive Review of the Literature and Current Trends,2023
+minimally-invasive-surgery,surgical-training,W4390790823,Robotic Revolution in Surgery: Diverse Applications Across Specialties and Future Prospects Review Article,2024
+minimally-invasive-surgery,virtual-reality,W4409239074,Robotic-assisted colorectal surgery in colorectal cancer management: a narrative review of clinical efficacy and multidisciplinary integration,2025
+minimally-invasive-surgery,virtual-reality,W4386549174,"The role of ‘artificial intelligence, machine learning, virtual reality, and radiomics’ in PCNL: a review of publication trends over the last 30 years",2023
+mitochondrial-dysfunction,neuroinflammation,W4388704127,Biomolecular mechanisms of epileptic seizures and epilepsy: a review,2023
+mitochondrial-dysfunction,neuroinflammation,W4383876676,Identification of mitochondrial related signature associated with immune microenvironment in Alzheimer’s disease,2023
+mitochondrial-dysfunction,tumor-microenvironment,W4383876676,Identification of mitochondrial related signature associated with immune microenvironment in Alzheimer’s disease,2023
+mitochondrial-dysfunction,tumor-microenvironment,W4412779862,Mitochondrial Pathway Signature (MitoPS) predicts immunotherapy response and reveals NDUFB10 as a key immune regulator in lung adenocarcinoma,2025
+mobile-health,personalized-nutrition,W4401945049,Artificial Intelligence and Machine Learning Technologies for Personalized Nutrition: A Review,2024
+mobile-health,personalized-nutrition,W4404538085,Personalized nutrition in type 2 diabetes remission: application of digital twin technology for predictive glycemic control,2024
+mobile-health,remote-patient-monitoring,W4361004303,A Hybrid Stacked CNN and Residual Feedback GMDH-LSTM Deep Learning Model for Stroke Prediction Applied on Mobile AI Smart Hospital Platform,2023
+mobile-health,remote-patient-monitoring,W4386154066,The digital journey: 25 years of digital development in electrophysiology from an Europace perspective,2023
+mobile-health,telemedicine,W4387305060,Current challenges and potential solutions to the use of digital health technologies in evidence generation: a narrative review,2023
+mobile-health,telemedicine,W4390589412,An introduction to digital determinants of health,2024
+mobile-health,wearable-devices,W4388214369,Artificial intelligence in physical rehabilitation: A systematic review,2023
+mobile-health,wearable-devices,W4378229366,Technologies in Home-Based Digital Rehabilitation: Scoping Review,2023
+molecular-docking,protein-structure-prediction,W4322718303,Designing antimicrobial peptides using deep learning and molecular dynamic simulations,2023
+molecular-docking,protein-structure-prediction,W4407565291,AlphaFold prediction of structural ensembles of disordered proteins,2025
+molecular-docking,protein-protein-interaction-network,W4406152759,An integrative analysis reveals cancer risk associated with artificial sweeteners,2025
+molecular-docking,protein-protein-interaction-network,W4389479355,Exploration and validation of key genes associated with early lymph node metastasis in thyroid carcinoma using weighted gene co-expression network analysis and machine learning,2023
+molecular-docking,traditional-chinese-medicine,W4392849420,"Identification of Hedyotis diffusa Willd-specific mRNA–miRNA–lncRNA network in rheumatoid arthritis based on network pharmacology, bioinformatics analysis, and experimental verification",2024
+molecular-docking,traditional-chinese-medicine,W4406414375,"Unveiling the molecular mechanisms of Haitang-Xiaoyin Mixture in psoriasis treatment based on bioinformatics, network pharmacology, machine learning, and molecular docking verification",2025
+mortality-prediction,myocardial-infarction,W4384818126,AI-Guided Quantitative Plaque Staging Predicts Long-Term Cardiovascular Outcomes in Patients at Risk for Atherosclerotic CVD,2023
+mortality-prediction,myocardial-infarction,W4319460018,Deep-Learning for Epicardial Adipose Tissue Assessment With Computed Tomography,2023
+mortality-prediction,nhanes,W4406950375,The triglyceride–glucose index and its obesity-related derivatives as predictors of all-cause and cardiovascular mortality in hypertensive patients: insights from NHANES data with machine learning analysis,2025
+mortality-prediction,nhanes,W4362632572,Development and validation of an insulin resistance model for a population without diabetes mellitus and its clinical implication: a prospective cohort study,2023
+mortality-prediction,sepsis,W4396769259,Association between the stress hyperglycemia ratio and 28-day all-cause mortality in critically ill patients with sepsis: a retrospective cohort study and predictive model establishment based on machine learning,2024
+mortality-prediction,sepsis,W4391168223,Impact of a deep learning sepsis prediction model on quality of care and survival,2024
+mortality-prediction,triage,W4391168223,Impact of a deep learning sepsis prediction model on quality of care and survival,2024
+mortality-prediction,triage,W4388074096,Artificial intelligence in emergency medicine. A systematic literature review,2023
+multi-omics,personalized-nutrition,W4416502870,"Nutrigenomics meets multi-omics: integrating genetic, metabolic, and microbiome data for personalized nutrition strategies",2025
+multi-omics,personalized-nutrition,W4415684793,"AI‐Driven Personalized Nutrition: Integrating Omics, Ethics, and Digital Health",2025
+multi-omics,precision-medicine,W4385459199,Applications of multi‐omics analysis in human diseases,2023
+multi-omics,precision-medicine,W4400349830,Navigating Challenges and Opportunities in Multi-Omics Integration for Personalized Healthcare,2024
+multi-omics,precision-oncology,W4386397671,Artificial intelligence (AI) and machine learning (ML) in precision oncology: a review on enhancing discoverability through multiomics integration,2023
+multi-omics,precision-oncology,W4389049458,Novel research and future prospects of artificial intelligence in cancer diagnosis and treatment,2023
+multi-omics,spatial-transcriptomics,W4382877140,Deep learning applications in single-cell genomics and transcriptomics data analysis,2023
+multi-omics,spatial-transcriptomics,W4323830245,"Emerging role of artificial intelligence in diagnosis, classification and clinical management of glioma",2023
+multi-omics,traditional-chinese-medicine,W4409986810,Integrating multi-omics technologies with traditional Chinese medicine to enhance cancer research and treatment,2025
+multi-omics,traditional-chinese-medicine,W4411041914,MOLUNGN: a multi-omics graph neural network for biomarker discovery and accurate lung cancer classification,2025
+multimodal-ai,precision-oncology,W4387881611,Artificial intelligence for predictive biomarker discovery in immuno-oncology: a systematic review,2023
+multimodal-ai,precision-oncology,W4393316741,"Artificial intelligence in neuro-oncology: advances and challenges in brain tumor diagnosis, prognosis, and precision treatment",2024
+multimodal-ai,transformer-models,W4390919701,Chatbots and Large Language Models in Radiology: A Practical Primer for Clinical and Research Applications,2024
+multimodal-ai,transformer-models,W4402377819,Enhancing early Parkinson’s disease detection through multimodal deep learning and explainable AI: insights from the PPMI database,2024
+multiple-sclerosis,neurodegenerative-diseases,W4407331645,Microbial signatures and therapeutic strategies in neurodegenerative diseases,2025
+multiple-sclerosis,neurodegenerative-diseases,W4414437171,Digital Twin Cognition: AI-Biomarker Integration in Biomimetic Neuropsychology,2025
+multiple-sclerosis,neuroinflammation,W4318755018,Exploring the Role of Neurotransmitters in Multiple Sclerosis: An Expanded Review,2023
+multiple-sclerosis,neuroinflammation,W4317390038,Psychiatric symptoms in multiple sclerosis: a biological perspective on synaptic and network dysfunction,2023
+multiple-sclerosis,optical-coherence-tomography,W4390103478,Predicting disease severity in multiple sclerosis using multimodal data and machine learning,2023
+multiple-sclerosis,optical-coherence-tomography,W4407144122,Multi-omic spatial effects on high-resolution AI-derived retinal thickness,2025
+multiple-sclerosis,parkinson-s-disease,W4392351678,Virtual brain twins: from basic neuroscience to clinical use,2024
+multiple-sclerosis,parkinson-s-disease,W4405504894,Artificial Intelligence-Based Methodologies for Early Diagnostic Precision and Personalized Therapeutic Strategies in Neuro-Ophthalmic and Neurodegenerative Pathologies,2024
+myocardial-infarction,stroke,W4384818126,AI-Guided Quantitative Plaque Staging Predicts Long-Term Cardiovascular Outcomes in Patients at Risk for Atherosclerotic CVD,2023
+myocardial-infarction,stroke,W4319460018,Deep-Learning for Epicardial Adipose Tissue Assessment With Computed Tomography,2023
+neurodegenerative-diseases,neuroimaging,W4400620876,Alzheimer’s disease diagnosis from single and multimodal data using machine and deep learning models: Achievements and future directions,2024
+neurodegenerative-diseases,neuroimaging,W4384828199,Alzheimer’s Disease Diagnosis Using Machine Learning: A Survey,2023
+neurodegenerative-diseases,neuroinflammation,W4366090812,Bioactive Compounds of the Mediterranean Diet as Nutritional Support to Fight Neurodegenerative Disease,2023
+neurodegenerative-diseases,neuroinflammation,W4412158343,Biomarkers and therapeutic strategies targeting microglia in neurodegenerative diseases: current status and future directions,2025
+neurodegenerative-diseases,parkinson-s-disease,W4392285688,Machine Learning and Digital Biomarkers Can Detect Early Stages of Neurodegenerative Diseases,2024
+neurodegenerative-diseases,parkinson-s-disease,W4391708340,A review of machine learning and deep learning algorithms for Parkinson's disease detection using handwriting and voice datasets,2024
+neuroimaging,parkinson-s-disease,W4383645869,"New era of artificial intelligence and machine learning-based detection, diagnosis, and therapeutics in Parkinson’s disease",2023
+neuroimaging,parkinson-s-disease,W4402377819,Enhancing early Parkinson’s disease detection through multimodal deep learning and explainable AI: insights from the PPMI database,2024
+neuroimaging,schizophrenia,W4386393049,Detecting schizophrenia with 3D structural brain MRI using deep learning,2023
+neuroimaging,schizophrenia,W4390788691,"Functional magnetic resonance imaging in schizophrenia: current evidence, methodological advances, limitations and future directions",2024
+neuroinflammation,parkinson-s-disease,W4412158343,Biomarkers and therapeutic strategies targeting microglia in neurodegenerative diseases: current status and future directions,2025
+neuroinflammation,parkinson-s-disease,W4400448631,Identification of Parkinson’s disease PACE subtypes and repurposing treatments through integrative analyses of multimodal data,2024
+neuroinflammation,stroke,W4414268379,Neural xenografts contribute to long-term recovery in stroke via molecular graft-host crosstalk,2025
+neuroinflammation,stroke,W4396900489,Neural Stem Cell-Derived Small Extracellular Vesicles: key Players in Ischemic Stroke Therapy – A Comprehensive Literature Review,2024
+nhanes,obesity,W4406950375,The triglyceride–glucose index and its obesity-related derivatives as predictors of all-cause and cardiovascular mortality in hypertensive patients: insights from NHANES data with machine learning analysis,2025
+nhanes,obesity,W4401705641,Combined influence of nutritional and inflammatory status and breast cancer: findings from the NHANES,2024
+nhanes,older-adults,W4403689781,Identifying cardiovascular disease risk in the U.S. population using environmental volatile organic compounds exposure: A machine learning predictive model based on the SHAP methodology,2024
+nhanes,older-adults,W4313529853,Predicting depressive symptoms in middle-aged and elderly adults using sleep data and clinical health markers: A machine learning approach,2023
+nhanes,shap,W4362632572,Development and validation of an insulin resistance model for a population without diabetes mellitus and its clinical implication: a prospective cohort study,2023
+nhanes,shap,W4403689781,Identifying cardiovascular disease risk in the U.S. population using environmental volatile organic compounds exposure: A machine learning predictive model based on the SHAP methodology,2024
+nursing,surgical-training,W4403244162,Artificial intelligence in nursing education: A scoping review,2024
+nursing,surgical-training,W4389630687,Navigating the Pedagogical Landscape: Exploring the Implications of AI and Chatbots in Nursing Education,2023
+obesity,personalized-nutrition,W4401945049,Artificial Intelligence and Machine Learning Technologies for Personalized Nutrition: A Review,2024
+obesity,personalized-nutrition,W4406102289,Investigation and Assessment of AI’s Role in Nutrition—An Updated Narrative Review of the Evidence,2025
+obesity,sleep,W4409732983,"Advancing Cardiovascular, Kidney, and Metabolic Medicine: A Narrative Review of Insights and Innovations for the Future",2025
+obesity,sleep,W4367182352,"Obstructive Sleep Apnea, Metabolic Dysfunction, and Periodontitis—Machine Learning and Statistical Analyses of the Dental, Oral, Medical Epidemiological (DOME) Big Data Study",2023
+older-adults,shap,W4407820891,A machine-learning-derived online prediction model for depression risk in COPD patients: A retrospective cohort study from CHARLS,2025
+older-adults,shap,W4391187635,Prediction models for postoperative delirium in elderly patients with machine-learning algorithms and SHapley Additive exPlanations,2024
+optical-coherence-tomography,retinal-imaging,W4390982139,Deep learning-based classification of eye diseases using Convolutional Neural Network for OCT images,2024
+optical-coherence-tomography,retinal-imaging,W4391252931,"Advancing Glaucoma Care: Integrating Artificial Intelligence in Diagnosis, Management, and Progression Detection",2024
+patient-autonomy,trust-in-ai,W4403397850,"Leading with AI in critical care nursing: challenges, opportunities, and the human factor",2024
+patient-autonomy,trust-in-ai,W4410711461,From black box to clarity: Strategies for effective AI informed consent in healthcare,2025
+pneumonia,tuberculosis,W4319067116,Lung Diseases Detection Using Various Deep Learning Algorithms,2023
+pneumonia,tuberculosis,W4313889858,DMFL_Net: A Federated Learning-Based Framework for the Classification of COVID-19 from Multiple Chest Diseases Using X-rays,2023
+precision-medicine,traditional-chinese-medicine,W4409716858,Precision Strike Strategy for Liver Diseases Trilogy with Xiao-Chai-Hu Decoction: A Meta-Analysis with Machine Learning,2025
+precision-medicine,traditional-chinese-medicine,W4390743081,Opportunities and challenges of traditional Chinese medicine doctors in the era of artificial intelligence,2024
+precision-oncology,radiotherapy,W4408234709,Hallmarks of artificial intelligence contributions to precision oncology,2025
+precision-oncology,radiotherapy,W4401576362,Synergizing AI and Healthcare: Pioneering Advances in Cancer Medicine for Personalized Treatment,2024
+prompt-engineering,retrieval-augmented-generation,W4395050972,Optimization of hepatological clinical guidelines interpretation by large language models: a retrieval augmented generation-based framework,2024
+prompt-engineering,retrieval-augmented-generation,W4392597393,Integrating Retrieval-Augmented Generation with Large Language Models in Nephrology: Advancing Practical Applications,2024
+prostate-cancer,radiomics,W4391542772,Deep learning algorithm-based multimodal MRI radiomics and pathomics data improve prediction of bone metastases in primary prostate cancer,2024
+prostate-cancer,radiomics,W4385342172,Advancements in MRI-Based Radiomics and Artificial Intelligence for Prostate Cancer: A Comprehensive Review and Future Prospects,2023
+protein-language-models,protein-structure-prediction,W4400313991,Unsupervised evolution of protein and antibody complexes with a structure-informed language model,2024
+protein-language-models,protein-structure-prediction,W4391291188,EquiPNAS: improved protein–nucleic acid binding site prediction using protein-language-model-informed equivariant deep graph neural networks,2024
+protein-language-models,transformer-models,W4382632527,Combining protein sequences and structures with transformers and equivariant graph neural networks to predict protein function,2023
+protein-language-models,transformer-models,W4387701164,Struct2GO: protein function prediction based on graph pooling algorithm and AlphaFold2 structure information,2023
+protein-structure-prediction,transformer-models,W4403118713,Large language models and their applications in bioinformatics,2024
+protein-structure-prediction,transformer-models,W4382632527,Combining protein sequences and structures with transformers and equivariant graph neural networks to predict protein function,2023
+protein-protein-interaction-network,tumor-microenvironment,W4401709175,Identification of the novel exhausted T cell CD8 + markers in breast cancer,2024
+protein-protein-interaction-network,tumor-microenvironment,W4383217134,Uncovering the potential role of oxidative stress in the development of periodontitis and establishing a stable diagnostic model via combining single-cell and machine learning analysis,2023
+radiomics,ultrasound,W4402564227,Radiomics in breast cancer: Current advances and future directions,2024
+radiomics,ultrasound,W4319334001,Beyond Breast Density: Risk Measures for Breast Cancer in Multiple Imaging Modalities,2023
+random-forest,shap,W4390599059,Identification and validation of an explainable prediction model of acute kidney injury with prognostic implications in critically ill children: a prospective multicenter cohort study,2024
+random-forest,shap,W4321616858,A Distinctive Explainable Machine Learning Framework for Detection of Polycystic Ovary Syndrome,2023
+random-forest,support-vector-machine,W4407229447,"Artificial intelligence in mental health care: a systematic review of diagnosis, monitoring, and intervention applications",2025
+random-forest,support-vector-machine,W4402204965,Sangerbox 2: Enhanced functionalities and update for a comprehensive clinical bioinformatics data analysis platform,2024
+recurrent-neural-networks,transformer-models,W4386836424,Deep learning for ECG Arrhythmia detection and classification: an overview of progress for period 2017–2023,2023
+recurrent-neural-networks,transformer-models,W4318476344,Machine Learning Methods for Cancer Classification Using Gene Expression Data: A Review,2023
+remote-patient-monitoring,telemedicine,W4403300633,Revolutionizing healthcare and medicine: The impact of modern technologies for a healthier future—A comprehensive review,2024
+remote-patient-monitoring,telemedicine,W4390056019,Advancing nursing practice with artificial intelligence: Enhancing preparedness for the future,2023
+remote-patient-monitoring,wearable-devices,W4403300633,Revolutionizing healthcare and medicine: The impact of modern technologies for a healthier future—A comprehensive review,2024
+remote-patient-monitoring,wearable-devices,W4399040281,Artificial intelligence for cardiovascular disease risk assessment in personalised framework: a scoping review,2024
+robotic-surgery,surgical-training,W4392386497,Clinical applications of artificial intelligence in robotic surgery,2024
+robotic-surgery,surgical-training,W4385211215,Robotic Surgery: A Comprehensive Review of the Literature and Current Trends,2023
+robotic-surgery,virtual-reality,W4377087187,Current and Future Advances in Surgical Therapy for Pituitary Adenoma,2023
+robotic-surgery,virtual-reality,W4392703472,The integration of artificial intelligence in robotic surgery: A narrative review,2024
+sepsis,triage,W4391168223,Impact of a deep learning sepsis prediction model on quality of care and survival,2024
+sepsis,triage,W4399098755,A scoping review of machine learning for sepsis prediction- feature engineering strategies and model performance: a step towards explainability,2024
+single-cell-sequencing,spatial-transcriptomics,W4381988718,Spinal cord injury: molecular mechanisms and therapeutic interventions,2023
+single-cell-sequencing,spatial-transcriptomics,W4383896402,Spatial cellular architecture predicts prognosis in glioblastoma,2023
+single-cell-sequencing,tumor-microenvironment,W4383534104,"Harnessing the potential of CAR-T cell therapy: progress, challenges, and future directions in hematological and solid tumor treatments",2023
+single-cell-sequencing,tumor-microenvironment,W4393861265,Progression from ductal carcinoma in situ to invasive breast cancer: molecular features and clinical significance,2024
+skin-cancer,transformer-models,W4406898111,A novel CNN-ViT-based deep learning model for early skin cancer diagnosis,2025
+skin-cancer,transformer-models,W4360994757,A Novel Vision Transformer Model for Skin Cancer Classification,2023
+sleep,wearable-devices,W4322720180,Application of artificial intelligence in the diagnosis of sleep apnea,2023
+sleep,wearable-devices,W4402408246,Detection of Sleep Apnea Using Wearable AI: Systematic Review and Meta-Analysis,2024
+spatial-transcriptomics,tumor-microenvironment,W4403921015,Tumour evolution and microenvironment interactions in 2D and 3D space,2024
+spatial-transcriptomics,tumor-microenvironment,W4393861265,Progression from ductal carcinoma in situ to invasive breast cancer: molecular features and clinical significance,2024
+surgical-training,virtual-reality,W4400348041,The impact of simulation-based training in medical education: A review,2024
+surgical-training,virtual-reality,W4367285270,Artificial Intelligence Supporting the Training of Communication Skills in the Education of Health Care Professions: Scoping Review,2023
+survival-prediction,tumor-microenvironment,W4378803887,Multi-omics identification of an immunogenic cell death-related signature for clear cell renal cell carcinoma in the context of 3P medicine and based on a 101-combination machine learning computational framework,2023
+survival-prediction,tumor-microenvironment,W4388340888,"MAPK signaling pathway-based glioma subtypes, machine-learning risk model, and key hub proteins identification",2023
+telemedicine,wearable-devices,W4403300633,Revolutionizing healthcare and medicine: The impact of modern technologies for a healthier future—A comprehensive review,2024
+telemedicine,wearable-devices,W4399040281,Artificial intelligence for cardiovascular disease risk assessment in personalised framework: a scoping review,2024
+traditional-chinese-medicine,tumor-microenvironment,W4392849420,"Identification of Hedyotis diffusa Willd-specific mRNA–miRNA–lncRNA network in rheumatoid arthritis based on network pharmacology, bioinformatics analysis, and experimental verification",2024
+traditional-chinese-medicine,tumor-microenvironment,W4406414375,"Unveiling the molecular mechanisms of Haitang-Xiaoyin Mixture in psoriasis treatment based on bioinformatics, network pharmacology, machine learning, and molecular docking verification",2025

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidemark: the keyword constellation</title>
+<meta name="description" content="How the ideas in AI healthcare research connect: each star is a keyword, each line a set of papers that use both. Hover, search, or trace a path between two ideas.">
+<meta property="og:title" content="Tidemark: the keyword constellation">
+<meta property="og:description" content="How the ideas in AI healthcare research connect, drawn from the papers themselves.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://elvishan2022.github.io/tidemark-health/constellation.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caladea:wght@400;700&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;1,300&display=swap">
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/constellation.css">
+<script>
+  /* Stars read best on dark, so this page starts at night unless the visitor has chosen a theme. */
+  (function () {
+    var t = null; try { t = localStorage.getItem("theme"); } catch (e) {}
+    document.documentElement.dataset.theme = t === "light" ? "light" : "dark";
+  })();
+</script>
+<script type="importmap">
+  { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+  } }
+</script>
+</head>
+<body class="sky">
+<a class="skip" href="#list-open">Skip to the list of keywords</a>
+
+<div id="scene"></div>
+<div id="labels" aria-hidden="true"></div>
+
+<header class="s-top">
+  <div>
+    <p class="s-home"><a href="./">Tidemark</a></p>
+    <h1>How ideas in AI healthcare research connect</h1>
+  </div>
+  <div class="s-tools">
+    <form id="find" role="search" autocomplete="off">
+      <label class="visually-hidden" for="q">Find a keyword</label>
+      <input id="q" type="search" placeholder="Find a keyword" role="combobox" aria-expanded="false" aria-controls="hits" aria-autocomplete="list">
+      <ul id="hits" role="listbox" aria-label="Matching keywords" hidden></ul>
+    </form>
+    <button type="button" class="tool" id="list-open">List</button>
+    <button type="button" class="tool" id="theme-toggle"></button>
+  </div>
+</header>
+
+<aside id="panel" aria-live="polite" aria-label="Selected keyword" hidden></aside>
+<p id="hint" class="s-hint" hidden></p>
+
+<footer class="s-bottom">
+  <div class="s-time">
+    <button type="button" id="play" aria-label="Play the years">▶</button>
+    <input type="range" id="year" aria-label="Year" step="1">
+    <output id="year-say" for="year"></output>
+  </div>
+  <button type="button" class="s-link" id="surprise">Explore a connection</button>
+  <details class="s-key">
+    <summary>How to read it</summary>
+    <div>
+      <p><b>Star</b>: a keyword. Bigger means more AI papers that year.</p>
+      <p><b>Line</b>: the two keywords share papers far more often than chance would give. It does not mean one causes the other.</p>
+      <p><b class="gold">Gold</b>: grew at least twice as fast as AI in medicine from 2021 to 2025, or is too new to compare.</p>
+      <p>Drag to move, scroll or pinch to zoom, pick a star to follow its lines.</p>
+      <p id="source"></p>
+    </div>
+  </details>
+</footer>
+
+<dialog id="list" aria-labelledby="h-list">
+  <form method="dialog"><h2 id="h-list">Every keyword, by group</h2><button class="tool">Close</button></form>
+  <div id="list-body"></div>
+</dialog>
+
+<noscript><p class="s-fail">This map needs JavaScript. The data is in <a href="data/keyword_terms.csv">keyword_terms.csv</a> and <a href="data/keyword_links.csv">keyword_links.csv</a>.</p></noscript>
+<script type="module" src="assets/constellation.js"></script>
+</body>
+</html>

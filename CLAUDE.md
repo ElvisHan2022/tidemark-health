@@ -22,7 +22,8 @@ stays the engine; this repo only presents them. Background and decisions so far:
 
 ## Planned layout
 - `index.html` landing page; `atlas.html` the map (tabs: Academia, Explore a term, Methodology;
-  Media and Timing later); `journey.html` patient-journey draft; `404.html`
+  Media and Timing later); `constellation.html` keyword map;
+  `journey.html` patient-journey draft; `404.html`
 - `design/tokens.json` the only place colours live; `python scripts/build_tokens.py` regenerates
   `assets/tokens.css` and `assets/tokens.js`
 - `data/` exported counts, growth, shapes and backtest from paper-atlas

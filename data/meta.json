@@ -10,6 +10,10 @@
     "backtest_terms.json",
     "fields.csv",
     "growth.csv",
+    "keyword_links.csv",
+    "keyword_papers.csv",
+    "keyword_terms.csv",
+    "keyword_words.json",
     "meta.json",
     "shape_history.csv",
     "shapes.csv",
@@ -77,5 +81,47 @@
       "inverse_crowding": 0.2
     },
     "counts_source": "pubmed_connector"
+  },
+  "constellation": {
+    "snapshot": "2026-10-14",
+    "papers": 380722,
+    "papers_by_year": {
+      "2015": 3522,
+      "2016": 4624,
+      "2017": 4996,
+      "2018": 8145,
+      "2019": 13379,
+      "2020": 19633,
+      "2021": 27251,
+      "2022": 33395,
+      "2023": 42415,
+      "2024": 58997,
+      "2025": 84518
+    },
+    "ai_growth": 3.101,
+    "years": [
+      2015,
+      2025
+    ],
+    "window": [
+      2023,
+      2025
+    ],
+    "growth_window": [
+      2021,
+      2025
+    ],
+    "terms": 140,
+    "risers": 20,
+    "riser_min": 60,
+    "rising": 2.0,
+    "link_min": 20,
+    "link_lift": 1.5,
+    "links_per_term": 5,
+    "link_min_per_year": 6.666666666666667,
+    "resolution": 1.1,
+    "seed": 7,
+    "exported": "2026-12-25",
+    "source_commit": "bf2dd06c9cadfae7d6a385a7827fa2e5695f03ef"
   }
 }

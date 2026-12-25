@@ -22,6 +22,9 @@ reads the files in `data/` when it loads, so a new export updates every chart.
   watchlist map in 2D or 3D with three.js 0.187.0, a page per field, shapes), **Explore a term**
   and **Methodology** (every formula in plain language, the backtest with every miss, known
   weaknesses and a dated change log). Old links such as `/#academia` or `/?q=...` forward here.
+- `constellation.html`: the keyword constellation, a 3D star map (three.js 0.187.0) of which
+  keywords share papers. Hover, search, trace a path between two ideas, or play the years. Data
+  in `data/keyword_*.csv`; a text list replaces the map where WebGL is missing.
 - `journey.html`: a draft 3D view of AI papers along a patient's path through care.
 - `design/`: the redesign's audit, IA, wireframes, decisions and style tile. Colours and effect
   settings live only in `design/tokens.json`; after editing it run

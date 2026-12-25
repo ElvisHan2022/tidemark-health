@@ -14,7 +14,7 @@
   /* Old links such as /#academia or /#field=ecg now live on the map page. */
   (function () {
     /* Any hash that is not a section of this page, and any ?q= search, belongs to the map page. */
-    var own = ["", "#main", "#hero", "#how-fast", "#spreading", "#journey", "#journey-slot", "#how", "#look"];
+    var own = ["", "#main", "#hero", "#how-fast", "#spreading", "#connect", "#journey", "#journey-slot", "#how", "#look"];
     var h = location.hash, q = location.search;
     if (/[?&]q=/.test(q) || own.indexOf(h) < 0) { location.replace("atlas.html" + q + h); return; }
     var d = document.documentElement, t = null; try { t = localStorage.getItem("theme"); } catch (e) {}
@@ -46,6 +46,7 @@
     <a href="atlas.html#academia">Academia</a>
     <a href="atlas.html#explore">Explore a term</a>
     <a href="atlas.html#methodology">Methodology</a>
+    <a href="constellation.html">Constellation</a>
     <a href="journey.html">Patient journey</a>
     <button type="button" class="tool" id="theme-toggle"></button>
   </nav>
@@ -84,6 +85,18 @@
       <p class="l-lede reveal" id="l-topics-say">Ranked by the data. Nobody chose these three.</p>
       <ol class="l-top" id="l-top"></ol>
       <p class="reveal"><a class="l-link" href="atlas.html#topics-all" id="l-all-topics">See the ranking</a></p>
+    </div>
+  </section>
+
+  <!-- Constellation still: a screenshot of constellation.html (assets/constellation-still.jpg); the live map is one click away. -->
+  <section class="l-sec" id="connect" data-scene="connect" aria-labelledby="h-connect">
+    <div class="l-inner l-wide">
+      <p class="l-kicker reveal">Constellation</p>
+      <h2 id="h-connect" class="reveal">How the ideas connect</h2>
+      <p class="l-lede reveal">Every star is a keyword. Every line is a set of papers that use both.</p>
+      <a class="l-still l-night reveal" href="constellation.html"><img src="assets/constellation-still.jpg" width="2400" height="1280" loading="lazy" alt="Star map of 160 research keywords in eight groups, such as Medical imaging and Language models, joined by thin lines. Fast-growing keywords are gold."></a>
+      <p class="reveal"><a class="l-link" href="constellation.html">Explore the map</a></p>
+      <p class="l-source reveal">Source: OpenAlex keywords on <span id="l-sky-papers">all</span> AI papers in health. <a href="data/keyword_links.csv">keyword_links.csv</a></p>
     </div>
   </section>
 
